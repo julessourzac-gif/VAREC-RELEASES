@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="VAREC v1.7.8 user manual — Multitrack field recorder for Mac. Installation, setup, recording, take playback, timecode, sound report, keyboard shortcuts, troubleshooting.">
+<meta name="description" content="VAREC v1.9.3 user manual — Multitrack field recorder for Mac. Installation, setup, recording, take playback, timecode, sound report, keyboard shortcuts, troubleshooting.">
 <title>VAREC — User manual</title>
 <link rel="canonical" href="https://varec.bernik.io/en/manual.html">
 <link rel="alternate" hreflang="fr" href="https://varec.bernik.io/manuel.html">
@@ -41,6 +41,12 @@
   }
 }
 </script>
+<style>
+.doc-fig{margin:22px 0 26px}
+.doc-fig a{display:block}
+.doc-fig img{display:block;width:100%;height:auto;border:1px solid var(--bdr);border-radius:8px;background:#000}
+.doc-fig figcaption{margin-top:8px;font-size:13px;line-height:1.5;color:var(--txt3)}
+</style>
 </head>
 <body>
 
@@ -58,7 +64,7 @@
       <li><a href="/en/resources.html" class="active">Resources</a></li>
       <li class="nav-link-dl"><a href="/en/index.html#download">Download</a></li>
     </ul>
-    <a href="/en/index.html#download" class="nav-cta">↓ v1.7.8 <span class="beta-badge sm">BETA</span></a>
+    <a href="/en/index.html#download" class="nav-cta">↓ v1.9.3 <span class="beta-badge sm">BETA</span></a>
     <div class="lang-switch" role="group" aria-label="Language">
       <a href="/manuel.html" class="lang-opt" hreflang="fr" lang="fr">FR</a>
       <a href="/en/manual.html" class="lang-opt active" hreflang="en" lang="en" aria-current="true">EN</a>
@@ -126,35 +132,40 @@
     <article class="doc-content">
 
       <header class="doc-header">
-        <span class="doc-eyebrow">User manual · v1.7.8 · macOS</span>
+        <span class="doc-eyebrow">User manual · v1.9.3 · macOS</span>
         <h1>VAREC — User manual</h1>
-        <p class="doc-lede">The official documentation for VAREC 1.7.8, the professional multitrack field recorder for macOS. This manual covers every feature of the application — from installation to take playback, by way of timecode setup, the analysis tools and sound report generation.</p>
+        <p class="doc-lede">The official documentation for VAREC 1.9.3, the professional multitrack field recorder for macOS. This manual covers every feature of the application — from installation to take playback, by way of timecode, the analysis tools, cloud sharing and the sound report. Every part is illustrated with a screenshot of the application.</p>
       </header>
 
-      <!-- ===================== 1. PRÉSENTATION ===================== -->
+      <!-- ===================== 1. OVERVIEW ===================== -->
       <section id="intro" class="doc-section">
         <h2>1. Overview</h2>
         <p>VAREC is a multitrack audio recorder built for sound professionals working in the field: music and live capture, events, theatre, film, documentary and post-production. The application works through your Mac's CoreAudio audio interface and takes full advantage of both Apple Silicon and Intel x86_64 architectures.</p>
         <p>The interface is designed to stay <strong>minimal and readable on set</strong>, while exposing the professional features you can't do without: external timecode, stereo pairs, BWF/iXML metadata, redundant recording, take playback, exportable sound reports, cloud upload and reusable project files.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/main.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/main.webp" width="1600" height="1000" alt="The main window: transport and clock at the top, tracks and VU meters in the centre, settings cards at the bottom."></a><figcaption>The main window: transport and clock at the top, tracks and VU meters in the centre, settings cards at the bottom.</figcaption></figure>
 
         <h3>Key features</h3>
         <ul>
           <li>Multitrack capture of up to <strong>512 channels</strong> simultaneously (depending on the CoreAudio interface), as multi-mono or as a polyphonic file</li>
-          <li><strong>24-bit PCM WAV</strong>, <strong>32-bit float WAV</strong> and <strong>RF64</strong> formats (files &gt; 4 GB without splitting)</li>
+          <li><strong>Native audio engine</strong>, isolated from the interface: audio is captured, written and metered in a separate process that a busy interface cannot slow down</li>
+          <li><strong>24-bit PCM WAV</strong> and <strong>32-bit float WAV</strong> (BWF) formats; automatic switch to <strong>RF64</strong> beyond 4 GB, with no break</li>
           <li>Sample rates from 44.1 kHz up to <strong>192 kHz</strong></li>
-          <li>Timecode sources: <strong>Time of Day</strong>, <strong>LTC</strong> (automatic input search) and <strong>Tentacle Sync E</strong> (Bluetooth LE), frame rates up to <strong>60 fps</strong></li>
+          <li>Timecode sources: <strong>Time of Day</strong>, <strong>LTC</strong> (automatic input search) and <strong>Bluetooth</strong> (Tentacle Sync E, Deity TC-1), frame rates up to <strong>60 fps</strong>, drop-frame included</li>
           <li>Simultaneous multi-disk recording (true real-time redundancy, not a post-recording copy), with the destination checked before every take</li>
-          <li><strong>TAKES</strong> tab: takes sorted by scene, circled / false start status, <strong>playback</strong> with waveforms and notes on a TC timeline</li>
+          <li><strong>TAKES</strong> tab: takes sorted by scene, circled / false start / wild track status, multitrack <strong>playback</strong> with waveforms and notes on a TC timeline, <strong>virtual soundcheck</strong></li>
+          <li><strong>SHARE</strong>: audio files, sound report and markers sent to the project's cloud folder, a single link and a QR code to hand over</li>
           <li><strong>Marker export for DAWs</strong>: timestamped notes and the start of every take as <strong>MIDI</strong> (Pro Tools, Cubase, Nuendo, Logic), <strong>CSV</strong> (Nuendo, Reaper) or <strong>XML</strong> (Premiere) markers</li>
           <li><strong>Auto start</strong> at a scheduled time or on signal detection</li>
-          <li>Complete BWF / iXML metadata (scene, take, notes, engineer, track list)</li>
-          <li>Fader mode: faders, <strong>pan</strong> and recording of a stereo <strong>MAIN MIX</strong></li>
-          <li><strong>PDF / CSV</strong> Sound Report + email sending with attachments</li>
-          <li>Automatic upload to <strong>Gofile</strong>, no account to create: one folder and one unique link per project, upload queue that resumes after a network drop</li>
+          <li>Complete BWF / iXML metadata (scene, take, status, notes, engineer, track list)</li>
+          <li>Fader mode: faders, <strong>pan</strong>, <strong>EQ, compressor and effects buses</strong>, recording of a stereo <strong>MAIN MIX</strong></li>
+          <li><strong>PDF / CSV</strong> Sound Report</li>
+          <li>Automatic upload to <strong>Gofile</strong> (no account) or to <strong>your own FTP / FTPS server</strong>: one folder and one unique link per project, upload queue that resumes after a network drop</li>
           <li>Instant Peak / RMS+PPM VU meters with configurable peak hold</li>
-          <li>Analysis tools: <strong>LUFS loudness</strong> (EBU R128 / BS.1770-4), spectrum, spectrogram, peak, <strong>phase alignment</strong> — in a detachable window</li>
+          <li>Analysis tools: spectrum, spectrogram, peak, <strong>LUFS loudness</strong> (EBU R128 / BS.1770-4), <strong>Intonation</strong>, <strong>phase alignment</strong> — live as well as on played-back takes</li>
           <li><strong>Live waveforms</strong> while recording, with range playback and annotation</li>
-          <li>MIDI mapping for transport and faders</li>
+          <li>Low-latency monitoring, on any output</li>
+          <li><strong>Touch mode</strong> for touch screens; XL view for 128 or 256-channel sessions</li>
+          <li>MIDI control of transport and faders, customisable keyboard shortcuts</li>
           <li>Interface in <strong>French, English and German</strong></li>
           <li>Crash Recovery: WAV headers written continuously, no corrupted files in the event of a power cut</li>
         </ul>
@@ -172,71 +183,77 @@
           <li>4 GB of RAM minimum (8 GB recommended beyond 64 channels)</li>
           <li>Enough free disk space — a fast drive (internal SSD or external USB 3 / Thunderbolt SSD) is strongly recommended</li>
         </ul>
+        <div class="doc-callout">
+          <strong>Windows and Linux.</strong> Windows (<code>.exe</code> installer) and Linux (AppImage, <code>.deb</code>) versions are published with every release. They are less battle-tested than the Mac version, and Windows does not support ASIO yet (WASAPI, WDM-KS, DirectSound and MME are available). This manual describes the macOS version.
+        </div>
 
         <h3>Installation</h3>
         <ol>
           <li>Download the DMG that matches your Mac — <strong>Apple Silicon</strong> or <strong>Intel</strong> — from <a href="/en/index.html#download">the Download page</a>. The DMGs are Developer ID signed and Apple notarized (Gatekeeper ✓).</li>
           <li>Double-click the DMG, then drag <code>VAREC.app</code> into the <strong>Applications</strong> folder.</li>
-          <li>On first launch, macOS asks for microphone access: accept. <strong>Bluetooth</strong> access is only requested if you use a Tentacle Sync E.</li>
-          <li>The session creation window opens: see <a href="#quick">§3 Quick start</a>.</li>
+          <li>On first launch, macOS asks for microphone access: accept. <strong>Bluetooth</strong> access is only requested if you use a Bluetooth timecode box (Tentacle Sync E, Deity TC-1).</li>
+          <li>The start window opens: see <a href="#quick">§3 Quick start</a>.</li>
         </ol>
+        <p>On a fresh install, VAREC starts with the <strong>OLED</strong> theme, the normal font size, and in the <strong>system language</strong> (French, English or German; English for other languages).</p>
 
         <div class="doc-callout">
           <strong>Permissions.</strong> On macOS, microphone access must be allowed in <em>System Settings → Privacy &amp; Security → Microphone</em>. Without it, VAREC will not see any input channel. To record to an external drive or a protected folder, also allow VAREC under <em>Files and Folders</em>.
         </div>
 
         <div class="doc-callout">
-          <strong>Tip.</strong> For sessions with a large number of channels, connect your audio interface <em>before</em> launching VAREC so that CoreAudio exposes it from startup. If the interface is connected afterwards, use the <strong>🔍</strong> button in <em>Settings → Audio</em> to run detection again.
+          <strong>Tip.</strong> For sessions with a large number of channels, connect your audio interface <em>before</em> launching VAREC so that CoreAudio exposes it from startup. An interface connected afterwards appears in the list of the <strong>INPUT DEVICE</strong> card.
         </div>
 
         <h3>Updates</h3>
         <p>At launch, VAREC checks whether a newer version is available and shows <strong>how many versions separate you from the latest one</strong>. The <strong>What's new</strong> window details the changes version by version, newest first — the five most recent are expanded, and a link leads to all the notes beyond that — with a <strong>Download</strong> button. Install the new version over the old one: projects and settings are kept.</p>
       </section>
 
-      <!-- ===================== 3. DÉMARRAGE RAPIDE ===================== -->
+      <!-- ===================== 3. QUICK START ===================== -->
       <section id="quick" class="doc-section">
         <h2>3. Quick start</h2>
 
         <div class="doc-callout">
-          <strong>Beta.</strong> VAREC is in beta testing: <strong>every feature is unlocked free of charge</strong>, with no activation and no account. The loading screen says so, and the <em>License</em> menu shows “Beta version — all features active”. Please report any issue via <em>Help → Send Crash Report</em>.
+          <strong>Beta.</strong> VAREC is in beta testing: <strong>every feature is unlocked free of charge</strong>, with no activation and no account. Please report any issue via <em>Help → Send Crash Report</em>.
         </div>
 
         <h3>Creating a session</h3>
-        <p>On first launch, or via <em>Session → New Project…</em> (<kbd>⌘</kbd>+<kbd>N</kbd>), the creation window offers:</p>
+        <p>The <strong>start window</strong> appears at every launch, with two tabs. You can bring it back via <em>Session → New Project…</em> (<kbd>⌘</kbd>+<kbd>N</kbd>).</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/start-new.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/start-new.webp" width="1160" height="940" alt="Start window, NEW PROJECT tab." loading="lazy" decoding="async"></a><figcaption>Start window, NEW PROJECT tab.</figcaption></figure>
+        <p><strong>NEW PROJECT</strong> only asks for the essentials:</p>
         <table class="doc-table">
           <thead><tr><th>Field</th><th>Purpose</th></tr></thead>
           <tbody>
             <tr><td><strong>Start from a template</strong></td><td>Reuses a template's configuration (see <a href="#projects">§17</a>), or a blank project.</td></tr>
-            <tr><td><strong>Project name / Location</strong></td><td>The session folder. The final path, exactly as it will be created, is shown underneath.</td></tr>
-            <tr><td><strong>Input / output interface</strong></td><td>Capture and monitoring interfaces; for an output with more than two channels, the pair used for monitoring.</td></tr>
-            <tr><td><strong>Channels</strong></td><td>Number of channels to create (empty = AUTO, based on the interface).</td></tr>
-            <tr><td><strong>Format / Files / Sample rate</strong></td><td>WAV 24, WAV 32F or RF64; Multi-Mono or Poly; AUTO or a forced rate.</td></tr>
-            <tr><td><strong>Fader Mode</strong></td><td>Faders, pan and a recorded MAIN MIX (see <a href="#stereo-groups">§7</a>).</td></tr>
-            <tr><td><strong>Eco Mode</strong></td><td>Hides the analysis tools to keep CPU load down to what recording needs.</td></tr>
+            <tr><td><strong>Project name</strong></td><td>Name of the session folder and of the <code>.varec</code> file.</td></tr>
+            <tr><td><strong>Location</strong></td><td>Folder in which the project is created.</td></tr>
+            <tr><td><strong>Channels</strong></td><td>Number of channels to create, up to 512 (empty = AUTO, based on the interface).</td></tr>
           </tbody>
         </table>
-        <p>The folder is actually created and write-tested before the session starts.</p>
+        <p>The format, the file mode and the fader / eco modes reuse your last settings; the sample rate follows the interface. Everything can be changed afterwards in the bottom cards. The folder is actually created and write-tested before the session starts, and VAREC refuses to create a project where a <code>.varec</code> file of the same name already exists.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/start-open.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/start-open.webp" width="1160" height="720" alt="OPEN tab: recent projects, with their date." loading="lazy" decoding="async"></a><figcaption>OPEN tab: recent projects, with their date.</figcaption></figure>
+        <p><strong>OPEN</strong> lists recent projects with their name and date (the details — channels, sample rate, format — appear on hover). <strong>Browse…</strong> opens another project file. The last project is not reopened automatically: you choose.</p>
 
         <h3>First recording</h3>
         <ol>
-          <li><strong>PATCH</strong> tab: check the input interface and assign channels to physical inputs (<strong>⟵ Straight</strong> for a 1:1 patch).</li>
+          <li><strong>INPUT DEVICE</strong> card (bottom bar): choose the input interface. <strong>PATCH</strong> tab: assign channels to physical inputs (<strong>Straight</strong> for a 1:1 patch).</li>
           <li><strong>REC</strong> tab: add channels with <kbd>T</kbd> (<kbd>⌥</kbd>+<kbd>T</kbd> for a stereo channel, <kbd>⌘</kbd>+<kbd>T</kbd> for batch creation) and arm them with the <strong>R</strong> button.</li>
           <li>In the bottom bar, check the <strong>FORMAT</strong> card (recommended: 48 kHz / WAV 32F, poly for post) and the ● destination card. Add a backup drive with <strong>＋ Drive</strong> if needed.</li>
           <li>Press <kbd>Space</kbd> or click <strong>REC</strong>. A second <kbd>Space</kbd> splits the take; the ■ button (or <kbd>Esc</kbd> held for 3 s) stops it.</li>
           <li>Open the <strong>TAKES</strong> tab (<kbd>⌘</kbd>+<kbd>3</kbd>) to find and play back the take.</li>
         </ol>
         <div class="doc-callout">
-          <strong>Automatic saving and resume.</strong> The project is saved in the session folder when it is created, when the application closes and whenever takes change (notes, status, scenes, cloud links). At launch, VAREC reopens your last session directly (project, settings, faders, eco mode, latency compensation) without going through the welcome screen.
+          <strong>Automatic saving.</strong> The project is saved in the session folder when it is created, at every STOP, whenever a note is entered, whenever takes change (status, scenes, cloud links) and when the application closes.
         </div>
         <div class="doc-callout">
           <strong>Startup.</strong> Opening the audio interface at launch never blocks the application, including on a Dante network: an interface that does not respond is cleanly refused, without freezing VAREC. VU meters are live as soon as the app opens, without arming anything.
         </div>
 
         <h3>Guided tour</h3>
-        <p>A <strong>17-step</strong> guided tour (<em>Help → Tour Guide</em>) walks you through the application: REC button, channels and VU meters, solo view and analysis, waveform and playback, timecode, monitoring, tabs, settings cards, drives / split / false take, notes, modes, notifications, settings, sound report and cloud.</p>
+        <p>A <strong>17-step</strong> guided tour (<em>Help → Tour Guide</em>) walks you through the application: REC button, tracks and VU meters, solo view and analysis, waveform and playback, timecode, monitoring, tabs, settings cards, drives / split / false take, notes, modes, notifications, settings, sound report and cloud.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/tour.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tour.webp" width="1500" height="800" alt="First step of the guided tour." loading="lazy" decoding="async"></a><figcaption>First step of the guided tour.</figcaption></figure>
         <ul>
           <li><kbd>Esc</kbd> closes the tour, the <strong>arrow keys</strong> navigate. During a recording, <kbd>Esc</kbd> does not trigger a stop.</li>
-          <li>A step whose target is missing from your setup is simply skipped. The bubble stays inside the window even on a small screen or with a large font size.</li>
+          <li>A step whose target is missing from your setup is simply skipped.</li>
         </ul>
         <p>Turn on <em>Help → Contextual help (hover)</em> to show an explanatory bubble when hovering over controls.</p>
       </section>
@@ -245,78 +262,101 @@
       <section id="interface" class="doc-section">
         <h2>4. The interface at a glance</h2>
         <p>The main window is organised into four areas.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/main.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/main.webp" width="1600" height="1000" alt="The four areas: top bar, tabs and tools, tracks, bottom cards." loading="lazy" decoding="async"></a><figcaption>The four areas: top bar, tabs and tools, tracks, bottom cards.</figcaption></figure>
 
         <h3>Areas</h3>
         <ul>
-          <li><strong>Top bar</strong>: REC, Stop (■), False Take (✕) and auto start (⏱) buttons; timecode clock with the take duration underneath; session name; <strong>MONITOR</strong> button, default monitoring track and volume; ⚙ (Settings) and ? (shortcuts) buttons. When the window narrows, the bar slims down step by step (session name, then volume, then a compact timecode) instead of overlapping its labels.</li>
-          <li><strong>Tabs</strong>: REC, PATCH, TAKES, METADATA.</li>
-          <li><strong>Channel area</strong> (centre): one track per channel — name, <strong>R</strong> (arm) / MUTE / SOLO buttons, VU meter with dB scale and peak value; in fader mode, a fader and a pan control.</li>
-          <li><strong>Bottom cards</strong>: TC, DEVICES, FORMAT, BUFFER, drives, CLOUD and NOTES.</li>
+          <li><strong>Top bar</strong>: REC, Stop (■), False Take (✕) and auto start (clock) buttons; timecode with the take duration underneath; session name; Settings (gear) and shortcuts (?) buttons. While recording, the logo and the Dock icon blink.</li>
+          <li><strong>Tabs</strong>: REC, PATCH, TAKES, METADATA, with their shortcut. Below the tabs, a row of tools: <strong>View</strong> menu (eye icon), global arming, peak reset and peak hold.</li>
+          <li><strong>Channel area</strong> (centre): one track per channel — name, <strong>R</strong> (arm) button, monitoring (headphones) button, VU meter with dB scale and peak value; in fader mode, mute, solo, FX, pan and fader.</li>
+          <li><strong>Bottom cards</strong>: TC, INPUT DEVICE, BUFFER, MONITOR, FORMAT, drives, AUTOCLOUD and NOTES &amp; MARKERS.</li>
         </ul>
 
         <h3>Tabs</h3>
         <table class="doc-table">
           <thead><tr><th>Tab</th><th>Shortcut</th><th>Purpose</th></tr></thead>
           <tbody>
-            <tr><td><strong>REC</strong></td><td><kbd>⌘</kbd>+<kbd>1</kbd></td><td>Tracks, VU meters, waveforms and the analysis panel of the soloed channel.</td></tr>
-            <tr><td><strong>PATCH</strong></td><td><kbd>⌘</kbd>+<kbd>2</kbd></td><td>Input interface selection and channel-to-input assignment.</td></tr>
-            <tr><td><strong>TAKES</strong></td><td><kbd>⌘</kbd>+<kbd>3</kbd></td><td>Takes by scene, status, notes, playback and marker export for DAWs (see <a href="#takes">§9</a>).</td></tr>
+            <tr><td><strong>REC</strong></td><td><kbd>⌘</kbd>+<kbd>1</kbd></td><td>Tracks, VU meters, waveforms and the analysis panel of the monitored channel.</td></tr>
+            <tr><td><strong>PATCH</strong></td><td><kbd>⌘</kbd>+<kbd>2</kbd></td><td>Assignment of channels to the interface's physical inputs.</td></tr>
+            <tr><td><strong>TAKES</strong></td><td><kbd>⌘</kbd>+<kbd>3</kbd></td><td>Takes by scene, status, notes, playback, virtual soundcheck and SHARE (see <a href="#takes">§9</a>).</td></tr>
             <tr><td><strong>METADATA</strong></td><td><kbd>⌘</kbd>+<kbd>4</kbd></td><td>Project metadata, naming template, Sound Report.</td></tr>
           </tbody>
         </table>
+        <p>The PATCH, TAKES and METADATA tabs open on the right: the tracks and their VU meters stay visible on the left.</p>
 
         <h3>Bottom cards</h3>
+        <figure class="doc-fig"><a href="/img/manuel/en/cards.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/cards.webp" width="1563" height="322" alt="The card bar. A card only takes on colour to signal a state." loading="lazy" decoding="async"></a><figcaption>The card bar. A card only takes on colour to signal a state.</figcaption></figure>
         <table class="doc-table">
           <thead><tr><th>Card</th><th>Display and action</th></tr></thead>
           <tbody>
             <tr><td><strong>TC</strong></td><td>Current timecode, source and frame rate. Click: timecode panel (see <a href="#timecode">§11</a>).</td></tr>
-            <tr><td><strong>DEVICES</strong></td><td>Input and output interfaces. Click: change interface or output pair.</td></tr>
+            <tr><td><strong>INPUT DEVICE</strong></td><td>Input interface and channel count. Click: change interface.</td></tr>
+            <tr><td><strong>BUFFER</strong></td><td>Buffer size (<strong>Auto</strong> or 128 to 8192 samples), latency in ms and engine load ring. Click: change it (see <a href="#patch">§5</a>).</td></tr>
+            <tr><td><strong>MONITOR</strong></td><td>Monitoring output, volume and default track. Click: set them, even during a take (see <a href="#metering">§13</a>).</td></tr>
             <tr><td><strong>FORMAT</strong></td><td>Codec, MONO / POLY mode and sample rate. Click: change them (outside recording).</td></tr>
-            <tr><td><strong>BUFFER</strong></td><td>Buffer size (128 to 8192 samples), latency in ms and load gauge. Click: change it.</td></tr>
             <tr><td><strong>Drives</strong></td><td>Free space, remaining time and fill level. The card marked ● is the destination, the others are backup drives (see <a href="#multidisk">§10</a>).</td></tr>
-            <tr><td><strong>☁ CLOUD</strong></td><td>Upload status. Click: configure, or copy the link; right-click: reconfigure.</td></tr>
-            <tr><td><strong>NOTES</strong></td><td>Preview of the current take's notes. Click: notes panel.</td></tr>
+            <tr><td><strong>AUTOCLOUD</strong></td><td>Cloud upload status. Click: turn automatic upload on or off; right-click: settings and project link (see <a href="#cloud">§14</a>).</td></tr>
+            <tr><td><strong>NOTES &amp; MARKERS</strong></td><td>The take's last three notes. Click: enter a note.</td></tr>
           </tbody>
         </table>
 
         <h3>Display modes</h3>
+        <p>The <strong>View</strong> menu (eye icon, below the tabs) gathers the display modes and recalls their shortcuts.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/view-menu.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/view-menu.webp" width="1500" height="680" alt="The View menu." loading="lazy" decoding="async"></a><figcaption>The View menu.</figcaption></figure>
         <ul>
           <li><strong>Horizontal / Vertical</strong> — toggle with <kbd>Tab</kbd>. Buttons, alert colours and the dB scale are identical in both orientations.</li>
-          <li><strong>SEE ALL</strong> (<kbd>Z</kbd>) — every channel at the largest possible size.</li>
-          <li><strong>Waveforms</strong> (<kbd>W</kbd>) — see <a href="#recording">§6</a>. They start disabled at launch and when a project is opened.</li>
-          <li><strong>Fader Mode</strong> — per-channel faders and pan, MAIN MIX (see <a href="#stereo-groups">§7</a>).</li>
-          <li><strong>Compact Mode</strong> — transport, timecode, scene, notes and cards in a left-hand panel, a grid of large VU meters on the right. <strong>← NORMAL MODE</strong> restores the full view.</li>
+          <li><strong>View All Tracks</strong> (<kbd>Z</kbd>) — every channel at the largest possible size.</li>
+          <li><strong>XL View</strong> (<kbd>X</kbd>) — for 128 or 256-channel sessions: every VU meter in a single column (horizontal) or a single row (vertical), with no track controls. Not available in fader mode.</li>
+          <li><strong>Waveforms</strong> (<kbd>W</kbd>) — see <a href="#recording">§6</a>.</li>
+          <li><strong>Display size</strong> — − and + enlarge or shrink the whole interface (like <kbd>⌘</kbd>+<kbd>−</kbd> and <kbd>⌘</kbd>+<kbd>+</kbd>); clicking the percentage returns to 100%.</li>
+          <li><strong>Fader Mode</strong> — faders, pan, effects and MAIN MIX (see <a href="#stereo-groups">§7</a>).</li>
         </ul>
+        <figure class="doc-fig"><a href="/img/manuel/en/view-vert.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/view-vert.webp" width="1600" height="1000" alt="The vertical view: VU meters in columns, as on a console." loading="lazy" decoding="async"></a><figcaption>The vertical view: VU meters in columns, as on a console.</figcaption></figure>
         <p><em>View → Show input under name</em> shows the patched physical input under each track (<code>IN 3</code>, <code>IN 5/6</code> for a pair).</p>
 
-        <div class="doc-callout">
-          <strong>A lighter interface.</strong> Track colour dots, the mode and frame-rate badges next to the clock, the toolbar TC LED and the bottom status bar have been removed: the group bar, the VU meters, the TC card and the other cards already carry that information.
-        </div>
+        <h3>Touch mode</h3>
+        <p><strong>Touch mode</strong> (<em>Settings → General</em>, suggested automatically on a touch screen) is an interface designed for fingers. At launch, a pop-up only asks for the project name and the number of channels.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/touch.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/touch.webp" width="1600" height="1000" alt="Touch mode: controls on the left, VU meters in XL view on the right." loading="lazy" decoding="async"></a><figcaption>Touch mode: controls on the left, VU meters in XL view on the right.</figcaption></figure>
+        <ul>
+          <li><strong>Left column</strong>: large REC / STOP / FALSE buttons, a large clock (a tap toggles between TC and take duration), NEW SCENE, TAKES, NEW NOTE, then the INPUT DEVICE, PATCH, drives, AUTOCLOUD and TC cards, and a VIEW button (horizontal / vertical).</li>
+          <li><strong>STOP</strong> and <strong>FALSE</strong> require a 3 s long press, with no confirmation window.</li>
+          <li><strong>PATCH</strong> opens the patch across the whole right side: IN (press and hold, then drag, to patch diagonally), MONITOR (output, volume, monitored track) and TRACKS (channel count, names, stereo pairs, arming).</li>
+          <li><strong>TAKES</strong>: take list, notes per take, metadata and a simplified SHARE. BACK returns to live.</li>
+          <li>VU meters are in XL view; a short tap resets the peaks. No notifications and no fader mode in Touch mode.</li>
+        </ul>
 
         <h3>Themes &amp; fonts</h3>
-        <p>The <strong>View → Theme</strong> menu (or <em>Settings → Theme</em>) offers five looks:</p>
+        <p><em>Settings → Appearance</em> (or the <strong>View → Theme</strong> menu) offers five themes:</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/set-themes.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-themes.webp" width="1600" height="1309" alt="Settings → Appearance." loading="lazy" decoding="async"></a><figcaption>Settings → Appearance.</figcaption></figure>
         <ul>
-          <li><strong>Dark</strong> — the default, optimised for night shoots and long reading sessions.</li>
+          <li><strong>OLED</strong> — pure black, the default theme.</li>
+          <li><strong>Dark</strong> — dark grey, for long reading sessions.</li>
           <li><strong>Light</strong> — suited to daytime indoor use.</li>
           <li><strong>Minimal</strong> — greyscale only.</li>
-          <li><strong>OLED</strong> — pure black to save battery on OLED displays.</li>
           <li><strong>High contrast</strong> — maximum legibility in direct sunlight.</li>
         </ul>
-        <p>Four font families are available via <strong>View → Font</strong>: System, Mono, Rounded, Serif. <em>Settings → Theme</em> also sets the font size (Small, Normal, Large, XL), corners (Standard, Rounded) and the interface <strong>language</strong> — French, English or German, menus included.</p>
+        <p>The same tab sets the font size (Small, Normal, Large, XL) and corners (Standard, Rounded). Four font families are available via <strong>View → Font</strong>: System, Mono, Rounded, Serif. The interface <strong>language</strong> — French, English or German, menus included — is chosen in <em>Settings → General</em>.</p>
       </section>
 
-      <!-- ===================== 5. INTERFACES AUDIO ===================== -->
+      <!-- ===================== 5. AUDIO INTERFACES ===================== -->
       <section id="patch" class="doc-section">
         <h2>5. Audio interfaces &amp; patch</h2>
-        <p>VAREC relies on CoreAudio: any Mac-compatible interface can be used, including Dante Virtual Soundcard, RME MADI, Focusrite Red, etc. The input interface is chosen in the <strong>PATCH</strong> tab, the <strong>DEVICES</strong> card or <em>Settings → Audio</em>.</p>
+        <p>VAREC relies on CoreAudio: any Mac-compatible interface can be used, including Dante Virtual Soundcard, RME MADI, Focusrite Red, etc. The input interface is chosen in the <strong>INPUT DEVICE</strong> card, the monitoring output in the <strong>MONITOR</strong> card.</p>
 
         <h3>Selection</h3>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-device.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-device.webp" width="1500" height="420" alt="Clicking the INPUT DEVICE card lists the input interfaces." loading="lazy" decoding="async"></a><figcaption>Clicking the INPUT DEVICE card lists the input interfaces.</figcaption></figure>
         <ul>
-          <li><strong>Input interface</strong> — the one whose channels you are going to record.</li>
-          <li><strong>Output interface</strong> — the destination for headphone / control-room monitoring. On an interface with more than two outputs, choose the <strong>pair</strong> used for monitoring (1-2, 3-4…): it is remembered per interface. With no output interface selected, nothing is played at all — sound no longer falls back to the Mac's default output.</li>
-          <li><strong>Sample rate</strong> — <em>AUTO</em> to use the native rate, or a forced value. The menus only list the rates <strong>actually accepted by the interface</strong>, as reported by CoreAudio: on a fixed-48 kHz interface (an Allen &amp; Heath SQ, for example), 44.1 and 96 kHz are simply not offered.</li>
-          <li><strong>Buffer</strong> — 128 to 8192 samples, via the BUFFER card. Increase it if you notice <code>xrun</code>s (dropouts).</li>
+          <li><strong>Input interface</strong> (INPUT DEVICE card) — the one whose channels you are going to record.</li>
+          <li><strong>Output interface</strong> (MONITOR card) — the destination for headphone / control-room monitoring, on any pair or on a single channel of the interface. With no output chosen ("none"), nothing is played — sound does not go to the Mac's default output. See <a href="#metering">§13</a>.</li>
+          <li><strong>Sample rate</strong> (FORMAT card) — <em>AUTO</em> to use the native rate, or a forced value. The menu only lists the rates <strong>actually accepted by the interface</strong>, as reported by CoreAudio: on a fixed-48 kHz interface (an Allen &amp; Heath SQ, for example), 44.1 and 96 kHz are simply not offered.</li>
+          <li><strong>Buffer</strong> (BUFFER card) — <strong>Auto</strong>, or 128 to 8192 samples.</li>
         </ul>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-format.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-format.webp" width="1600" height="480" alt="The FORMAT card: codec, file mode and sample rate." loading="lazy" decoding="async"></a><figcaption>The FORMAT card: codec, file mode and sample rate.</figcaption></figure>
+
+        <h3>Automatic buffer</h3>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-buffer.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-buffer.webp" width="1500" height="660" alt="The BUFFER card menu." loading="lazy" decoding="async"></a><figcaption>The BUFFER card menu.</figcaption></figure>
+        <p>In <strong>Auto</strong> (active on every new project; the card then reads BUFFER AUTO), VAREC picks the size from the number of open channels and the sample rate, checks it for two seconds whenever a track is added or the interface changes, then watches the stream: at the first lost block, the buffer goes up one step and a message tells you. Nothing changes during a take: the increase waits for STOP. Choosing a size by hand turns Auto off.</p>
+        <p>The card's <strong>ring</strong> shows the engine's actual load: the processing time of a block relative to its duration. Hover over the card for the details (capture queue, lost blocks, input overflows, disk write queue), even during a take. The outline turns red for three seconds when a block is lost.</p>
 
         <div class="doc-callout">
           <strong>Changing the sample rate.</strong> The setting targets the interface by its <strong>UID</strong> rather than its name, and <strong>reads the value back after writing it</strong>: a silent refusal by the driver is reported as such, instead of being announced as a success followed by an unexplained return to the previous rate.
@@ -324,12 +364,14 @@
 
         <h3>Patch</h3>
         <p>The <strong>PATCH</strong> tab shows a grid: one row per channel, one column per physical input. Click a cell to assign the channel to that input.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/patch.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/patch.webp" width="1600" height="1000" alt="The PATCH tab. Stereo pairs (ST) take up two inputs." loading="lazy" decoding="async"></a><figcaption>The PATCH tab. Stereo pairs (ST) take up two inputs.</figcaption></figure>
         <ul>
           <li><kbd>⌘</kbd>+click, drag, then release — diagonal assignment of several channels.</li>
-          <li><strong>⟵ Straight</strong> — 1:1 patch; <strong>✕ Clear</strong> — clears the whole patch.</li>
+          <li><strong>Straight</strong> — 1:1 patch; <strong>Clear</strong> — clears the whole patch.</li>
           <li>Channel names can be edited directly in the grid; <strong>Batch</strong> opens batch creation.</li>
           <li>The patch is locked while recording.</li>
         </ul>
+        <figure class="doc-fig"><a href="/img/manuel/en/batch.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/batch.webp" width="980" height="800" alt="Batch channel creation (⌘T)." loading="lazy" decoding="async"></a><figcaption>Batch channel creation (⌘T).</figcaption></figure>
         <p>On REC, if armed channels are not assigned to any input, VAREC offers to disarm or keep them. Channels patched beyond the interface's inputs are reported in <strong>a single message</strong> giving their number and names.</p>
 
         <h3>Missing or slow-to-respond interface</h3>
@@ -338,11 +380,11 @@
           <li>The interface is remembered by a <strong>stable key</strong>, not by its position in the system list. VAREC therefore never restores an interface other than yours without telling you.</li>
           <li>If the expected interface is <strong>missing</strong>, VAREC starts on the first available one and tells you clearly, naming it.</li>
           <li>If the new interface does not respond, VAREC returns to the previous one <strong>keeping patch and arming</strong>.</li>
-          <li>A project prepared on a large interface opens on a smaller one: the monitoring channel count <strong>adapts to the interface actually in use</strong>.</li>
+          <li>A project prepared on a large interface opens on a smaller one: the channel count <strong>adapts to the interface actually in use</strong>.</li>
         </ul>
 
         <div class="doc-callout">
-          <strong>While recording.</strong> The input interface, sample rate, buffer and patch are locked. The <strong>monitoring output</strong>, however, can be changed on the fly, even mid-take, without touching the recording. Arming or disarming a track no longer restarts the audio engine: the other channels' VU meters keep running.
+          <strong>While recording.</strong> The input interface, sample rate, buffer and patch are locked. <strong>Monitoring</strong>, however, can be adjusted on the fly from the MONITOR card, even mid-take, without touching the recording.
         </div>
 
         <div class="doc-callout">
@@ -350,29 +392,36 @@
         </div>
       </section>
 
-      <!-- ===================== 6. ENREGISTREMENT ===================== -->
+      <!-- ===================== 6. RECORDING ===================== -->
       <section id="recording" class="doc-section">
         <h2>6. Multitrack recording</h2>
 
         <h3>Arming channels</h3>
-        <p>Click the track's <strong>R</strong> button, or press <kbd>A</kbd> or <kbd>R</kbd>, to arm a channel. Only armed channels produce an audio file. <strong>ARM ALL</strong>, above the tracks, arms everything; with no selection, <kbd>A</kbd> and <kbd>R</kbd> apply to every channel.</p>
+        <p>Click the track's <strong>R</strong> button, or press <kbd>A</kbd> or <kbd>R</kbd>, to arm a channel. Only armed channels produce an audio file. <strong>ARM ALL</strong>, above the tracks, arms everything; with no selection, <kbd>A</kbd> and <kbd>R</kbd> apply to every channel. An armed channel is recognisable by its red R badge. During the take, the R and ARM ALL buttons are greyed out.</p>
 
         <h3>Starting a take</h3>
         <p>Press <kbd>Space</kbd> or click the red <strong>REC</strong> button. Just before, VAREC <strong>checks the destination</strong>: folder exists, volume mounted, writing possible. If it fails, no take starts and a window offers to choose another folder, record to the Desktop or cancel (see <a href="#multidisk">§10</a>). The counter then starts and the WAV files are written continuously to every active drive.</p>
-        <p>The timecode stamped into the files is that of the <strong>first sample actually recorded</strong>, not the moment REC was pressed (audio starts 10 to 40 ms later); with LTC, frames are dated to the sample.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/rec-vu.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/rec-vu.webp" width="1600" height="1000" alt="During the take: red frame and clock, duration under the timecode, drive card writing." loading="lazy" decoding="async"></a><figcaption>During the take: red frame and clock, duration under the timecode, drive card writing.</figcaption></figure>
+        <p>The timecode stamped into the files is that of the <strong>first sample actually recorded</strong>, not the moment REC was pressed; with LTC, frames are dated to the sample.</p>
+        <p>Recording does not depend on monitoring: changing the monitoring or the output can neither stop nor delay the take.</p>
 
         <h3>Split, Stop &amp; False Take</h3>
         <ul>
-          <li><strong>Split</strong> — a second <kbd>Space</kbd> while recording cleanly closes the current files and opens new ones, without interruption. The take number increments and <strong>each file keeps its own timecode, number and notes</strong>.</li>
+          <li><strong>Split</strong> — a second <kbd>Space</kbd> while recording cleanly closes the current files and opens new ones, without interruption. The take number increments and <strong>each file keeps its own timecode, number and notes</strong>. The closed take appears in the TAKES tab right away. Space bar held down: a single REC, no burst of splits.</li>
           <li><strong>Stop</strong> — the ■ button or <em>Recording → Stop</em>, with confirmation. From the keyboard: hold <kbd>Esc</kbd> for <strong>3 seconds</strong> (a progress bar appears). WAV headers are finalised with the actual size.</li>
           <li><strong>False Take</strong> (<strong>✕</strong>) — stops the take after confirmation and marks it as a false start: the files get the <code>_FALSE</code> suffix and the take is flagged in the TAKES tab and the Sound Report.</li>
           <li><strong>Panic</strong> (<kbd>⌥</kbd>+<kbd>P</kbd>) — immediately finalises every file in case of a critical problem. A last resort.</li>
-          <li><strong>Reset Peaks</strong> (<kbd>⌥</kbd>+<kbd>R</kbd> or the <strong>↺ PEAK</strong> button) — resets the VU meter peaks.</li>
+          <li><strong>Reset Peaks</strong> (<kbd>⌥</kbd>+<kbd>R</kbd> or the <strong>PEAK</strong> button) — resets the VU meter peaks.</li>
         </ul>
+        <figure class="doc-fig"><a href="/img/manuel/en/falsetake-confirm.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/falsetake-confirm.webp" width="1120" height="540" alt="The False Take confirmation." loading="lazy" decoding="async"></a><figcaption>The False Take confirmation.</figcaption></figure>
         <p>Restarting REC right after a Stop is fine: VAREC waits until the previous take is fully closed — a few tenths of a second at most — so that no file is left without a header.</p>
+        <div class="doc-callout">
+          <strong>Sleep during a take.</strong> If the Mac goes to sleep while recording (lid closed, forced sleep), VAREC warns you on wake and cuts the take in two (split), so that what follows starts again on sound files.
+        </div>
 
         <h3>Auto start</h3>
-        <p>The <strong>⏱</strong> button in the top bar arms a trigger:</p>
+        <p>The <strong>clock</strong> button in the top bar arms a trigger:</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/autorec.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/autorec.webp" width="1080" height="700" alt="The auto start window." loading="lazy" decoding="async"></a><figcaption>The auto start window.</figcaption></figure>
         <ul>
           <li><strong>Scheduled time</strong> — start time and, optionally, end time.</li>
           <li><strong>Signal on stereo track</strong> — the take starts when the level of an <em>armed</em> stereo track exceeds a threshold in dBFS. Stopping is manual (single take), or automatic after an adjustable silence duration: VAREC then re-arms for the next take.</li>
@@ -380,32 +429,34 @@
         <p>Pre-roll is set in the same window, to keep the attack that precedes detection. While a trigger is armed, the Mac does not go to sleep from inactivity (closing a laptop lid still puts it to sleep). An armed trigger is never kept when the application is relaunched.</p>
 
         <h3>Pre-roll</h3>
-        <p>A 2, 5 or 10-second pre-roll can be enabled in <em>Settings → Record</em>. When you start a take, VAREC includes the seconds preceding the trigger (captured continuously in a circular buffer).</p>
+        <p>A 2, 5 or 10-second pre-roll can be enabled in <em>Settings → Recording</em>. When you start a take, VAREC includes the seconds preceding the trigger (captured continuously in a circular buffer).</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/set-record.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-record.webp" width="1600" height="1309" alt="Settings → Recording." loading="lazy" decoding="async"></a><figcaption>Settings → Recording.</figcaption></figure>
 
         <h3>Auto Peak Marker</h3>
-        <p>When the option is ticked in the <strong>Recording</strong> menu, every peak that reaches 0 dBFS during the take adds a <strong>TC-stamped note</strong> naming the channel, including in multi-mono. These markers appear as a red dot on the relevant track in playback, and in the Sound Report.</p>
+        <p>When the option is ticked in the <strong>Recording</strong> menu, every peak that reaches 0 dBFS during the take adds a <strong>TC-stamped note</strong> naming the channel, including in multi-mono. These markers appear as a red dot on the relevant track in playback, and can be included in the exports.</p>
 
         <h3>After the take</h3>
-        <p>Files are analysed on stop: those whose peak stays below –72 dBFS (channel with no signal) are prefixed <code>_VIDE_</code> and listed in a summary window.</p>
+        <p>Files are analysed on stop, over the <strong>whole duration of the take</strong>: those whose peak stays below –72 dBFS (channel with no signal) are prefixed <code>_VIDE_</code>. A healthy take ends without a window; a summary only opens if there is a problem (empty, missing or faulty file).</p>
 
         <h3>Live waveforms</h3>
-        <p>While recording, VAREC draws the waveform of each armed channel <strong>at the source</strong>, directly from the incoming audio. No disk read-back or decoding happens during the take, and capture is never touched. A multi-resolution cache keeps long takes light.</p>
+        <p>While recording, VAREC draws the waveform of each armed channel <strong>at the source</strong>, directly from the incoming audio. No disk read-back or decoding happens during the take, and capture is never touched.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/rec-wave.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/rec-wave.webp" width="1600" height="1000" alt="The waveform view (W) during a take, with VU meters overlaid." loading="lazy" decoding="async"></a><figcaption>The waveform view (W) during a take, with VU meters overlaid.</figcaption></figure>
         <ul>
-          <li>The <strong>“〜”</strong> button or the <kbd>W</kbd> key shows one waveform lane per armed channel, with a translucent VU meter on top. The selector next to it sets the displayed duration: <strong>5 s, 10 s, 30 s</strong> (default) or the whole take.</li>
-          <li><strong>Stereo pairs</strong> show both sides separately (L above R in horizontal view), at the same width as a mono channel.</li>
+          <li>The <kbd>W</kbd> key (or the View menu) shows one waveform lane per armed channel, with a translucent VU meter on top. The displayed duration can be set: <strong>5 s, 10 s, 30 s</strong> (default) or the whole take.</li>
+          <li><strong>Stereo pairs</strong> show both sides separately (L above R in horizontal view).</li>
           <li>Channels that are <strong>patched but not armed</strong> show their live level as a greyed-out VU.</li>
-          <li>In the <strong>solo panel</strong>, the interactive waveform is drawn from the start of the take, below the analysis tools. Select a passage to <strong>play it back</strong> (<strong>▶ Réécouter</strong>) or add a <strong>note</strong> to it (<strong>📝 Note</strong>): the range is written as a timestamped note in the iXML <code>&lt;NOTE&gt;</code>. Playback respects the state of the monitor output. During selection, the waveform freezes to make spotting easier; <kbd>Esc</kbd> or a single click resumes the live view.</li>
+          <li>In the <strong>solo panel</strong>, the interactive waveform is drawn from the start of the take, below the analysis tools. Select a passage to <strong>play it back</strong> (<strong>Replay</strong>) or add a <strong>note</strong> to it (<strong>Note</strong>): the range is written as a timestamped note in the iXML. During selection, the waveform freezes to make spotting easier; <kbd>Esc</kbd> or a single click resumes the live view.</li>
         </ul>
 
         <h3>Audio formats</h3>
         <table class="doc-table">
           <thead><tr><th>Format</th><th>Bits</th><th>Encoding</th><th>Use</th></tr></thead>
           <tbody>
-            <tr><td><strong>WAV 24</strong></td><td>24 bits</td><td>Signed PCM (3 bytes/sample)</td><td>Broadcast standard. 4 GB limit per file.</td></tr>
-            <tr><td><strong>WAV 32F</strong></td><td>32 bits</td><td>IEEE 754 float</td><td>Post-production, unlimited headroom, impossible to clip digitally.</td></tr>
-            <tr><td><strong>RF64</strong></td><td>24 bits</td><td>PCM, extended header</td><td>Files &gt; 4 GB without splitting.</td></tr>
+            <tr><td><strong>WAV 24</strong></td><td>24 bits</td><td>Signed PCM (3 bytes/sample)</td><td>Broadcast standard.</td></tr>
+            <tr><td><strong>WAV 32F</strong></td><td>32 bits</td><td>IEEE 754 float</td><td>Post-production: impossible to clip digitally.</td></tr>
           </tbody>
         </table>
+        <p>Files are standard WAV (BWF), readable everywhere.</p>
 
         <h3>File mode</h3>
         <ul>
@@ -414,20 +465,20 @@
         </ul>
 
         <h3>File naming</h3>
-        <p>Files are written to <code>{location}/{project}/{scene}/</code>. With no template, they are named <code>Project_T001_CH01_Name.wav</code>. In the <strong>METADATA</strong> tab, a custom template is built from tokens, with a live preview:</p>
+        <p>Files are written to <code>{location}/{project}/{scene}/</code>. With no template, they are named <code>Project_T001_CH01_Name.wav</code>. In the <strong>METADATA</strong> tab, a custom template is built from tokens:</p>
         <table class="doc-table">
           <thead><tr><th>Token</th><th>Value</th></tr></thead>
           <tbody>
             <tr><td><code>{projet}</code></td><td>Project name</td></tr>
             <tr><td><code>{scene}</code></td><td>Current scene (e.g. <code>S01A</code>)</td></tr>
             <tr><td><code>{take}</code></td><td>Take number on 3 digits (<code>001</code>)</td></tr>
-            <tr><td><code>{ch}</code></td><td>Channel number on 2 digits (<code>03</code>)</td></tr>
+            <tr><td><code>{ch}</code></td><td>Channel number on 2 digits (<code>03</code>); <code>MIX</code> for the MAIN MIX</td></tr>
             <tr><td><code>{nom}</code></td><td>Channel name</td></tr>
             <tr><td><code>{date}</code></td><td>Today's date (<code>YYYYMMDD</code>)</td></tr>
             <tr><td><code>{ingenieur}</code></td><td>Sound engineer's name</td></tr>
           </tbody>
         </table>
-        <p>Special characters are replaced with <code>_</code>. A channel renamed during a take keeps its new name in the metadata.</p>
+        <p>Special characters are replaced with <code>_</code>. With a template that has neither <code>{ch}</code> nor <code>{nom}</code>, each file still carries its track number: two files cannot receive the same name.</p>
         <div class="doc-callout">
           <strong>Take numbering per scene.</strong> The take number belongs to the current scene: on every scene change, VAREC scans the actual folder on disk and resumes at the highest number + 1. Numbering therefore survives going back to a previous scene and reopening the project. As long as no scene has been entered, no placeholder scene is injected into the file name and those takes are labelled <strong>NO SCENE</strong> in the Sound Report.
         </div>
@@ -436,28 +487,20 @@
         <p>Every file automatically includes:</p>
         <ul>
           <li>BWF timestamp (<code>OriginationTime</code>, <code>OriginationDate</code>)</li>
-          <li>Start timecode and frame rate (<code>TimeReference</code>) — pre-roll is taken into account, with no offset at conform in post-production</li>
-          <li>Scene, take, notes</li>
+          <li>Start timecode and frame rate (<code>TimeReference</code>), sample-accurate — pre-roll is taken into account, with no offset at conform in post-production</li>
+          <li>Scene, take, notes, and the take's <strong>status</strong> (circled, false start, wild track)</li>
           <li>Name of each track in <code>iXML/TRACK_LIST</code> — both channels of a stereo pair and of the MAIN MIX are declared</li>
-          <li>bext loudness fields compliant with EBU 3285 (“not set” rather than 0 LUFS when no measurement is available)</li>
+          <li>bext loudness fields compliant with EBU 3285</li>
         </ul>
 
-        <h3>Automatic split</h3>
-        <p>To avoid oversized files, VAREC can automatically split each take according to a per-format threshold, set in <em>Settings → Record → Auto split</em>:</p>
-        <table class="doc-table">
-          <thead><tr><th>Format</th><th>Default</th><th>Other choices</th></tr></thead>
-          <tbody>
-            <tr><td>WAV 24</td><td>2 h (≈ 1 GB / channel)</td><td>Off, 1 h, 4 h, 2 GB max, 4 GB max</td></tr>
-            <tr><td>WAV 32F</td><td>1 h 30 (≈ 1 GB / channel)</td><td>Off, 1 h, 3 h, 2 GB max, 4 GB max</td></tr>
-            <tr><td>RF64</td><td>24 h</td><td>Off, 4 h, 8 h, 100 GB max</td></tr>
-          </tbody>
-        </table>
+        <h3>Files larger than 4 GB</h3>
+        <p>There is no automatic split to configure. Each file is a regular WAV, and only switches to <strong>RF64</strong> if it exceeds 4 GB: no break and no new file, the take stays in one piece.</p>
         <div class="doc-callout">
-          <strong>4 GB safeguard.</strong> For non-RF64 WAV formats (the format's technical limit is 4 GB), VAREC automatically triggers a safety split before reaching the limit, with byte-accurate detection. No take is lost to a size overflow. The MAIN MIX file (fader mode) and the copies on backup drives follow the same split.
+          <strong>FAT32 drives.</strong> On a FAT32 drive, limited to 4 GB per file, VAREC opens a new file just before that limit and reports it in the log. The MAIN MIX file and the copies on backup drives follow the same rule.
         </div>
       </section>
 
-      <!-- ===================== 7. STÉRÉO, GROUPES & FADERS ===================== -->
+      <!-- ===================== 7. STEREO, GROUPS & FADERS ===================== -->
       <section id="stereo-groups" class="doc-section">
         <h2>7. Stereo, groups &amp; faders</h2>
 
@@ -466,97 +509,133 @@
           <thead><tr><th>Control</th><th>Effect</th></tr></thead>
           <tbody>
             <tr><td><strong>R</strong> (<kbd>A</kbd> or <kbd>R</kbd>)</td><td>Arms the channel for recording.</td></tr>
-            <tr><td><strong>MUTE</strong> (<kbd>M</kbd>)</td><td>Removes the channel from monitoring (recording continues if armed).</td></tr>
-            <tr><td><strong>SOLO</strong> (<kbd>S</kbd>)</td><td>Isolates the channel for monitoring and opens its analysis panel. Several solos add up.</td></tr>
+            <tr><td><strong>Headphones</strong> (<kbd>S</kbd>)</td><td>Outside fader mode: monitors the channel (solo) and opens its analysis panel. Several solos add up. The default track's headphones button is lit as long as no other track is soloed: that is the one you hear.</td></tr>
+            <tr><td><strong>M / S</strong> (<kbd>M</kbd>, <kbd>S</kbd>)</td><td>In fader mode: mute and solo of the strip. Mutes are only used in fader mode; they are kept when you leave it.</td></tr>
             <tr><td><strong>Name</strong></td><td>Double-click to rename (used in the file name and in iXML).</td></tr>
           </tbody>
         </table>
-        <p>Select a track with a click, a range with <kbd>⇧</kbd>+click, everything with <kbd>⌘</kbd>+<kbd>A</kbd>. With no selection, <kbd>A</kbd>, <kbd>R</kbd> and <kbd>M</kbd> apply to every channel; <kbd>S</kbd> requires a selection. <strong>Right-clicking</strong> a track opens a menu: arm, mute, solo, link as stereo, select all, rename, change group, new group, delete.</p>
-        <p><strong>✕ MUTE</strong> and <strong>✕ SOLO</strong> (at the top of the channel area) clear every mute or every solo in one click, with immediate effect on monitoring. <strong>✕ SOLO</strong> also releases the analyser, which no longer keeps running in the background on the previously soloed channel.</p>
+        <p>Select a track with a click, a range with <kbd>⇧</kbd>+click, everything with <kbd>⌘</kbd>+<kbd>A</kbd>. With no selection, <kbd>A</kbd>, <kbd>R</kbd> and <kbd>M</kbd> apply to every channel; <kbd>S</kbd> requires a selection.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/track-menu.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/track-menu.webp" width="1500" height="840" alt="A track&#x27;s menu (right-click)." loading="lazy" decoding="async"></a><figcaption>A track's menu (right-click).</figcaption></figure>
+        <p><strong>Right-clicking</strong> a track opens a menu: arm, mute, solo, link as stereo, select all, rename, <strong>color</strong>, new group, delete.</p>
 
         <h3>Stereo pairs</h3>
         <p>Three ways to create a stereo pair:</p>
         <ul>
           <li><kbd>⌥</kbd>+<kbd>T</kbd> adds a stereo channel directly.</li>
-          <li>Select two channels, right-click → <strong>⇌ Link as stereo</strong>.</li>
+          <li>Select two channels, right-click → <strong>Link as stereo</strong>.</li>
           <li>When two channels receive a strongly correlated signal, VAREC offers to create the pair (<strong>automatic detection</strong>).</li>
         </ul>
-        <p>A pair takes up a single track with two L / R meters and, in multi-mono, produces an interleaved stereo file with the <code>_STEREO</code> suffix. Mute, solo and fader apply to both sides, and soloing a pair is heard <strong>in stereo</strong>. The <strong>⊠ SÉPARER</strong> button, shown when hovering the track, splits the pair. A pair counts as two channels in the diagnostics and disk-space estimates; pairs can be multi-selected and grouped with mono tracks.</p>
+        <p>A pair takes up a single track with two L / R meters and, in multi-mono, produces a stereo file with the <code>_STEREO</code> suffix. The track carries both names ("CH 01/02", "Boom/HF1") and each channel gets its original name back when the pair is split. Mute, solo and fader apply to both sides, and soloing a pair is heard <strong>in stereo</strong>. A pair counts as two channels in the disk-space estimates; pairs can be multi-selected and grouped with mono tracks.</p>
 
         <h3>Groups</h3>
-        <p>To gather contiguous channels (every track of a drum kit, of an actor…) under a shared colour bar:</p>
+        <p>To gather contiguous channels (every track of a drum kit, of an actor…) under a shared colour:</p>
         <ol>
           <li>Select the channels (click + <kbd>⇧</kbd>).</li>
-          <li>Press <kbd>⌘</kbd>+<kbd>G</kbd> — or right-click → <strong>＋ New group…</strong> to choose name and colour.</li>
-          <li>Double-click the group label to rename it; right-click → <strong>⇄ Change group</strong> to move a track into it.</li>
+          <li>Press <kbd>⌘</kbd>+<kbd>G</kbd> — or right-click → <strong>New group…</strong> to choose name and colour.</li>
+          <li>Double-click the group's badge to rename it.</li>
         </ol>
-        <p>Each group header carries its own <strong>ARM</strong>, <strong>MUTE</strong> and <strong>SOLO</strong> buttons, applied to all its channels. The group colour carries over to take playback.</p>
+        <p>Each group's badge carries its own <strong>ARM</strong> button (and MUTE / SOLO in fader mode), applied to all its channels. The group colour carries over to take playback.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/group-fold.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/group-fold.webp" width="1600" height="1000" alt="The DRUMS group folded: its VU meters fit within the height of one track." loading="lazy" decoding="async"></a><figcaption>The DRUMS group folded: its VU meters fit within the height of one track.</figcaption></figure>
+        <p><strong>Foldable groups.</strong> The arrow on the badge collapses the group: all that remains of its tracks is their VU meters, all within the height of one track (or its width in vertical view). A double-click on that row, or the arrow, expands it. The state is saved with the project.</p>
 
         <h3>Fader Mode &amp; MAIN MIX</h3>
-        <p>Enabled when creating the session or in <em>Settings → General</em>, fader mode adds to each channel:</p>
+        <p>Enabled in <em>Settings → General</em>, fader mode turns each track into a console strip:</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/fader.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/fader.webp" width="1600" height="1000" alt="Fader mode: mute, solo, FX, pan and fader per strip, FX buses and MAIN MIX at the bottom." loading="lazy" decoding="async"></a><figcaption>Fader mode: mute, solo, FX, pan and fader per strip, FX buses and MAIN MIX at the bottom.</figcaption></figure>
         <ul>
-          <li>a <strong>fader</strong> (double-click: back to 0 dB) — dragging a selected channel's fader moves the whole selection while keeping the offsets; a stereo pair has its own fader;</li>
-          <li>a <strong>pan</strong> control (double-click <strong>C</strong>: back to centre); on a stereo pair it acts as a balance. At centre, the level is the same as in earlier sessions.</li>
+          <li>a <strong>fader</strong> (double-click: back to 0 dB) — dragging a selected channel's fader moves the whole selection while keeping the offsets, each fader stopping at its end stop without blocking the others. On a trackpad, a two-finger drag over a selected track moves the selection's faders;</li>
+          <li>a <strong>pan</strong> control (double-click <strong>C</strong>: back to centre); on a stereo pair it acts as a balance;</li>
+          <li>an <strong>FX</strong> button: equaliser, compressor and sends (see below).</li>
         </ul>
-        <p>A <strong>MAIN MIX</strong> track appears at the bottom of the list: it is recorded to a separate stereo file, computed <strong>exactly like what you hear</strong>. The channels themselves are still recorded without fader, at their input level. Fader positions are stored at the start of every take.</p>
+        <p>A <strong>MAIN MIX</strong> track appears at the bottom of the list: it is recorded to a separate stereo file, computed <strong>exactly like what you hear</strong>, effects included. The track files themselves stay raw: no fader, no effect, at their input level. The MAIN MIX has its own <strong>R</strong> arm button: when disarmed, the take writes no MAIN MIX file. It is copied to the backup drives like the tracks.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/fader-vert.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/fader-vert.webp" width="1600" height="1000" alt="Fader mode in vertical view: strips, FX buses and MAIN MIX." loading="lazy" decoding="async"></a><figcaption>Fader mode in vertical view: strips, FX buses and MAIN MIX.</figcaption></figure>
+
+        <h3>Effects (fader mode)</h3>
+        <p>A strip's <strong>FX</strong> button opens its panel below the track:</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/fader-fx.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/fader-fx.webp" width="1600" height="1000" alt="The FX panel: equaliser, compressor with its meters, sends to the buses." loading="lazy" decoding="async"></a><figcaption>The FX panel: equaliser, compressor with its meters, sends to the buses.</figcaption></figure>
+        <ul>
+          <li><strong>Parametric equaliser</strong> — high-pass from 6 to 24 dB/oct and 4 bands. The curve shows the channel's spectrum, before and after correction.</li>
+          <li><strong>Compressor</strong> — threshold, ratio, knee, attack, release, gain, with its IN, GR (gain reduction) and OUT meters.</li>
+          <li><strong>Sends to 4 FX buses</strong> — reverb or delay, with 11 reverbs and 7 delays ready to use. The buses appear below the tracks (FX BUS) with their fader and their EDIT button.</li>
+        </ul>
+        <p>Effects are heard in monitoring and written to the MAIN MIX file. The settings are saved in the project; a new project starts from scratch (0 dB, centre, no effect). In eco mode, reverbs are switched off.</p>
+        <p>Two toolbar buttons, <strong>ANALYSIS</strong> and <strong>FX</strong>, each open a <strong>detached window</strong>. The ANALYSIS window chooses what it analyses: the soloed channel, the selected channel, a channel from the list or the MAIN MIX (as written to the file). The FX window follows the soloed channel or the selected channel. In fader mode, solo is only used for listening.</p>
 
         <h3>Solo &amp; monitoring</h3>
         <p>Solo is a <strong>temporary listening state</strong>. It is not saved in the session file: a session never opens with a soloed channel.</p>
         <ul>
-          <li>A channel that is both muted and soloed stays silent, in every mode.</li>
+          <li>A channel that is both muted and soloed stays silent.</li>
           <li><strong>Pairing a soloed channel as stereo</strong> moves the solo onto the left channel.</li>
-          <li><strong>Leaving fader mode</strong> releases group solos.</li>
-          <li>The <strong>⊕ Phase</strong> tool puts its reference channel in solo — with a visible indicator — and releases it however the panel is closed.</li>
+          <li>The <strong>Phase</strong> tool puts its reference channel in solo — with a visible indicator — and releases it however the panel is closed.</li>
+          <li>Turning on fader mode, linking or splitting a pair cuts neither monitoring nor the VU meters.</li>
         </ul>
       </section>
 
-      <!-- ===================== 8. NOTES DE PRISE ===================== -->
+      <!-- ===================== 8. TAKE NOTES ===================== -->
       <section id="notes" class="doc-section">
         <h2>8. Take notes</h2>
-        <p>Press <kbd>N</kbd> or click the <strong>NOTES</strong> card to open the <strong>NOTES — CURRENT TAKE</strong> panel. While recording, the note is stamped with the timecode of the moment the panel opens.</p>
+        <p>Press <kbd>N</kbd> or click the <strong>NOTES &amp; MARKERS</strong> card: the input opens in the centre of the screen, in large type. While recording, the note is stamped with the timecode of the moment the panel opens.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/notes-panel.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/notes-panel.webp" width="1600" height="1000" alt="Entering a note during the take. The previous, timestamped note is recalled above." loading="lazy" decoding="async"></a><figcaption>Entering a note during the take. The previous, timestamped note is recalled above.</figcaption></figure>
         <ul>
-          <li><kbd>↵ Return</kbd> — saves the note and closes the panel.</li>
-          <li><kbd>⇧</kbd>+<kbd>↵ Return</kbd> — new line without closing.</li>
-          <li>The current take's note history is listed above the input field.</li>
+          <li><kbd>↵ Enter</kbd> — saves the note and closes the panel.</li>
+          <li><kbd>⇧</kbd>+<kbd>↵ Enter</kbd> — new line without closing.</li>
+          <li>The current take's note history is listed above the input field; the NOTES &amp; MARKERS card shows its last three lines.</li>
         </ul>
         <p>Notes are attached to the take in the project file, written to the iXML of every file concerned, shown on the playback timeline, included in the Sound Report and exportable as DAW markers (see <a href="#takes">§9</a>). <em>Auto Peak Marker</em> peak markers are added to them automatically.</p>
-        <p>After the take, notes are edited from the <strong>TAKES</strong> tab (see <a href="#takes">§9</a>), where <kbd>N</kbd> also adds a note at the playback position.</p>
+        <p>After the take, notes are edited from the <strong>TAKES</strong> tab (see <a href="#takes">§9</a>), where <kbd>N</kbd> also adds a note at the playback position or on a selected range.</p>
       </section>
 
-      <!-- ===================== 9. PRISES ===================== -->
+      <!-- ===================== 9. TAKES ===================== -->
       <section id="takes" class="doc-section">
         <h2>9. Takes, scenes &amp; playback</h2>
-        <p>The <strong>TAKES</strong> tab (<kbd>⌘</kbd>+<kbd>3</kbd>) lists the project's takes, <strong>grouped by scene</strong>, each with its start timecode, duration, notes and track count. The list is rebuilt from the recorded files: it is intact after a relaunch (<strong>↻</strong> button to re-read the folder). During a recording, the list is frozen.</p>
+        <p>The <strong>TAKES</strong> tab (<kbd>⌘</kbd>+<kbd>3</kbd>) lists the project's takes, <strong>grouped by scene</strong>, each with its start timecode, duration, notes and track count. The list can be sorted by scene or by timecode (click the header). It brings together the project's take records and the files found on disk: it is intact after a relaunch (<strong>↻</strong> button to re-read the folder), and a take closed by a split appears in it without waiting for STOP.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/takes-list.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/takes-list.webp" width="1600" height="1000" alt="The TAKES tab: the next take at the top, then the takes by scene. On the right of each row, the cloud button and the status dot." loading="lazy" decoding="async"></a><figcaption>The TAKES tab: the next take at the top, then the takes by scene. On the right of each row, the cloud button and the status dot.</figcaption></figure>
 
         <h3>Status and notes</h3>
         <ul>
-          <li><strong>Status dot</strong> — a click cycles the take from <em>circled</em> to <em>false start</em>, then to no status. The status appears in the Sound Report.</li>
+          <li><strong>Status dot</strong> — a click cycles the take through the statuses <em>circled</em> (Circled), <em>false start</em> (False start), <em>wild track</em>, then none. The status appears in the Sound Report and is written to the files' iXML, without touching the audio.</li>
+          <li><strong>Cloud button</strong> — grey as long as the take has not been uploaded (a click uploads it), blue during the upload, green once online (a click copies the project link).</li>
           <li><strong>Notes</strong> — right-click a take's notes cell to edit all its notes: one note per line; a timecode at the start of a line (<code>[10:37:22:00]</code>) places it on the timeline.</li>
         </ul>
 
         <h3>Scenes</h3>
         <p>Scenes are managed here, with the green <strong>+ NEW SCENE</strong> button: enter its name and take numbering restarts at T001. Created during a recording, the new scene applies to the next take. Each scene has its own sub-folder in the project folder.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/scene.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/scene.webp" width="1060" height="580" alt="Creating a scene." loading="lazy" decoding="async"></a><figcaption>Creating a scene.</figcaption></figure>
 
         <h3>Playback</h3>
-        <p>Clicking a take displays it in place of the live tracks: every track with its full waveform, laid out like the REC waveform view (groups, colours, VU meters), under a <strong>timecode timeline</strong> carrying the notes. Automatic peak markers show as a red dot on the relevant track. The REC button turns into <strong>PLAY</strong>.</p>
+        <p>Clicking a take displays it in place of the live tracks: every track with its full waveform, laid out like the REC waveform view (groups, colours), under a <strong>timecode timeline</strong> carrying the notes. Automatic peak markers show as a red dot on the relevant track. The REC button turns into <strong>PLAY</strong>.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/takes-playback.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/takes-playback.webp" width="1600" height="1000" alt="Playing back a take: notes as flags on the timeline, playhead, tracks in their group colours." loading="lazy" decoding="async"></a><figcaption>Playing back a take: notes as flags on the timeline, playhead, tracks in their group colours.</figcaption></figure>
         <table class="doc-table">
           <thead><tr><th>Action</th><th>Command</th></tr></thead>
           <tbody>
             <tr><td>Play / pause</td><td><kbd>Space</kbd> or the PLAY button</td></tr>
             <tr><td>Back to live</td><td><kbd>Esc</kbd></td></tr>
-            <tr><td>Previous / next note</td><td><kbd>←</kbd> <kbd>→</kbd> (with <kbd>⇧</kbd>: ±5 s)</td></tr>
+            <tr><td>Previous / next marker (notes and peaks)</td><td><kbd>←</kbd> <kbd>→</kbd> (with <kbd>⇧</kbd>: ±5 s)</td></tr>
             <tr><td>Previous / next take</td><td><kbd>↑</kbd> <kbd>↓</kbd></td></tr>
-            <tr><td>Note at the playback position</td><td><kbd>N</kbd></td></tr>
-            <tr><td>Zoom</td><td><kbd>⌘</kbd> + scroll wheel, trackpad pinch, <kbd>+</kbd> <kbd>−</kbd>, <kbd>0</kbd> for the whole take</td></tr>
+            <tr><td>Select a range</td><td>Drag on the ruler or on a track</td></tr>
+            <tr><td>Note at the playback position, or on the range</td><td><kbd>N</kbd></td></tr>
+            <tr><td>Zoom</td><td><kbd>⌘</kbd> + scroll wheel, trackpad pinch, <kbd>+</kbd> <kbd>−</kbd>, <kbd>0</kbd> or FIT for the whole take</td></tr>
           </tbody>
         </table>
-        <p>Playback goes to the monitoring output, following <strong>the same rules as monitoring</strong>: monitor on or off, solo, default track, volume. In fader mode, the recorded MAIN MIX is played if it exists; otherwise the tracks are mixed with the faders as they were at the start of the take. Live monitoring is muted while playing.</p>
+        <p>Playback reads <strong>every track from disk</strong>, not limited to stereo, and goes to the monitoring output following the same rules as monitoring: solo, default track, volume. A stereo pair recorded in poly plays back L on the left, R on the right. In fader mode, the recorded MAIN MIX is played if it exists.</p>
+        <p>During playback, a track's headphones button opens the <strong>analysis tools</strong> below it (Spectrum, Spectrogram, Peak, Loudness, Intonation, Phase), as in REC, on the track as recorded. The Phase tool reads 5 seconds around the playhead; "Write corrected file" creates a shifted copy next to the original, which stays intact.</p>
         <div class="doc-callout">
           <strong>REC always wins.</strong> A recording started by any means (button, MIDI, auto start) first leaves playback: REC is never blocked.
         </div>
 
-        <h3>Markers for your DAW</h3>
-        <p>The <strong>MARKERS</strong> button of the TAKES tab exports the <strong>timestamped notes</strong> and the <strong>start of every take</strong> as markers, ready to import into your editing software with no converter.</p>
+        <h3>Virtual soundcheck</h3>
+        <p>The <strong>VSC</strong> button in the take's bar routes each track to an output of the interface, with no processing, to set up a console on a recorded take.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/vsc.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/vsc.webp" width="1320" height="1380" alt="The virtual soundcheck window." loading="lazy" decoding="async"></a><figcaption>The virtual soundcheck window.</figcaption></figure>
+        <ul>
+          <li>By default, track N → output N; the MAIN MIX is not sent.</li>
+          <li>The drive's throughput is checked before playback: a drive that is too slow refuses the VSC with a message.</li>
+          <li>Recording during a virtual soundcheck is not possible: REC always stops playback.</li>
+        </ul>
+
+        <h3>SHARE and markers for your DAW</h3>
+        <p>The <strong>SHARE</strong> button of the TAKES tab sends the audio files, the sound report (PDF or CSV, with or without peak markers) and the markers to the <strong>project's cloud folder</strong>. Takes that are not online yet go first, with their progress shown in the window; then an email opens in your mail app with <strong>a single link</strong>. The window also shows the folder's <strong>QR code</strong>; a click enlarges it so it can be photographed with a phone.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/share.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/share.webp" width="1260" height="1340" alt="The SHARE window: audio files, sound report and markers." loading="lazy" decoding="async"></a><figcaption>The SHARE window: audio files, sound report and markers.</figcaption></figure>
+        <p>The <strong>markers</strong> are the <strong>timestamped notes</strong> and the <strong>start of every take</strong>, as markers ready to import into your editing software with no converter. "Export the markers to disk…" writes them to a folder instead of sending them.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/markers.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/markers.webp" width="1200" height="900" alt="Exporting the markers to disk." loading="lazy" decoding="async"></a><figcaption>Exporting the markers to disk.</figcaption></figure>
         <table class="doc-table">
           <thead><tr><th>Format</th><th>Software</th></tr></thead>
           <tbody>
@@ -565,23 +644,24 @@
             <tr><td><strong>XML</strong></td><td>Premiere.</td></tr>
           </tbody>
         </table>
-        <p>The export covers either the <strong>displayed take</strong>, the <strong>scene</strong> or <strong>every take</strong>. <em>Auto Peak Marker</em> peak markers can optionally be included.</p>
+        <p>The export covers either the <strong>displayed take</strong>, the <strong>scene</strong> or <strong>every take</strong>, at the frame rate and session start TC indicated. <em>Auto Peak Marker</em> peak markers can optionally be included.</p>
       </section>
 
-      <!-- ===================== 10. MULTI-DISQUE ===================== -->
+      <!-- ===================== 10. MULTI-DISK ===================== -->
       <section id="multidisk" class="doc-section">
         <h2>10. Simultaneous multi-disk</h2>
         <p>VAREC can write the same WAV file to several drives at once. This is <strong>true real-time redundancy</strong> — not a copy made afterwards.</p>
 
         <h3>Destination and backup drives</h3>
-        <p>In the bottom bar, the card marked <strong>●</strong> (red outline) is the <strong>recording destination</strong>: click it to change folder. The other cards are <strong>backup drives</strong>: when ticked, they receive a simultaneous copy of every take. Each card shows free space and remaining recording time, updated during the take.</p>
+        <p>In the bottom bar, the card marked <strong>●</strong> is the <strong>recording destination</strong>: click it to change folder. The other cards are <strong>backup drives</strong>: when ticked, they receive a simultaneous copy of every take. Each card carries the volume's name (editable) and shows free space and remaining recording time, updated during the take.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-disk.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-disk.webp" width="1500" height="500" alt="A drive card&#x27;s menu (right-click)." loading="lazy" decoding="async"></a><figcaption>A drive card's menu (right-click).</figcaption></figure>
         <ul>
           <li><strong>＋ Drive</strong> — adds a backup drive by choosing its folder; it is checked before being accepted.</li>
-          <li><strong>Right-click</strong> a card — change the folder (the action says whether it is the destination or a backup), reveal in Finder, rename, delete.</li>
-          <li>A ticked drive is checked as soon as it is enabled, not at REC time.</li>
-          <li>Each backup drive is isolated: if it becomes unavailable (full, ejected, read-only), it is dropped with a message naming it and the take continues on the others.</li>
-          <li>If the destination drive is unplugged during the take, recording is stopped cleanly.</li>
-          <li>While recording, an alert appears as soon as an active drive falls below <strong>10 GB</strong> free.</li>
+          <li><strong>Right-click</strong> a card — change the folder, reveal in Finder, rename, delete.</li>
+          <li><strong>Colours</strong> — the destination turns solid red during REC; the gauge takes the colour of the remaining time (orange under 2 h, red under 30 min); a drive in error (unplugged, no longer responding) blinks red.</li>
+          <li>Each drive has its <strong>own write thread</strong>. A backup drive that is slow, stuck or unplugged is dropped after 3 s, with a message naming it, without ever holding back the main drive.</li>
+          <li>If the <strong>main drive</strong> is full or unplugged during the take, recording <strong>continues on the backup drives</strong>.</li>
+          <li>A "Main drive almost full" alert precedes write errors.</li>
         </ul>
 
         <div class="doc-callout">
@@ -597,7 +677,7 @@
         </div>
 
         <h3>Organisation on disk</h3>
-        <p>Each session creates a <code>{project}/{scene}/</code> folder in the destination and in every backup drive, with the same structure. The <code>{project}.varec</code> project file is saved in the destination's project folder.</p>
+        <p>Each session creates a <code>{project}/{scene}/</code> folder in the destination and in every backup drive, with the same structure. The <code>{project}.varec</code> project file is saved in the destination's project folder. If you move a project's folder, takes are read back, and new ones written, in the folder of the <code>.varec</code> file.</p>
       </section>
 
       <!-- ===================== 11. TIMECODE ===================== -->
@@ -606,27 +686,36 @@
         <p>The <strong>clock</strong> at the top of the window shows the active source's timecode and, underneath, the current take's duration (in playback: position and take length).</p>
 
         <h3>TC card</h3>
-        <p>Every timecode setting is gathered in the <strong>TC card</strong> of the bottom bar. A click on the card or on the clock opens its panel:</p>
+        <p>Every timecode setting is gathered in the <strong>TC card</strong> of the bottom bar. A click on the card opens its panel:</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-tc.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-tc.webp" width="1100" height="460" alt="The TC card&#x27;s panel: source and frame rate." loading="lazy" decoding="async"></a><figcaption>The TC card's panel: source and frame rate.</figcaption></figure>
         <ul>
-          <li>Current TC and <strong>status</strong> (age of the last frame received).</li>
-          <li><strong>Source</strong>: Time of Day / Tentacle / LTC.</li>
+          <li>Current TC and source <strong>status</strong>.</li>
+          <li><strong>Source</strong>: Time of Day / Bluetooth / LTC.</li>
           <li><strong>Frame rate</strong> and, for LTC, the input (<strong>Auto</strong> or a chosen channel).</li>
-          <li><strong>Tentacle</strong> devices: Bluetooth scan and connection.</li>
+          <li>With Bluetooth: list of boxes in range and connection.</li>
         </ul>
-        <p>The card shows the reception state — synced, device detected or no signal — as “source · fps”. The settings are mirrored in <em>Settings → Timecode</em>. Source and frame rate are locked while recording.</p>
+        <p>The card shows the reception state as "source · frame rate". The card does not open while recording: source and frame rate are locked.</p>
 
         <h3>LTC (Linear Timecode)</h3>
-        <p>Receives LTC on an audio input of the interface. In <strong>Auto</strong>, VAREC searches for the signal on <strong>every input</strong> — patched channels first — and locks onto the one carrying it, with no manual setup; you can also force a channel. LTC is decoded even if the channel is neither armed nor patched. Automatic jam sync on signal loss, then resume.</p>
+        <p>Receives LTC on an audio input of the interface. In <strong>Auto</strong> (the default setting), VAREC searches for the signal on <strong>every input</strong> — patched channels first — and locks onto the one carrying it; you can also force a channel. LTC is decoded by the audio engine and dated to the sample, even if the channel is neither armed nor patched.</p>
+        <div class="doc-callout">
+          <strong>Known limitation.</strong> Drop-frame LTC received on an audio input is still read as non-drop.
+        </div>
 
-        <h3>Tentacle Sync E (Bluetooth)</h3>
-        <p>Choose the Tentacle source, then <strong>🔵 Scan…</strong>: <strong>every Tentacle in range</strong> is listed; click the one to use (<em>Disconnect</em> to release it). VAREC reads TC without a cable. It is the most practical option for light shoots.</p>
-        <p>For a lighter startup, the Bluetooth scan does not run at launch: it only starts on your first action (arming, monitoring, recording) when the source is Tentacle, or as soon as you choose it. The macOS Bluetooth permission prompt then appears at the relevant moment.</p>
+        <h3>Bluetooth: Tentacle Sync E and Deity TC-1</h3>
+        <p>Choose the <strong>Bluetooth</strong> source: the boxes in range are listed, with their type next to the name. Click the one to use (<em>Disconnect</em> to release it). VAREC reads TC without a cable.</p>
+        <ul>
+          <li>A <strong>Deity TC-1</strong>'s frame rate is detected and VAREC offers to apply it (23.976 to 60 fps, 29.97 DF included). Note: a TC-1 that has been switched back on restarts from 00:00:00 and must be re-jammed.</li>
+          <li>If the box switches off or moves out of range, VAREC reconnects by itself as soon as it comes back.</li>
+          <li>When the device has sent nothing for 2 seconds, the TC card turns red and shows "Signal lost".</li>
+        </ul>
+        <p>The Bluetooth scan only starts once the Bluetooth source is chosen: the macOS Bluetooth permission prompt then appears at the relevant moment.</p>
 
         <h3>Time of Day (TOD)</h3>
         <p>Uses the system clock as the TC source. Ideal for documentary and news work, where syncing to real time simplifies post-production.</p>
 
         <h3>Frame rate</h3>
-        <p>The frame rate (<strong>23.976 / 24 / 25 / 29.97 DF / 30 / 50 / 59.94 / 60 fps</strong>) is set in the TC card or in <em>Settings → Timecode</em>. It is written to the BWF header (<code>TimeReference</code>) and to the iXML block, ensuring compatibility with professional NLEs (Pro Tools, Avid, DaVinci Resolve, Reaper).</p>
+        <p>The frame rate (<strong>23.976 / 24 / 25 / 29.97 NDF / 29.97 DF / 30 / 50 / 59.94 NDF / 59.94 DF / 60 fps</strong>) is set in the TC card. It is written to the BWF header (<code>TimeReference</code>) and to the iXML block, ensuring compatibility with post-production software (Pro Tools, Avid, DaVinci Resolve, Reaper). In <strong>drop-frame</strong>, the displayed timecode, the one in the files, the sound report and the marker export all take it into account.</p>
 
         <div class="doc-callout">
           <strong>Clock drift.</strong> The audio interface's clock is not slaved to the timecode generator. At the end of a take, VAREC measures the gap between audio duration and TC duration and warns you if the drift becomes significant (beyond 100 ppm, about 360 ms per hour) — enough to explain a conform that slips.
@@ -636,130 +725,158 @@
       <!-- ===================== 12. SOUND REPORT ===================== -->
       <section id="report" class="doc-section">
         <h2>12. Sound Report</h2>
-        <p>The Sound Report is generated on demand from the <strong>METADATA</strong> tab, which shows a preview. It gathers all the information post-production needs.</p>
+        <p>The Sound Report is prepared in the <strong>METADATA</strong> tab, which brings together the project information, the file name template and the report preview.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/meta.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/meta.webp" width="1600" height="1000" alt="The METADATA tab: project, file name, then the sound report and its preview." loading="lazy" decoding="async"></a><figcaption>The METADATA tab: project, file name, then the sound report and its preview.</figcaption></figure>
 
         <h3>Contents</h3>
+        <p>Each take has its own <strong>record</strong>, frozen at REC, at STOP and at split: armed tracks and their names at that moment. The report therefore does not depend on the state of the tracks at export time. It brings together these records and the files found on disk: a take stays listed after a crash, and is marked "files missing from disk" if the drive is no longer connected.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/report-preview.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/report-preview.webp" width="1318" height="680" alt="The sound report preview." loading="lazy" decoding="async"></a><figcaption>The sound report preview.</figcaption></figure>
         <ul>
-          <li><strong>Production header</strong> — project, date, production, sound engineer, contact, session folder, project notes.</li>
-          <li><strong>Takes by scene</strong> — scene (or “NO SCENE”), take, <strong>status</strong> (circled / false start), TC IN, TC OUT, duration, cloud links, then the take's notes on a full-width row (peak markers included).</li>
-          <li><strong>Peak per channel</strong> — the true maximum reached during the take (not the VU meter's instantaneous value), with mono / stereo mode, without duplicates for pairs.</li>
+          <li><strong>Production header</strong> — project, date, production, sound engineer, contact, format, frame rate, number of takes and total duration, folder, project notes.</li>
+          <li><strong>Takes by scene</strong> — scene (or "NO SCENE"), take, <strong>status</strong>, TC IN, TC OUT and duration <strong>to the frame</strong>, cloud link, then the take's file and notes.</li>
+          <li><strong>Tracks</strong> — one column per track up to 16 tracks, a list under the take beyond that.</li>
         </ul>
+        <p>Scenes are sorted naturally (2 before 10) and takes beyond 999 are handled.</p>
 
         <h3>Available exports</h3>
         <table class="doc-table">
           <thead><tr><th>Export</th><th>Use</th></tr></thead>
           <tbody>
-            <tr><td><strong>PDF</strong></td><td>Laid-out report, native vector PDF.</td></tr>
-            <tr><td><strong>CSV</strong></td><td>Compatible with Excel, Google Sheets, databases. Ideal for feeding a production tool.</td></tr>
-            <tr><td><strong>📧 Email</strong></td><td>Prepares a “SOUND REPORT – project” message addressed to the project contact, with the PDF attached and, if cloud links exist, an HTML page to download every file. Mail opens with the attachments.</td></tr>
+            <tr><td><strong>Export PDF</strong></td><td>A4 landscape report, in the interface language, with a repeated header and "page x / y".</td></tr>
+            <tr><td><strong>Export CSV</strong></td><td>One row per take, one column per track. Compatible with Excel, Google Sheets, databases.</td></tr>
+            <tr><td><strong>SHARE</strong></td><td>Opens the takes' SHARE (see <a href="#takes">§9</a>): the report goes to the project's cloud folder with the audio files, and an email containing the link opens in your default mail client.</td></tr>
           </tbody>
         </table>
       </section>
 
-      <!-- ===================== 13. VU MÈTRES, ÉCOUTE & ANALYSE ===================== -->
+      <!-- ===================== 13. VU METERS, MONITORING & ANALYSIS ===================== -->
       <section id="metering" class="doc-section">
         <h2>13. VU meters, monitoring &amp; analysis tools</h2>
-        <p>VU meters are <strong>active as soon as the application opens</strong>: there is no need to arm a channel to check its inputs. Channels that are <strong>patched but not armed</strong> show their live level greyed out.</p>
+        <p>VU meters are <strong>active as soon as the application opens</strong>: there is no need to arm a channel to check its inputs. Channels that are <strong>patched but not armed</strong> show their live level greyed out. Levels are measured by the audio engine, outside the interface.</p>
 
         <h3>Metering modes</h3>
         <ul>
           <li><strong>RMS + PPM</strong> — a wide RMS bar with a thin PPM needle on top. The classic broadcast mode.</li>
           <li><strong>Instant Peak</strong> — instantaneous peak level, ideal for spotting the slightest transient.</li>
         </ul>
-        <p>The clip indicator latches from 0 dBFS and the peak value switches to an alert colour. Peaks are held for 1 s, 3 s, 5 s or indefinitely (selector next to <strong>↺ PEAK</strong>). The <strong>L and R sides of a stereo pair measure in exactly the same way</strong>. Bar and REC-frame animation is handled by the graphics card: the interface puts little load on the Mac, even during long takes.</p>
+        <p>The clip indicator latches from 0 dBFS and the peak value switches to an alert colour. Peaks are held for 1 s, 3 s, 5 s or indefinitely (selector next to <strong>PEAK</strong>). The MAIN MIX meter is shown in stereo, with its L and R bars.</p>
 
         <h3>Settings</h3>
+        <figure class="doc-fig"><a href="/img/manuel/en/set-meters.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-meters.webp" width="1600" height="1309" alt="Settings → Meters." loading="lazy" decoding="async"></a><figcaption>Settings → Meters.</figcaption></figure>
         <table class="doc-table">
           <thead><tr><th>Parameter</th><th>Choices</th></tr></thead>
           <tbody>
             <tr><td>Style</td><td>Gradient or steps.</td></tr>
             <tr><td>Measurement</td><td>RMS + PPM or Instant Peak.</td></tr>
-            <tr><td>Opacity</td><td>15 to 100 % (no effect in waveform mode, where meters are already overlaid).</td></tr>
+            <tr><td>Transparency</td><td>15 to 100% (no effect in waveform mode, where meters are already overlaid).</td></tr>
             <tr><td>Rise (attack)</td><td>From Instant to standard VU (300 ms).</td></tr>
             <tr><td>Fall (release)</td><td>From Instant (~8 ms) to Very slow (~2 s).</td></tr>
-            <tr><td>Refresh rate</td><td>Auto (60 fps, 30 while recording — the rate at which levels arrive), 30 or 15 fps to save CPU.</td></tr>
-            <tr><td>Colour steps</td><td>Thresholds and colours of the bar; the lowest step sets the bottom of the scale. Classic and Cold presets, <em>Save as default</em>.</td></tr>
+            <tr><td>Refresh rate</td><td>Auto (60 fps, 30 while recording), 30 or 15 fps to save CPU.</td></tr>
+            <tr><td>Color thresholds</td><td>Thresholds and colours of the bar; the lowest threshold sets the bottom of the scale. Presets and <em>Save as default</em>.</td></tr>
           </tbody>
         </table>
-        <p>All these settings are available via <strong>View → VU Meter…</strong> or <em>Settings → Meters</em>. In Auto mode, the frame rate only drops if the machine cannot keep up, whatever the track count.</p>
+        <p>All these settings are available via <strong>View → VU Meter…</strong> or <em>Settings → Meters</em>. In Auto mode, the frame rate only drops if the machine cannot keep up.</p>
 
         <h3>Monitoring</h3>
-        <p>The <strong>MONITOR</strong> button in the top bar turns the monitoring output on or off; the slider sets the volume.</p>
+        <p>Monitoring is set in the <strong>MONITOR</strong> card of the bottom bar. It is always active: to cut the sound, choose "none" as the output or turn the volume down.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-monitor.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-monitor.webp" width="1300" height="520" alt="The MONITOR card: output interface, volume and default track." loading="lazy" decoding="async"></a><figcaption>The MONITOR card: output interface, volume and default track.</figcaption></figure>
         <ul>
-          <li>Outside fader mode: with no solo, you hear the <strong>default track</strong> chosen next to the button (a stereo pair); with one or more solos, the soloed channels.</li>
-          <li>In fader mode: you hear the fader mix (or the MAIN MIX chosen as default track), and a solo is heard pre-fader.</li>
-          <li>Only armed and patched channels are audible. Monitoring works like a console: no channel cap, and changing solo rebuilds nothing.</li>
-          <li><strong>Latency compensation</strong> (<em>Settings → Audio</em>): Auto, Manual (–500 to +500 ms) or Off.</li>
+          <li><strong>Output interface</strong> and <strong>output</strong> — any pair, or a single channel, of the chosen interface.</li>
+          <li><strong>Volume</strong> — the percentage is recalled on the card.</li>
+          <li><strong>Default track</strong> — the one you hear when no track is soloed; it can be mono or stereo. In fader mode, you hear the fader mix (the MAIN MIX).</li>
+          <li>With one or more solos (headphones button), you hear the soloed channels.</li>
         </ul>
+        <p>The card stays available during a take (volume and default track).</p>
         <div class="doc-callout">
-          <strong>Latency.</strong> Monitoring goes through the software chain. For zero-latency monitoring, use your audio interface's direct monitoring.
+          <strong>Latency.</strong> On the same interface as the input, monitoring is only delayed by two buffers: about 5 ms at 128 samples, 11 ms at 256, 21 ms at 512 (at 48 kHz). On a different interface from the input, the two clocks are matched continuously, with no click. An unplugged monitoring output cuts monitoring ("Monitor output error" message) without touching the recording; restart it from the MONITOR card.
         </div>
 
         <h3>Analysis tools (solo mode)</h3>
-        <p>Solo a channel to open the analysis suite. The five tools — <strong>Spectrum</strong>, <strong>Spectrogram</strong>, <strong>Peak</strong>, <strong>Loudness</strong> and <strong>⊕ Phase</strong> — share a <strong>unified settings rail</strong>: settings on the left, canvas on the right. The <kbd>←</kbd> <kbd>→</kbd> keys (<kbd>↑</kbd> <kbd>↓</kbd> in vertical view) move from one tool to the next. Common settings: dB scale, time window (5 s to 1 min), spectrogram <strong>palette</strong> (Classic / Magma / Viridis / Grey / Heat) and a <strong>peak hold</strong> that can be turned off. On a stereo pair, the analysis source can be <strong>L / R / L+R</strong>.</p>
+        <p>Outside fader mode, solo a channel (headphones button) to open the analysis suite below the track. The six tools — <strong>Spectrum</strong>, <strong>Spectrogram</strong>, <strong>Peak</strong>, <strong>Loudness</strong>, <strong>Intonation</strong> and <strong>Phase</strong> — share the same layout: settings on the left, graph on the right, the take's waveform underneath. The <kbd>←</kbd> <kbd>→</kbd> keys (<kbd>↑</kbd> <kbd>↓</kbd> in vertical view) move from one tool to the next.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/tool-spectrum.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tool-spectrum.webp" width="1600" height="1000" alt="The solo panel of the Lead track, Spectrum tool." loading="lazy" decoding="async"></a><figcaption>The solo panel of the Lead track, Spectrum tool.</figcaption></figure>
+        <p><em>Settings → Analysis tools</em> chooses which tools are shown. A tool turned off disappears from the solo panel, the analysis window and played-back takes. If neither any tool nor range playback is active, solo only listens.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/set-analysis.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-analysis.webp" width="1600" height="1309" alt="Settings → Analysis tools." loading="lazy" decoding="async"></a><figcaption>Settings → Analysis tools.</figcaption></figure>
 
         <div class="doc-callout">
-          <strong>Eco Mode.</strong> Eco mode <strong>hides</strong> the analysis tools — spectrum, spectrogram, peak, loudness, phase. The waveform and range playback remain available, and the VU meters refresh at 30 frames per second.
+          <strong>Eco Mode.</strong> Eco mode (<em>Settings → General</em>) <strong>hides</strong> the analysis tools. The waveform and range playback remain available. It reduces CPU load to what recording needs.
         </div>
 
         <h3>Detachable analysis window</h3>
-        <p>The <strong>⤢</strong> button detaches the analysis panel into a separate, resizable, <strong>always-on-top</strong> window; it then disappears from the main window. A tool selector sits in its top bar, with a choice of analysed channel and a <strong>solo</strong> checkbox to follow the soloed channel.</p>
+        <p>The <strong>⤢</strong> button of the solo panel detaches the analysis into a separate, resizable window; a tool selector sits in its top bar, with a choice of analysed channel. In fader mode, the <strong>ANALYSIS</strong> and <strong>FX</strong> toolbar buttons open these windows (see <a href="#stereo-groups">§7</a>).</p>
 
         <h3>Spectrum &amp; spectrogram</h3>
-        <p>The real-time FFT analyser shows a spectrum and a scrolling spectrogram in the chosen palette. Useful for spotting hiss, a stray frequency or a tonal imbalance.</p>
+        <p>The real-time FFT analyser shows a spectrum and a scrolling spectrogram. Useful for spotting hiss, a stray frequency or a tonal imbalance. Settings: dB scale, FFT dynamic range, peak hold, spectrogram palette, time window.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/tool-spectro.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tool-spectro.webp" width="1600" height="1000" alt="The Spectrogram tool." loading="lazy" decoding="async"></a><figcaption>The Spectrogram tool.</figcaption></figure>
         <ul>
+          <li><strong>Stereo track</strong>: the spectrum draws L in green and R in blue, each with its level.</li>
           <li><strong>Channel comparison</strong>: overlay another channel's curve to compare two sources.</li>
-          <li><strong>Click-to-listen</strong>: click the spectrum to hear the frequency band under the cursor; the scroll wheel adjusts the filter's <strong>Q</strong>. Filtered listening also works in fader mode.</li>
+          <li><strong>Click-to-listen</strong>: click the spectrum to hear the frequency band under the cursor; the scroll wheel adjusts the filter's <strong>Q</strong>. On a pair, filtered listening applies to both channels.</li>
         </ul>
+
+        <h3>Peak</h3>
+        <p>The Peak tool plots the channel's peak history over the chosen time window.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/tool-hist.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tool-hist.webp" width="1600" height="1000" alt="The Peak tool." loading="lazy" decoding="async"></a><figcaption>The Peak tool.</figcaption></figure>
+
+        <h3>Loudness tool (LUFS)</h3>
+        <p>The Loudness tool measures perceived level according to <strong>BS.1770-4 / EBU R128</strong> and shows the figures on the left and a large graph on the right (target line and tolerance band, short-term curve, integrated level):</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/tool-loudness.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tool-loudness.webp" width="1600" height="1000" alt="The Loudness tool: integrated level, deviation from target, momentary, short-term, LRA and True Peak." loading="lazy" decoding="async"></a><figcaption>The Loudness tool: integrated level, deviation from target, momentary, short-term, LRA and True Peak.</figcaption></figure>
+        <ul>
+          <li><strong>Momentary</strong> (400 ms), <strong>Short-term</strong> (3 s), <strong>Integrated</strong> (gated), <strong>LRA</strong> (loudness range) and <strong>True Peak</strong>.</li>
+          <li>Coloured deviation from the <strong>target</strong>, with <strong>15 preset standards</strong> (EBU R128, ATSC A/85, ITU-R BS.1770, Spotify, YouTube, Apple Music, Amazon Music, Tidal, Deezer, SoundCloud, Netflix, AES streaming, podcast…) or a custom target. <em>Reset integrated</em> restarts the measurement.</li>
+        </ul>
+
+        <h3>Intonation tool</h3>
+        <p>The Intonation tool (Justesse in French) is meant for a voice or an instrument playing one note at a time. Each note is compared either to a chosen <strong>scale</strong> (tonic, 13 modes, tuning reference from 415 to 466 Hz), or to the key and tuning derived from <strong>another track</strong> live (piano, guitar, playback), without having to solo it.</p>
+        <ul>
+          <li>Pitch curve on a note grid: green (in tune), amber (borderline), red (out of tune), purple (out of scale).</li>
+          <li>Tuner for the current note, and a summary: percentage of notes in tune, flat or sharp tendency, deviation per degree.</li>
+          <li>Tolerance of ±10, 20 or 30 cents, Pause and Reset.</li>
+        </ul>
+        <p>Intonation is not offered on the MAIN MIX, which plays several notes at once.</p>
 
         <h3>Phase alignment</h3>
         <p>The Phase tool measures the offset between two channels picking up the same source — two mics, a mic and a line feed, a lavalier and a boom — using <strong>GCC-PHAT</strong> correlation over 5 seconds of signal, with sub-sample accuracy. Range <strong>±30 ms</strong> whatever the sample rate.</p>
-        <p>Choose a <strong>reference</strong> channel: both channels go into solo, <strong>panned to the centre</strong> (otherwise a polarity inversion would not be audible), and collection starts. When it ends, the offset is shown in milliseconds and samples with a confidence index; both waveforms are overlaid and zoomed onto a transient so you can check the alignment by eye. An <strong>inverted polarity</strong> is detected and flagged (<em>Ø INVERSÉE</em>).</p>
-        <p><strong>Apply</strong> compensates the offset in monitoring (the leading channel is delayed); the <strong>Ø</strong> button inverts polarity. Both corrections are carried over to the files after the take, in a copy named <code>…_DELAI±X.Xms</code> / <code>…_POL-Ø</code>: the original is kept intact and the copy keeps its BWF/iXML metadata. Apply stays disabled until the measurement is deemed reliable. Explicit messages flag an unpatched channel, two channels on the same input or no signal.</p>
-
-        <h3>Loudness tool (LUFS)</h3>
-        <p>The Loudness tool measures perceived level according to <strong>BS.1770-4 / EBU R128</strong> and shows the figures on the left and a large graph on the right (0 → −40 LUFS scale, target line and tolerance band, short-term curve coloured by deviation, integrated-level line):</p>
-        <ul>
-          <li><strong>Momentary</strong> (400 ms), <strong>Short-term</strong> (3 s), <strong>Integrated</strong> (gated), <strong>LRA</strong> (loudness range) and <strong>True-Peak</strong>.</li>
-          <li>Coloured <strong>Δ vs target</strong>, with <strong>15 preset standards</strong> (EBU R128, ATSC A/85, ITU-R BS.1770, Spotify, YouTube, Apple Music, Amazon Music, Tidal, Deezer, SoundCloud, Netflix, AES streaming, podcast…) or a custom target. <em>↺ Reset intégré</em> restarts the measurement.</li>
-        </ul>
+        <figure class="doc-fig"><a href="/img/manuel/en/tool-phase.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tool-phase.webp" width="1600" height="1000" alt="The Phase tool: choice of the reference channel, then Analyse and Apply." loading="lazy" decoding="async"></a><figcaption>The Phase tool: choice of the reference channel, then Analyse and Apply.</figcaption></figure>
+        <p>Choose a <strong>reference</strong> channel: both channels go into solo, <strong>panned to the centre</strong> (otherwise a polarity inversion would not be audible), and collection starts. When it ends, the offset is shown in milliseconds and samples, with a confidence index; both waveforms are overlaid and zoomed onto a transient so you can check the alignment by eye. An <strong>inverted polarity</strong> is detected and flagged.</p>
+        <p><strong>Apply</strong> compensates the offset in monitoring (the leading channel is delayed); the <strong>Ø</strong> button inverts polarity. Both corrections are carried over to the files after the take, in a copy named <code>…_DELAI±X.Xms</code> / <code>…_POL-Ø</code>: the original is kept intact and the copy keeps its BWF/iXML metadata. On a stereo pair or a poly file, only the corrected track is shifted. The Apply button stays disabled until the measurement is deemed reliable.</p>
       </section>
 
       <!-- ===================== 14. CLOUD ===================== -->
       <section id="cloud" class="doc-section">
         <h2>14. Cloud sharing</h2>
-        <p>VAREC automatically sends each take's files to <strong>Gofile</strong> as soon as recording ends, without leaving the application and <strong>with no account to create</strong>. Only the destination's files are sent, not their backup copies, and the upload does not disturb the next take.</p>
+        <p>VAREC sends each take's files to the cloud as soon as recording ends, without leaving the application. Two services to choose from: <strong>Gofile</strong> (the default, with no account to create) or <strong>your own FTP / FTPS server</strong>. Only the destination's files are sent, not their backup copies, and the upload does not disturb the next take.</p>
 
         <h3>One folder and one link per project</h3>
         <ul>
-          <li>Each project has its own <strong>folder</strong> on Gofile and a <strong>unique link</strong> that gathers all its takes: a single link to hand over to post, however many takes there are.</li>
-          <li>The <strong>Sound Report</strong>, the <strong>share page</strong> and the <strong>email</strong> all point to that link.</li>
+          <li>Each project has its own cloud <strong>folder</strong> and a <strong>unique link</strong> that gathers its takes, the sound report and the markers: a single link to hand over to post, however many takes there are.</li>
+          <li><strong>SHARE</strong> (see <a href="#takes">§9</a>) also puts the sound report and the markers there; the documents of a previous SHARE are replaced.</li>
           <li>Uploads go through a <strong>queue</strong> and <strong>resume after a network drop</strong>.</li>
           <li>Gofile deletes files after <strong>10 days without a download</strong>: the link is for delivering takes, it does not replace your drive backups.</li>
         </ul>
-        <div class="doc-callout">
-          <strong>Beta.</strong> During the beta phase, cloud sending is unlocked for every tester. Since v1.7.7, Gofile replaces Smash, SwissTransfer, Dropbox and Cloudflare R2, which have been removed; credentials saved for those services are erased. Frame.io and WeTransfer had been removed earlier (APIs closed by their publishers).
-        </div>
 
         <h3>Setup</h3>
-        <ol>
-          <li>Click the <strong>☁ CLOUD</strong> card in the bottom bar.</li>
-          <li>Tick <strong>automatic upload after each take</strong>. No credentials to enter: Gofile does not require an account.</li>
-        </ol>
+        <p>Open the settings with a <strong>right-click on the AUTOCLOUD card</strong>, the <em>VAREC → Cloud…</em> menu or <em>Settings → Cloud</em>.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-cloud.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-cloud.webp" width="1160" height="840" alt="The cloud settings, opened from the AUTOCLOUD card." loading="lazy" decoding="async"></a><figcaption>The cloud settings, opened from the AUTOCLOUD card.</figcaption></figure>
+        <ul>
+          <li><strong>Gofile</strong> — free, no account, no size limit. No credentials to enter.</li>
+          <li><strong>FTP server</strong> — server, port, username, password, remote folder, optional public address (the one used in the link you hand over), and a <strong>Test</strong> button. The password is encrypted by the system keychain.</li>
+          <li><strong>Automatic upload after each take</strong> — a single click on the AUTOCLOUD card turns it on or off.</li>
+        </ul>
+        <figure class="doc-fig"><a href="/img/manuel/en/set-cloud.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-cloud.webp" width="1600" height="1309" alt="Settings → Cloud." loading="lazy" decoding="async"></a><figcaption>Settings → Cloud.</figcaption></figure>
 
         <h3>Status</h3>
-        <p>The cloud card always shows one of the following states:</p>
+        <p>The AUTOCLOUD card always shows one of the following states:</p>
         <table class="doc-table">
           <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
           <tbody>
-            <tr><td><em>Auto OFF</em></td><td>Automatic upload disabled (grey LED).</td></tr>
-            <tr><td><em>Prêt</em></td><td>Ready to send the next take.</td></tr>
-            <tr><td><em>Upload…</em></td><td>Upload in progress, with percentage and progress bar; the following takes wait in the queue.</td></tr>
-            <tr><td><em>Lien dispo</em></td><td>Upload finished. Click to copy the project link.</td></tr>
-            <tr><td><em>Erreur</em></td><td>Upload failed, reason shown as a notification. Click to reconfigure.</td></tr>
+            <tr><td><em>Auto OFF</em></td><td>Automatic upload turned off (grey LED). Manual uploads and SHARE remain possible.</td></tr>
+            <tr><td><em>Ready</em></td><td>Ready to send the next take.</td></tr>
+            <tr><td><em>Upload…</em></td><td>Upload in progress, with percentage; the following takes wait in the queue.</td></tr>
+            <tr><td><em>Link ready</em></td><td>Upload finished. The project link is available.</td></tr>
+            <tr><td><em>Error</em></td><td>Upload failed, reason shown as a notification.</td></tr>
           </tbody>
         </table>
-        <p>Right-clicking the card always reopens the setup. The project link is stored in the project and included in the Sound Report, the share page and the email.</p>
+        <p>The project link is stored in the project and included in the Sound Report and SHARE. Each take also has its cloud button in the TAKES tab.</p>
       </section>
 
       <!-- ===================== 15. CRASH RECOVERY ===================== -->
@@ -769,14 +886,15 @@
 
         <h3>Mechanisms</h3>
         <ul>
-          <li><strong>WAV headers</strong> (<code>data</code> chunk sizes) are updated continuously during recording — not just at the end —, on the destination as on backup drives.</li>
+          <li>The <strong>audio engine runs in a separate process</strong>, in native code: capture, writing and metering do not depend on the interface. A busy interface (128 VU meters, TAKES open, analyses, resizing) cannot cause audio to be lost.</li>
+          <li>If the engine stops (a driver crash, for example), VAREC <strong>cleanly stops the take, repairs the files, restarts the engine in under a second</strong> and tells you. You do not have to relaunch the application.</li>
+          <li><strong>WAV headers</strong> are updated continuously during recording — not just at the end —, on the destination as on backup drives.</li>
           <li>The <strong>project file</strong> <code>.varec</code> is written atomically (written to a temporary file, then renamed).</li>
-          <li>The capture engine <strong>never waits</strong>: if it falls behind, the missing moment is replaced with silence at its exact place, the take stays locked to timecode, and the log shows how long was filled.</li>
-          <li>A <strong>watchdog</strong> detects a silent disconnection of the audio interface during recording.</li>
-          <li>In an <strong>emergency stop</strong> (interface disconnection, PortAudio error, unplugged drive), the files in progress are <strong>properly finalised</strong> — metadata written, files closed — and recording cannot silently carry on in the background.</li>
-          <li>The <strong>write mode is frozen at the start of the take</strong>. If the writing process disappears along the way, VAREC triggers an emergency stop rather than letting the take continue with no destination.</li>
-          <li>Native crashes (audio, CoreAudio, Bluetooth) are logged to <code>logs/crash-native.log</code>; an interface crash triggers a single automatic reload.</li>
-          <li>At <strong>64 channels</strong>, the display no longer saturates while recording: the VU meters are smoother for roughly <strong>half the load</strong>, and their frame rate drops by itself if the machine is overloaded, then comes back up. The diagnostics show how busy the interface is.</li>
+          <li>The capture engine <strong>never waits</strong>: if a block is missing, the missing moment is replaced with silence at its exact place, the take stays locked to timecode, and the log shows how long was filled.</li>
+          <li>An <strong>interface error</strong> during the take is reported with a message; an internal error unrelated to audio (cloud, Bluetooth) stops neither the take nor the application.</li>
+          <li>Each <strong>drive</strong> has its own write thread: a slow or lost drive does not drag the others down (see <a href="#multidisk">§10</a>).</li>
+          <li>After a crash, the files of the interrupted take are <strong>repaired</strong> (duration, bext, iXML) and the take stays listed in TAKES and in the sound report.</li>
+          <li><strong>Audio incidents</strong> (lost blocks, stuck drive, starved playback…) are written to the log with the time and the position in the take, with a summary at the end of each take.</li>
         </ul>
 
         <h3>Silent audio interface</h3>
@@ -784,7 +902,6 @@
         <ul>
           <li>it <strong>restarts the interface</strong> automatically;</li>
           <li>it <strong>never starts a take</strong> on a silent interface;</li>
-          <li>if the interface goes quiet <strong>during a recording</strong>, it stops the take and <strong>keeps the audio already written</strong>;</li>
           <li>a file that contains <strong>no audio at all</strong> is prefixed <code>_VIDE_</code> and flagged (see <a href="#recording">§6 After the take</a>).</li>
         </ul>
 
@@ -792,8 +909,9 @@
         <p>Power cut, kernel panic, unplugged drive: the WAV files on disk remain <strong>readable up to the last block written</strong>. No recovery tool is needed.</p>
 
         <div class="doc-callout">
-          <strong>Reliability test.</strong> <em>Settings → Diagnostic → Reliability test</em> measures audio buffer stability for 10 seconds, with no audio input required, along with the display refresh rate, the actual VU frame rate and its rendering cost. Useful for validating a machine before a critical shoot.
+          <strong>Reliability test.</strong> <em>Settings → Diagnostics → Reliability test</em> measures system stability for a few seconds, with no audio input required. Useful for validating a machine before a critical shoot.
         </div>
+        <figure class="doc-fig"><a href="/img/manuel/en/set-diag.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-diag.webp" width="1600" height="1309" alt="Settings → Diagnostics." loading="lazy" decoding="async"></a><figcaption>Settings → Diagnostics.</figcaption></figure>
       </section>
 
       <!-- ===================== 16. MIDI ===================== -->
@@ -802,30 +920,31 @@
         <p>VAREC accepts transport and fader control over MIDI. Ideal for integrating VAREC with a control surface, a footswitch or a pedalboard in the control room.</p>
 
         <h3>Setup</h3>
+        <figure class="doc-fig"><a href="/img/manuel/en/set-midi.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-midi.webp" width="1600" height="1309" alt="Settings → MIDI." loading="lazy" decoding="async"></a><figcaption>Settings → MIDI.</figcaption></figure>
         <ol>
-          <li>Open <em>Settings → MIDI</em> and click <strong>🔍 Scan MIDI interfaces</strong>.</li>
-          <li><strong>Transport</strong> — choose the MIDI input and channel (or All). For each action (<strong>⏺ Record</strong>, <strong>⏹ Stop</strong>, <strong>▶ Play (monitor)</strong>, <strong>✂ Split</strong>), enter the note or CC, or click <strong>LEARN</strong> then press the control on your controller.</li>
-          <li><strong>Faders</strong> — choose the input, the MIDI channel and the base CC: the base CC drives channel 1, CC+1 channel 2, and so on.</li>
+          <li>Open <em>Settings → MIDI</em> and click <strong>Scan</strong> to look for connected interfaces.</li>
+          <li><strong>Faders</strong> — choose the input, the MIDI channel and the <strong>base CC</strong>: it drives the first track displayed, the next CC the second, and so on. The <strong>MAIN MIX</strong> has its own CC, set by hand or with <strong>LEARN</strong>.</li>
+          <li><strong>Transport</strong> — choose the MIDI input and channel (or All). For each action (<strong>Record</strong>, <strong>Stop</strong>, <strong>Play (monitor)</strong>, <strong>Split</strong>), enter the note or CC, or click <strong>LEARN</strong> then press the control on your controller.</li>
         </ol>
-        <p>A Stop received over MIDI stops the take immediately, without confirmation.</p>
+        <p>A Stop received over MIDI stops the take immediately, without confirmation. A learned transport command does not react to fader moves, and repeated messages are ignored for 300 ms.</p>
 
         <div class="doc-callout">
           <strong>Tip.</strong> A MIDI footswitch assigned to REC/STOP keeps your hands free while recording — handy when capturing alone, without an assistant.
         </div>
       </section>
 
-      <!-- ===================== 17. PROJETS .VAREC ===================== -->
+      <!-- ===================== 17. .VAREC PROJECTS ===================== -->
       <section id="projects" class="doc-section">
         <h2>17. Project files (.varec)</h2>
         <p>A <code>.varec</code> file holds a project's entire configuration: it is portable, shareable and reusable.</p>
 
         <h3>Contents</h3>
         <ul>
-          <li>Channels, names, patch, stereo pairs, groups</li>
-          <li>File mode, format, sample rate, drives</li>
+          <li>Channels, names, colours, patch, stereo pairs, groups (and their folded state)</li>
+          <li>File mode, format, sample rate, buffer, drives</li>
           <li>Project metadata, naming template</li>
-          <li>Take notes, status and cloud links</li>
-          <li>Session settings: faders, fader mode, eco mode, monitoring, latency compensation</li>
+          <li>Take records: notes, status, timecodes, cloud links</li>
+          <li>Session settings: fader mode, faders, pan, effects, eco mode, monitoring</li>
         </ul>
 
         <h3>Operations (Session menu)</h3>
@@ -839,82 +958,77 @@
             <tr><td>Save as Template…</td><td>—</td></tr>
           </tbody>
         </table>
+        <p><kbd>⌘</kbd>+<kbd>N</kbd> is ignored during a take. A <code>.varec</code> file created by a newer version, or unreadable, is refused before the current project is closed.</p>
 
         <h3>Templates</h3>
-        <p>A template keeps a project's configuration (channels, patch, groups, format, naming template) without its name or folder — for example “8 radio mics + 1 boom + 1 ambience” or “16-track drum kit”. It is stored in the application's preferences and chosen from the <strong>Start from a template</strong> menu of the new-project form.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/start-new.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/start-new.webp" width="1160" height="940" alt="The &quot;Start from a template&quot; menu of the start window." loading="lazy" decoding="async"></a><figcaption>The "Start from a template" menu of the start window.</figcaption></figure>
+        <p>A template keeps a project's configuration (channels, patch, groups, format, naming template, fader mode settings) without its name, its folder or its take history — for example "8 radio mics + 1 boom + 1 ambience" or "16-track drum kit". It is stored in the application's preferences and chosen from the <strong>Start from a template</strong> menu of the start window.</p>
 
         <div class="doc-callout">
-          <strong>Settings restored on opening.</strong> When a project is reopened, VAREC restores all its settings. At launch, the last project is reloaded automatically (see <a href="#quick">§3 Quick start</a>). Conversely, <kbd>⌘</kbd>+<kbd>N</kbd> starts from a completely blank state: take counters, note histories, TC and cloud links are reset and the audio engine is restarted.
+          <strong>Settings restored on opening.</strong> When a project is opened, VAREC restores all its settings. Conversely, a new project starts from a blank state: take counters, note histories, TC, cloud links, faders and effects are reset.
         </div>
       </section>
 
-      <!-- ===================== 18. RÉGLAGES ===================== -->
+      <!-- ===================== 18. SETTINGS ===================== -->
       <section id="prefs" class="doc-section">
         <h2>18. Settings</h2>
-        <p>Open them with <kbd>⌘</kbd>+<kbd>,</kbd> or the <strong>⚙</strong> button in the top bar. Settings are grouped into nine tabs.</p>
+        <p>Open them with <kbd>⌘</kbd>+<kbd>,</kbd> or the <strong>Settings</strong> (gear) button in the top bar. The tabs are grouped in the left-hand bar — <strong>Session</strong>, <strong>Display</strong>, <strong>Control</strong>, <strong>System</strong> — and each setting fits on one row: its name and explanation on the left, the control on the right.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/set-general.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-general.webp" width="1600" height="1309" alt="Settings → General." loading="lazy" decoding="async"></a><figcaption>Settings → General.</figcaption></figure>
+        <p>Audio interfaces, timecode, format and buffer are not in the settings: they are set in the <strong>bottom cards</strong> (see <a href="#interface">§4</a>).</p>
 
         <h3>General</h3>
         <ul>
-          <li><strong>Fader Mode</strong> — per-channel faders and pan, MAIN MIX.</li>
-          <li><strong>Compact Mode</strong> — large VU meters and a condensed transport.</li>
+          <li><strong>Fader Mode</strong> — faders, pan, effects and MAIN MIX (see <a href="#stereo-groups">§7</a>).</li>
+          <li><strong>Touch mode</strong> — touch interface (see <a href="#interface">§4</a>); <em>Suggest on touch screen</em> offers it at launch.</li>
+          <li><strong>Language</strong> — French, English, German. Technical labels stay in English.</li>
           <li><strong>Eco Mode</strong> — hides the analysis tools; waveform and range playback remain available.</li>
         </ul>
         <p>The <strong>window size and position</strong> are kept from one launch to the next, with an automatic return to a visible position if the screen in question has been unplugged.</p>
 
-        <h3>Audio</h3>
-        <ul>
-          <li><strong>IN</strong> — input interface and 🔍 detection button.</li>
-          <li><strong>OUT</strong> — output interface and monitoring output pair.</li>
-          <li><strong>LAT</strong> — latency compensation (Auto, Manual in ms, Off).</li>
-        </ul>
-
-        <h3>Record</h3>
+        <h3>Recording</h3>
         <ul>
           <li>Pre-roll: off, 2, 5 or 10 s.</li>
-          <li>Automatic split per format (see <a href="#recording">§6</a>).</li>
+          <li>A reminder of how files work (WAV, automatic RF64 beyond 4 GB — see <a href="#recording">§6</a>).</li>
         </ul>
 
-        <h3>Timecode</h3>
-        <ul>
-          <li>Frame rate (23.976 → 60 fps).</li>
-          <li>TC source (Time of Day / Tentacle BLE / LTC) and LTC input.</li>
-        </ul>
+        <h3>Cloud</h3>
+        <p>Upload service (Gofile or FTP server), automatic upload and project link — see <a href="#cloud">§14</a>.</p>
+
+        <h3>Appearance</h3>
+        <p>Theme, font size and corners — see <a href="#interface">§4 The interface at a glance</a>.</p>
 
         <h3>Meters</h3>
-        <ul>
-          <li>Style, measurement, opacity, speed, refresh rate and colour steps of the VU meters (see <a href="#metering">§13</a>).</li>
-        </ul>
+        <p>Style, measurement, transparency, speed, refresh rate and color thresholds (see <a href="#metering">§13</a>).</p>
+
+        <h3>Analysis tools</h3>
+        <p>One switch per tool (Spectrum, Spectrogram, Peak, Loudness, Intonation, Phase) and one for take range playback (see <a href="#metering">§13</a>).</p>
 
         <h3>Notifications</h3>
-        <p><strong>12 notification families</strong> can be turned off individually — REC start refusals, low disk space, drive management, channels / patch, TP Clip, timecode, cloud, sound report, licence, notes, project, updates.</p>
-        <p><strong>Five critical alerts always stay on</strong> and cannot be disabled, because missing them would compromise the take:</p>
-        <ul>
-          <li>REC — errors and emergency stop</li>
-          <li>Drive — write error / disconnection</li>
-          <li>WAV file integrity</li>
-          <li>Audio interface — errors</li>
-          <li>Sample rate</li>
-        </ul>
+        <figure class="doc-fig"><a href="/img/manuel/en/set-notifs.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-notifs.webp" width="1600" height="1309" alt="Settings → Notifications." loading="lazy" decoding="async"></a><figcaption>Settings → Notifications.</figcaption></figure>
+        <p>Each <strong>notification family</strong> can be turned off individually — REC start refusals, low disk space, drive management, channels / patch, clip, timecode, cloud, sound report, notes, project, updates…</p>
+        <p><strong>Critical alerts always stay on</strong> and cannot be disabled, because missing them would compromise the take: REC errors and emergency stop, drive write error or disconnection, WAV file integrity, audio interface errors, sample rate.</p>
         <p>A disabled notification is still <strong>written to the log</strong> (<em>Help → Show Log</em>): turning it off removes it from the screen, not from the history.</p>
 
         <h3>MIDI</h3>
         <p>See <a href="#midi">§16 MIDI control</a>.</p>
 
-        <h3>Theme</h3>
-        <p>Theme, font size, corners and language — see <a href="#interface">§4 The interface at a glance</a>.</p>
+        <h3>Shortcuts</h3>
+        <p>Every keyboard shortcut, editable — see <a href="#shortcuts">§19</a>.</p>
 
-        <h3>Diagnostic</h3>
+        <h3>Diagnostics</h3>
         <ul>
-          <li><strong>PortAudio diagnostic</strong> — what the audio engine sees.</li>
-          <li><strong>xrun log</strong> — logging of <code>xrun</code>s to the log.</li>
+          <li><strong>PortAudio diagnostic</strong> — lists the interfaces seen by the audio engine and tests opening a stream.</li>
+          <li><strong>Log xruns</strong> — logging of <code>xrun</code>s to the console.</li>
           <li><strong>Reliability test</strong> — see <a href="#crash">§15</a>.</li>
         </ul>
       </section>
 
-      <!-- ===================== 19. RACCOURCIS ===================== -->
+      <!-- ===================== 19. SHORTCUTS ===================== -->
       <section id="shortcuts" class="doc-section">
         <h2>19. Keyboard shortcuts</h2>
         <p>Every useful shortcut, grouped by purpose. The <kbd>?</kbd> key shows the cheat sheet inside the application at any time.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/set-shortcuts.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-shortcuts.webp" width="1600" height="1309" alt="Settings → Shortcuts: click a key to change it." loading="lazy" decoding="async"></a><figcaption>Settings → Shortcuts: click a key to change it.</figcaption></figure>
+        <p>Shortcuts are <strong>customisable</strong> in <em>Settings → Shortcuts</em>: click a key to change it, <strong>+</strong> to add one; while capturing, <kbd>Esc</kbd> cancels and <kbd>⌫</kbd> removes the key. <em>Reset all</em> returns to the values below. Not editable: <kbd>Esc</kbd>, <kbd>↵</kbd>, <kbd>Tab</kbd> in dialogs, the arrow keys and the TAKES playback keys.</p>
 
         <h3>Transport</h3>
         <table class="doc-table">
@@ -936,8 +1050,9 @@
             <tr><td><kbd>⌘</kbd>+<kbd>3</kbd></td><td>TAKES tab</td></tr>
             <tr><td><kbd>⌘</kbd>+<kbd>4</kbd></td><td>METADATA tab</td></tr>
             <tr><td><kbd>Tab</kbd></td><td>Channel orientation Horizontal ↔ Vertical</td></tr>
-            <tr><td><kbd>Z</kbd></td><td>SEE ALL: show every channel</td></tr>
-            <tr><td><kbd>W</kbd></td><td>Show / hide waveform lanes</td></tr>
+            <tr><td><kbd>Z</kbd></td><td>View all tracks (zoom)</td></tr>
+            <tr><td><kbd>X</kbd></td><td>XL View</td></tr>
+            <tr><td><kbd>W</kbd></td><td>Show / hide waveforms</td></tr>
             <tr><td><kbd>?</kbd></td><td>Show the list of shortcuts</td></tr>
           </tbody>
         </table>
@@ -952,9 +1067,9 @@
           <tbody>
             <tr><td><kbd>T</kbd></td><td>Add a channel</td></tr>
             <tr><td><kbd>⌥</kbd>+<kbd>T</kbd></td><td>Add a stereo channel</td></tr>
-            <tr><td><kbd>⌘</kbd>+<kbd>T</kbd></td><td>Batch Inputs (batch creation)</td></tr>
-            <tr><td><kbd>A</kbd> or <kbd>R</kbd></td><td>Arm / Disarm — <kbd>R</kbd> matches the label of the track's button</td></tr>
-            <tr><td><kbd>M</kbd></td><td>Mute</td></tr>
+            <tr><td><kbd>⌘</kbd>+<kbd>T</kbd></td><td>Batch creation</td></tr>
+            <tr><td><kbd>A</kbd> or <kbd>R</kbd></td><td>Arm / disarm</td></tr>
+            <tr><td><kbd>M</kbd></td><td>Mute (fader mode)</td></tr>
             <tr><td><kbd>S</kbd></td><td>Solo — needs a <strong>selected</strong> channel, unlike <kbd>A</kbd> and <kbd>M</kbd></td></tr>
             <tr><td><kbd>⌘</kbd>+<kbd>A</kbd></td><td>Select every channel</td></tr>
             <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Previous / next channel (solo follows)</td></tr>
@@ -970,8 +1085,8 @@
           <tbody>
             <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
             <tr><td><kbd>Esc</kbd></td><td>Back to live</td></tr>
-            <tr><td><kbd>N</kbd></td><td>Note at the playback position</td></tr>
-            <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous / next note (<kbd>⇧</kbd>: ±5 s)</td></tr>
+            <tr><td><kbd>N</kbd></td><td>Note at the playback position, or on the selected range</td></tr>
+            <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous / next marker (<kbd>⇧</kbd>: ±5 s)</td></tr>
             <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Previous / next take</td></tr>
             <tr><td><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></td><td>Zoom in / out / whole take</td></tr>
           </tbody>
@@ -998,33 +1113,32 @@
             <tr><td><kbd>⌘</kbd>+<kbd>+</kbd></td><td>Zoom in</td></tr>
             <tr><td><kbd>⌘</kbd>+<kbd>−</kbd></td><td>Zoom out</td></tr>
             <tr><td><kbd>⌘</kbd>+<kbd>0</kbd></td><td>Actual size</td></tr>
-            <tr><td><kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>I</kbd></td><td>Developer tools (debug)</td></tr>
           </tbody>
         </table>
       </section>
 
-      <!-- ===================== 20. FAQ & DÉPANNAGE ===================== -->
+      <!-- ===================== 20. FAQ & TROUBLESHOOTING ===================== -->
       <section id="faq" class="doc-section">
         <h2>20. FAQ &amp; Troubleshooting</h2>
 
         <h3>No input channel detected</h3>
         <ul>
           <li>Check microphone permission in <em>System Settings → Privacy &amp; Security → Microphone</em>.</li>
-          <li>Run detection again (🔍 in <em>Settings → Audio</em>) after connecting the interface.</li>
+          <li>Check the interface chosen in the <strong>INPUT DEVICE</strong> card, and the patch in the PATCH tab.</li>
           <li>For Dante VSC / SoundGrid interfaces: make sure the host service is running and the clock is synced.</li>
-          <li><em>Settings → Diagnostic → Run PortAudio diagnostic</em> lists what the audio engine sees.</li>
+          <li><em>Settings → Diagnostics → PortAudio diagnostic</em> lists what the audio engine sees.</li>
         </ul>
 
-        <h3>Dropouts or xruns while recording</h3>
+        <h3>Lost blocks while recording</h3>
         <ul>
-          <li>Increase the buffer size (BUFFER card: 1024 → 2048 → 4096).</li>
+          <li>Leave the <strong>BUFFER</strong> card on <strong>Auto</strong>, or increase the size by hand (512 → 1024 → 2048). Hovering over the card details the lost blocks and the state of the queues.</li>
           <li>Use a fast drive: internal SSD, external USB 3 or Thunderbolt SSD. Avoid spinning drives beyond 16 channels.</li>
           <li>Disable real-time antivirus scanning on the capture folder.</li>
           <li>Turn on <strong>Eco Mode</strong> if you record a lot of channels, or cap the VU refresh rate at 30 or 15 fps.</li>
-          <li>Quit resource-hungry background applications.</li>
+          <li>Send the log after any problem (<em>Help → Send Crash Report</em>): audio incidents are recorded in it.</li>
         </ul>
 
-        <h3>“Recording destination unavailable”</h3>
+        <h3>"Recording destination unavailable"</h3>
         <ul>
           <li>Check that the drive is connected and mounted, and that it is neither full nor read-only.</li>
           <li>Allow VAREC in <em>System Settings → Privacy &amp; Security → Files and Folders</em>.</li>
@@ -1034,18 +1148,24 @@
         <h3>Timecode not received</h3>
         <ul>
           <li>Check that the frame rate is identical on the generator and in VAREC.</li>
-          <li>For Tentacle: make sure the Mac's Bluetooth is on and allowed for VAREC, then run <strong>Scan…</strong> again in the TC card.</li>
-          <li>For LTC: check the signal level on the input. Too low or clipped, it prevents decoding. Leave the input on <em>Auto</em> or force the right channel.</li>
+          <li>With Bluetooth (Tentacle, Deity TC-1): make sure the Mac's Bluetooth is on and allowed for VAREC, then choose the box in the TC card.</li>
+          <li>With LTC: check the signal level on the input. Too low or clipped, it prevents decoding. Leave the input on <em>Auto</em> or force the right channel.</li>
+        </ul>
+
+        <h3>I can't hear anything</h3>
+        <ul>
+          <li>Open the <strong>MONITOR</strong> card: choose an output interface ("none" cuts monitoring) and turn the volume up.</li>
+          <li>Check the <strong>default track</strong>, or solo a track (headphones button).</li>
         </ul>
 
         <h3>Do I need a licence during the beta?</h3>
         <p>No. During the beta phase, <strong>every feature is unlocked free of charge</strong>, with no activation, no account and no channel or time limit.</p>
 
         <h3>Does VAREC work with Dante / AVB / MADI?</h3>
-        <p>Yes, as long as the interface is exposed by CoreAudio. That is the case for Dante Virtual Soundcard, RME MADI cards, Focusrite Red, Universal Audio Apollo, etc. On a Mac connected to a Dante network, VAREC can no longer freeze at launch.</p>
+        <p>Yes, as long as the interface is exposed by CoreAudio. That is the case for Dante Virtual Soundcard, RME MADI cards, Focusrite Red, Universal Audio Apollo, etc.</p>
 
         <h3>Why 32-bit float?</h3>
-        <p>32-bit float offers practically unlimited dynamic range (~1500 dB). You can no longer clip digitally: a transient at +20 dBFS remains fully recoverable in post without distortion.</p>
+        <p>32-bit float offers practically unlimited dynamic range. You can no longer clip digitally: a transient at +20 dBFS remains fully recoverable in post without distortion.</p>
 
         <h3>What happens if my Mac crashes?</h3>
         <p>WAV files on disk remain readable up to the last block written, thanks to the continuous header updates. See <a href="#crash">§15 Crash Recovery</a>.</p>
@@ -1054,7 +1174,7 @@
         <p>Each session creates a <code>{project}/{scene}/</code> folder in the recording destination and in every backup drive, holding the WAV files. The <code>{project}.varec</code> project file sits in the project folder.</p>
 
         <h3>Sending a crash report</h3>
-        <p>If VAREC quit unexpectedly (crash, force quit), it says so at the next launch and offers to send the report. <strong>Send</strong> prepares a message in your mail app, with the logs and system information attached; <strong>Later</strong> stops asking about that crash. On Mac, the report also includes the crash's technical log (<code>crash-native.log</code>).</p>
+        <p>If VAREC quit unexpectedly (crash, force quit), it says so at the next launch and offers to send the report. <strong>Send</strong> prepares a message in your mail app, with the logs and system information attached; <strong>Later</strong> stops asking about that crash.</p>
         <p>The report is always available from the <strong>Help → Send Crash Report</strong> menu: VAREC builds a ZIP archive of the last 14 days of logs and system information (version, system, processor, memory), then opens an email to support with the archive attached. <strong>Help → Show Log</strong> shows the live log.</p>
 
         <h3>Technical support</h3>
