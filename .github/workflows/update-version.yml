@@ -92,7 +92,7 @@ jobs:
             echo "ver=${TAG#v}"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Update version in index.html + en/index.html
+      - name: Update version in every page (index, manuel, ressources…)
         env:
           TAG: ${{ steps.vars.outputs.tag }}
           VER: ${{ steps.assets.outputs.ver }}
@@ -210,6 +210,36 @@ jobs:
                   ('linux', has_linux, 'pas d\'AppImage'),
               ):
                   print(f'  {name:<6}: ' + ('✓ mis à jour' if present else f'— inchangé ({missing})'))
+
+              # Les autres pages du site portent aussi la version : le bouton
+              # « ↓ vX » de la barre de navigation sur toutes, et l'en-tête des
+              # deux manuels. Seuls les deux index étaient recalés : Ressources,
+              # Vidéos et les pages légales sont restées sur v1.5.38, et le
+              # manuel sur v1.7.8 jusqu'à sa refonte en 1.9.3. Même garde-fou
+              # que le bandeau : on n'annonce jamais une version sans son DMG.
+              if has_arm or has_intel:
+                  import glob
+                  SKIP = {'index.html', 'en/index.html', 'email-lancement.html'}
+                  MANUAL = [
+                      (r'Manuel utilisateur VAREC v[\d.]+', f'Manuel utilisateur VAREC {tag}'),
+                      (r'VAREC v[\d.]+ user manual',        f'VAREC {tag} user manual'),
+                      (r'(Manuel utilisateur|User manual) · v[\d.]+ · ', rf'\1 · {tag} · '),
+                      (r'(Documentation officielle de VAREC |official documentation for VAREC )[\d.]+',
+                       rf'\g<1>{ver}'),
+                  ]
+                  for path in sorted(glob.glob('*.html') + glob.glob('en/*.html')):
+                      if path in SKIP:
+                          continue
+                      with open(path, 'r') as f:
+                          old = f.read()
+                      html = re.sub(r'↓ v[\d.]+', f'↓ {tag}', old)
+                      if path in ('manuel.html', 'en/manual.html'):
+                          for pat, rep in MANUAL:
+                              html = re.sub(pat, rep, html)
+                      if html != old:
+                          with open(path, 'w') as f:
+                              f.write(html)
+                          print(f'{path} → {tag}')
           PYEOF
 
       - name: Commit and push
@@ -218,7 +248,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html en/index.html
+          git add -u -- '*.html'
           git diff --cached --quiet && echo "Rien à committer" && exit 0
           git commit -m "chore: bump version to $TAG"
           git pull --rebase origin main
