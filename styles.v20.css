@@ -2491,3 +2491,172 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .rv { opacity: 1; transform: none; }
 }
+
+/* ── Recherche dans le manuel (manual-search.js) ──────────────────────────
+   Un bouton en tête du sommaire (et du tiroir mobile) ouvre une palette
+   centrée ; ⌘K / Ctrl+K et « / » l'ouvrent aussi. Les mots trouvés sont
+   surlignés dans la page (mark.doc-hit) quelques secondes après le saut. */
+.doc-search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 22px;
+  padding: 8px 10px;
+  background: var(--panel);
+  border: 1px solid var(--bdr2);
+  border-radius: var(--rsm);
+  color: var(--txt3);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.doc-search-trigger:hover,
+.doc-search-trigger:focus-visible { border-color: var(--brand); color: var(--txt2); outline: none; }
+.doc-search-trigger svg { flex-shrink: 0; }
+.doc-search-trigger span:first-of-type { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-search-kbd {
+  font-family: 'SF Mono', monospace;
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border: 1px solid var(--bdr2);
+  border-radius: 4px;
+  color: var(--txt3);
+  flex-shrink: 0;
+}
+.toc-drawer .doc-search-trigger { width: auto; margin: 12px 20px 0; padding: 11px 12px; font-size: 14px; }
+.toc-drawer .doc-search-kbd { display: none; }
+
+.doc-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10vh 16px 16px;
+  background: rgba(0,0,0,.6);
+  backdrop-filter: blur(3px);
+}
+.doc-search-overlay[hidden] { display: none; }
+.doc-search-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: 76vh;
+  background: var(--panel);
+  border: 1px solid var(--bdr2);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+  overflow: hidden;
+}
+.doc-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--bdr);
+  color: var(--brand);
+}
+.doc-search-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 17px;
+}
+.doc-search-input::placeholder { color: var(--txt3); }
+.doc-search-input::-webkit-search-cancel-button { display: none; }
+.doc-search-close {
+  font-family: 'SF Mono', monospace;
+  font-size: 11px;
+  padding: 3px 7px;
+  background: var(--surf);
+  border: 1px solid var(--bdr2);
+  border-radius: 5px;
+  color: var(--txt2);
+  cursor: pointer;
+}
+.doc-search-status {
+  padding: 10px 18px 6px;
+  font-size: 12px;
+  color: var(--txt3);
+}
+.doc-search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.doc-search-results a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--rsm);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.doc-search-results li[aria-selected="true"] a {
+  background: rgba(250,168,159,.08);
+  border-left-color: var(--brand);
+}
+.doc-search-crumb {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--txt3);
+  margin-bottom: 2px;
+}
+.doc-search-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--txt);
+}
+.doc-search-snippet {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--txt2);
+}
+.doc-search-results mark {
+  background: none;
+  color: var(--brand);
+  font-weight: 700;
+}
+.doc-search-hint {
+  padding: 9px 18px;
+  border-top: 1px solid var(--bdr);
+  font-size: 11.5px;
+  color: var(--txt3);
+}
+@media (hover: none) { .doc-search-hint { display: none; } }
+@media (max-width: 640px) {
+  .doc-search-overlay { padding: 12px 10px; }
+  .doc-search-dialog { max-height: calc(100vh - 24px); }
+}
+
+mark.doc-hit {
+  background: rgba(250,168,159,.28);
+  color: var(--txt);
+  border-radius: 3px;
+  padding: 0 1px;
+  transition: background .8s;
+}
+mark.doc-hit.fade { background: transparent; }
+.doc-section h3 { scroll-margin-top: 84px; }
+.doc-section h2:focus, .doc-section h3:focus { outline: none; }
+/* Sous 640px le sommaire latéral disparaît : le champ passe dans l'en-tête. */
+.doc-search-trigger--header { display: none; }
+@media (max-width: 640px) {
+  .doc-search-trigger--header { display: flex; margin: 22px 0 0; padding: 11px 12px; font-size: 14px; }
+}
