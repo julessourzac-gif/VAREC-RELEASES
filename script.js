@@ -203,7 +203,7 @@
 // clavier font passer d'une boîte à l'autre, la page elle-même ne bouge pas.
 // Le garde-fou essentiel est peutDefiler() : une section plus haute que
 // l'écran défile d'abord jusqu'au bout, sinon son contenu devient
-// inatteignable — la liste de neuf fonctionnalités est dans ce cas.
+// inatteignable — la section des fonctionnalités est dans ce cas.
 (function(){
   const scene = document.querySelector('.sidenav.locked .stage');
   if(!scene) return;
@@ -353,7 +353,7 @@
 
 // ── Scroll reveal ──
 (function(){
-  const cards=document.querySelectorAll('.feature-row');
+  const cards=document.querySelectorAll('.feature-block');
   if(!('IntersectionObserver' in window)){cards.forEach(c=>c.classList.add('visible'));return;}
   const obs=new IntersectionObserver((entries)=>{
     entries.forEach((e,i)=>{
