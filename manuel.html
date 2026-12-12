@@ -88,6 +88,7 @@
 
     <!-- TOC SIDEBAR -->
     <aside class="doc-toc">
+      <button type="button" class="doc-search-trigger" data-doc-search-open><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><span>Rechercher…</span><span class="doc-search-kbd">⌘K</span></button>
       <div class="doc-toc-title">Sommaire</div>
       <nav class="doc-toc-list">
         <div class="doc-toc-group">Démarrer</div>
@@ -135,6 +136,7 @@
         <span class="doc-eyebrow">Manuel utilisateur · v1.9.3 · macOS</span>
         <h1>VAREC — Manuel utilisateur</h1>
         <p class="doc-lede">Documentation officielle de VAREC 1.9.3, le field recorder multipiste professionnel pour macOS. Ce manuel couvre chaque fonction de l'application — de l'installation à la relecture des prises, en passant par le timecode, les outils d'analyse, le partage cloud et le sound report. Chaque partie est illustrée par une capture de l'application.</p>
+        <button type="button" class="doc-search-trigger doc-search-trigger--header" data-doc-search-open><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><span>Rechercher dans le manuel…</span></button>
       </header>
 
       <!-- ===================== 1. PRÉSENTATION ===================== -->
@@ -1204,6 +1206,7 @@
     <span class="toc-drawer-title">Sommaire</span>
     <button class="toc-drawer-close" onclick="document.getElementById('toc-drawer').classList.remove('open');document.getElementById('toc-overlay').classList.remove('open');document.getElementById('toc-fab').setAttribute('aria-expanded','false');document.body.style.overflow='';" aria-label="Fermer">&times;</button>
   </div>
+  <button type="button" class="doc-search-trigger" data-doc-search-open><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><span>Rechercher…</span><span class="doc-search-kbd">⌘K</span></button>
   <nav class="toc-drawer-list">
     <div class="toc-drawer-group">Démarrer</div>
     <a href="#intro">1. Présentation</a>
@@ -1307,6 +1310,7 @@
   });
 })();
 </script>
+<script src="/manual-search.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
