@@ -1975,7 +1975,6 @@ footer {
     gap: 0;
   }
   .doc-toc { display: none; }
-  .toc-fab { display: flex; }
 }
 
 /* ── Mobile TOC FAB + Drawer ── */
@@ -2000,6 +1999,11 @@ footer {
   transition: transform .15s, opacity .15s;
 }
 .toc-fab:active { transform: scale(0.96); }
+/* Placé après la règle de base : déclaré plus haut, l'affichage mobile était
+   écrasé par son display:none et le bouton n'apparaissait jamais. */
+@media (max-width: 640px) {
+  .toc-fab { display: flex; }
+}
 
 .toc-overlay {
   display: none;
