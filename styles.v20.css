@@ -479,40 +479,6 @@ body > nav.open .nav-burger span:nth-child(3) { transform: translateY(-7px) rota
   .hero-card h1 { white-space: normal; text-wrap: balance; }
 }
 
-/* ── PREVIEW (GIF) ── */
-#preview {
-  padding: 80px 0;
-  /* transparent : la couche de fond passe derrière */
-  text-align: center;
-}
-/* Un seul lecteur, centré et large. minmax(0,1fr) évite que la largeur
-   intrinsèque de la vidéo ne fasse déborder la colonne. */
-.preview-solo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  max-width: 580px;
-  margin: 0 auto;
-}
-.preview-frame {
-  display: inline-block;
-  background: var(--canvas-bg);
-  border: 1px solid var(--bdr2);
-  border-radius: var(--rbox);
-  overflow: hidden;
-  box-shadow: 0 32px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06);
-  position: relative;
-  max-width: 580px;
-  width: 100%;
-}
-.preview-video {
-  width: 100%;
-  display: block;
-  max-height: 480px;
-  object-fit: contain;
-  background: #000;
-}
-
 /* ── UI MOCKUP (channel strips) ── */
 #mockup {
   padding: 0 24px 80px;
@@ -694,44 +660,86 @@ body > nav.open .nav-burger span:nth-child(3) { transform: translateY(-7px) rota
   padding: 80px 0;
   /* transparent : la couche de fond passe derrière */
 }
-.features-list {
+/* Un bloc par fonction : le texte à gauche, la capture du manuel à droite.
+   minmax(0,…) empêche la largeur intrinsèque de l'image d'élargir sa
+   colonne. Un filet sépare les blocs, comme l'ancienne liste. */
+.feature-blocks { display: grid; gap: 0; }
+.feature-block {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-.feature-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  /* dBoite ne met pas ses listes en cartes : un simple filet sépare les
-     lignes, et le survol passe au vert plutôt que d'éclaircir un fond. */
-  padding: 16px 2px;
-  border-bottom: 1px solid var(--bdr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 48px;
+  align-items: center;
+  padding: 44px 0;
+  border-top: 1px solid var(--bdr);
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity .45s ease, transform .45s ease, border-color .25s;
+  transition: opacity .45s ease, transform .45s ease;
 }
-.feature-row.visible { opacity: 1; transform: translateY(0); }
-.feature-row:hover { border-color: var(--brand); }
-.feature-row:hover .feature-row-title { color: var(--brand); }
-.feature-row-icon {
-  width: 36px;
-  height: 36px;
+.feature-block.visible { opacity: 1; transform: translateY(0); }
+.feature-title {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.1;
+  color: var(--txt);
+  margin-bottom: 14px;
+}
+.feature-title::first-letter { color: var(--brand); }
+.feature-desc {
+  font-size: 15.5px;
+  font-weight: 300;
+  color: var(--txt2);
+  line-height: 1.6;
+}
+.feature-facts {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.feature-facts li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--txt);
+  line-height: 1.45;
+}
+.feature-facts li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 6px;
+  height: 6px;
   border-radius: 999px;
-  background: transparent;
-  border: 1px solid var(--bdr2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--brand);
+  background: var(--brand);
 }
-.feature-row-icon svg { width: 18px; height: 18px; }
-.feature-row-icon.red { color: var(--rec); }
-.feature-row-icon.blu { color: var(--blu); }
-.feature-row-icon.tea { color: var(--tea); }
-.feature-row-title { font-size: 15px; font-weight: 600; color: var(--txt); letter-spacing: -.01em; transition: color .25s; }
-.feature-row-sub { font-size: 13px; font-weight: 300; color: var(--txt2); line-height: 1.5; margin-top: 3px; }
+.feature-media {
+  display: block;
+  border: 1px solid var(--bdr2);
+  border-radius: var(--rbox);
+  overflow: hidden;
+  background: var(--canvas-bg);
+  box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  transition: border-color .25s;
+}
+.feature-media:hover { border-color: var(--brand); }
+/* Les captures vont du bandeau large (cartes) au portrait (SHARE) : la
+   hauteur est plafonnée et l'image centrée, sans jamais être rognée. */
+.feature-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  .feature-block { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 32px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-block { opacity: 1; transform: none; transition: none; }
+}
 
 /* ── DOWNLOAD ── */
 #download {
@@ -1152,13 +1160,12 @@ footer {
   .hero-ctas { flex-direction: column; width: 100%; max-width: 320px; margin: 0 auto; }
 
   /* Sections */
-  #preview, #features, #download, #licence { padding: 60px 0; }
+  #features, #download, #licence { padding: 60px 0; }
   .section-title { font-size: clamp(24px, 6vw, 32px); }
   .section-desc { font-size: 15px; }
   .section-header { margin-bottom: 40px; }
 
   /* Grids */
-  .features-list { grid-template-columns: 1fr; }
 
   .form-grid { grid-template-columns: 1fr; }
   .form-card { padding: 24px 18px; }
@@ -2348,7 +2355,11 @@ footer {
   /* Plus de verrouillage : la scène redevient une page qui défile. */
   .sidenav.locked, html:has(.sidenav.locked) { height: auto; overflow: visible; }
   .sidenav .stage {
-    position: static;
+    /* relative et non static : en static le z-index de la scène ne
+       s'applique plus, et le fond fixe (.fond) se peint par-dessus tout
+       contenu sans transformation — les en-têtes de section
+       disparaissaient sur téléphone. */
+    position: relative;
     left: auto; right: auto; top: auto; bottom: auto;
     overflow: visible;
     padding-top: var(--hh);

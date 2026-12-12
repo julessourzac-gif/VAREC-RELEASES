@@ -1,9 +1,10 @@
 # VAREC
 
 > Enregistreur audio multipiste — field recorder — pour macOS, édité par
-> BERNIK. Jusqu'à 512 canaux simultanés, timecode LTC et Tentacle Bluetooth
-> détecté automatiquement, enregistrement multi-disque en redondance réelle,
-> Sound Report PDF. Version bêta, téléchargement libre.
+> BERNIK. Jusqu'à 512 canaux simultanés, moteur audio natif isolé de
+> l'interface, timecode LTC, Bluetooth (Tentacle Sync E, Deity TC-1) ou heure
+> du jour, enregistrement multi-disque en redondance réelle, envoi cloud
+> Gofile ou FTP, Sound Report PDF et CSV. Version bêta, téléchargement libre.
 
 Ce fichier suit la convention llms.txt. Rien n'indique à ce jour qu'un
 assistant la lise en production : il est fourni au cas où elle s'imposerait,

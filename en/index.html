@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="VAREC — Professional multitrack field recorder for Mac. Up to 512 channels, LTC/Tentacle BLE timecode, simultaneous multi-disk recording, PDF Sound Report.">
+<meta name="description" content="VAREC — Professional multitrack field recorder for Mac. Up to 512 channels, native audio engine, LTC and Bluetooth timecode, simultaneous multi-disk recording, Sound Report.">
 <meta property="og:title" content="VAREC — Multitrack Field Recorder for Mac">
 <meta property="og:description" content="Professional multitrack audio recorder for Mac. Up to 512 channels.">
 <meta property="og:image" content="https://varec.bernik.io/og-preview.png">
@@ -27,87 +27,6 @@
 <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.v20.css">
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "url": "https://varec.bernik.io/en/",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is VAREC?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "VAREC is a multitrack audio field recorder for macOS, published by BERNIK. It records up to 512 simultaneous channels from any CoreAudio interface, handles LTC and Tentacle Bluetooth timecode, writes to several disks in parallel and produces a Sound Report. It is currently in beta."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which Macs does VAREC run on?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "VAREC requires macOS 12 Monterey or later. It runs natively on both Apple Silicon and Intel Macs, with a separate download for each. A CoreAudio-compatible audio interface is needed, whether built in or external."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How many channels can VAREC record at once?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "VAREC records up to 512 simultaneous channels. The number actually available depends on the connected audio interface: the application exposes every channel CoreAudio presents to it."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What file formats does VAREC record?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "VAREC writes 32-bit float WAV, using the RF64 format to pass the 4 GB ceiling of a regular WAV file. The Sound Report exports to PDF, CSV and HTML."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does VAREC handle timecode?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "VAREC detects timecode automatically, over LTC as well as Bluetooth through Tentacle generators. No manual setup is required: the source is recognised and the timecode is written into the files."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens if the application crashes mid-recording?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The files stay usable. VAREC keeps the WAV headers up to date continuously while writing, rather than writing them when the file closes, so a power cut or a crash does not leave an unreadable file. This is the Crash Recovery feature."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can VAREC record to several disks at once?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. VAREC opens an independent write stream per disk, which is true real-time redundancy rather than a copy made after the recording. If one disk fails, the other already holds the complete take."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is VAREC free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The download is free and asks for no email address. During the beta every feature is unlocked with no restriction. A licence will be required for commercial use; pricing will be announced later."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a Windows or Linux version?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Windows and Linux binaries are published, but they are untested and do not track the macOS version. VAREC is developed for macOS: that is the only platform on which the application is proven."
-      }
-    }
-  ]
-}
-</script>
 <!-- Données structurées : la fiche d'identité que les moteurs de
      réponse recopient. Les questions sont extraites du texte visible de
      la page, jamais saisies deux fois. -->
@@ -125,17 +44,20 @@
   "url": "https://varec.bernik.io/en/",
   "inLanguage": "en",
   "downloadUrl": "https://github.com/julessourzac-gif/VAREC-RELEASES/releases",
-  "description": "Multitrack audio field recorder for macOS: up to 512 simultaneous channels, LTC and Tentacle Bluetooth timecode, multi-disk recording and Sound Report.",
+  "description": "Multitrack audio field recorder for macOS: up to 512 simultaneous channels, native audio engine, LTC and Bluetooth timecode, multi-disk recording and Sound Report.",
   "featureList": [
-    "Up to 512 simultaneous channels",
-    "32-bit float WAV, RF64",
-    "Automatic LTC and Tentacle Bluetooth timecode detection",
+    "Up to 512 simultaneous channels, multi-mono or polyphonic files",
+    "Native audio engine running in a process separate from the interface",
+    "24-bit PCM and 32-bit float WAV (BWF), 44.1 to 192 kHz, automatic RF64 beyond 4 GB",
+    "Timecode from LTC (automatic input search), Bluetooth (Tentacle Sync E, Deity TC-1) or time of day, up to 60 fps including drop-frame",
     "Simultaneous multi-disk recording with real-time redundancy",
-    "Crash recovery through continuously updated WAV headers",
-    "Sound Report export to PDF, CSV and HTML",
-    "Automatic cloud upload to Gofile with one link per project",
+    "Crash recovery through continuously updated WAV headers and automatic engine restart",
+    "Take list by scene, multitrack playback and virtual soundcheck",
+    "Sound Report export to PDF and CSV",
+    "Automatic cloud upload to Gofile or an FTP / FTPS server, with one link per project",
     "Automatic stereo pair detection",
-    "Spectrum, phase and histogram analysers",
+    "Spectrum, spectrogram, peak, LUFS loudness, intonation and phase alignment tools",
+    "Fader mode with EQ, compressor, effect buses and a recorded stereo MAIN MIX",
     "Timestamped notes and automatic peak markers",
     "Marker export for DAWs: MIDI for Pro Tools, CSV for Nuendo and Reaper, XML for Premiere"
   ],
@@ -168,7 +90,7 @@
       "name": "What is VAREC?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "VAREC is a multitrack audio field recorder for macOS, published by BERNIK. It records up to 512 simultaneous channels from any CoreAudio interface, handles LTC and Tentacle Bluetooth timecode, writes to several disks in parallel and produces a Sound Report. It is currently in beta."
+        "text": "VAREC is a multitrack audio field recorder for macOS, published by BERNIK. It records up to 512 simultaneous channels from any CoreAudio interface, handles LTC and Bluetooth timecode (Tentacle Sync E, Deity TC-1), writes to several disks in parallel and produces a Sound Report. It is currently in beta."
       }
     },
     {
@@ -192,7 +114,7 @@
       "name": "What file formats does VAREC record?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "VAREC writes 32-bit float WAV, using the RF64 format to pass the 4 GB ceiling of a regular WAV file. The Sound Report exports to PDF, CSV and HTML."
+        "text": "VAREC writes 24-bit PCM or 32-bit float WAV (BWF), from 44.1 to 192 kHz, as multi-mono or as a polyphonic file. A file that exceeds 4 GB switches to RF64 automatically, without a cut. The Sound Report exports to PDF and CSV."
       }
     },
     {
@@ -200,7 +122,7 @@
       "name": "How does VAREC handle timecode?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "VAREC detects timecode automatically, over LTC as well as Bluetooth through Tentacle generators. No manual setup is required: the source is recognised and the timecode is written into the files."
+        "text": "VAREC accepts three timecode sources: LTC on an audio input, finding the channel by itself, Bluetooth with Tentacle Sync E and Deity TC-1 units, and time of day. The timecode is written into the files with sample accuracy."
       }
     },
     {
@@ -232,7 +154,7 @@
       "name": "Is there a Windows or Linux version?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Windows and Linux binaries are published, but they are untested and do not track the macOS version. VAREC is developed for macOS: that is the only platform on which the application is proven."
+        "text": "Windows and Linux builds are published with every release, at the same version number as the macOS build, but they are untested. VAREC is developed for macOS: that is the only platform on which the application is proven."
       }
     }
   ]
@@ -273,11 +195,10 @@
 <!-- MENU LATÉRAL -->
 <nav class="menu" aria-label="Sections">
     <a href="#hero" class="on" data-g="hero"><b>01</b><span>HOME</span></a>
-    <a href="#preview" data-g="preview"><b>02</b><span>OVERVIEW</span></a>
-    <a href="#features" data-g="features"><b>03</b><span>FEATURES</span></a>
-    <a href="#faq" data-g="faq"><b>04</b><span>FAQ</span></a>
-    <a href="/en/resources.html"><b>05</b><span>RESOURCES</span></a>
-    <a href="/en/videos.html"><b>06</b><span>VIDEOS</span></a>
+    <a href="#features" data-g="features"><b>02</b><span>FEATURES</span></a>
+    <a href="#faq" data-g="faq"><b>03</b><span>FAQ</span></a>
+    <a href="/en/resources.html"><b>04</b><span>RESOURCES</span></a>
+    <a href="/en/videos.html"><b>05</b><span>VIDEOS</span></a>
     <a href="#download" class="nav-cta">↓ v1.9.3 <span class="beta-badge sm">BETA</span></a>
 </nav>
 
@@ -294,16 +215,16 @@
     <div class="hero-card">
       <h1>VAREC: Fresh audio Field Recorder</h1>
       <p class="hero-tags">
-        <span class="hero-tags-static">512 channels, Bluetooth Timecode, multi-disk, automatic cloud upload and one-click sharing, Replay, stereo detection, spectrum and phase analysers, notes and auto-markers</span>
+        <span class="hero-tags-static">512 channels, native audio engine, LTC and Bluetooth timecode, simultaneous multi-disk, cloud and single-link sharing, playback and virtual soundcheck, analysis: spectrum, loudness, phase, notes and DAW markers</span>
         <span class="hero-rotator" aria-hidden="true">
           <span class="hero-rotator-item is-active">512 channels</span>
-          <span class="hero-rotator-item">Bluetooth Timecode</span>
-          <span class="hero-rotator-item">Multi-disk</span>
-          <span class="hero-rotator-item">Automatic cloud upload and one-click sharing</span>
-          <span class="hero-rotator-item">Replay</span>
-          <span class="hero-rotator-item">Stereo detection</span>
-          <span class="hero-rotator-item">Spectrum and phase analysers</span>
-          <span class="hero-rotator-item">Notes and auto-markers</span>
+          <span class="hero-rotator-item">Native audio engine</span>
+          <span class="hero-rotator-item">LTC and Bluetooth timecode</span>
+          <span class="hero-rotator-item">Simultaneous multi-disk</span>
+          <span class="hero-rotator-item">Cloud and single-link sharing</span>
+          <span class="hero-rotator-item">Playback and virtual soundcheck</span>
+          <span class="hero-rotator-item">Analysis: spectrum, loudness, phase</span>
+          <span class="hero-rotator-item">Notes and DAW markers</span>
         </span>
       </p>
       <div class="hero-ctas">
@@ -313,103 +234,143 @@
   </div>
 </section>
 
-<!-- PREVIEW — fenêtre simulée avec splash -->
-<section id="preview">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-label">Interface</span>
-      <h2 class="section-title">Multitrack recording with a workflow that holds up</h2>
-      <p class="section-desc">A native macOS interface — clear and dense — with features that save you a LOT of time</p>
-    </div>
-    <div class="preview-solo">
-      <div class="preview-frame">
-        <video class="preview-video" controls autoplay muted loop playsinline preload="metadata">
-          <source src="/VAREC-2026-09-02-12-55-53.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
+<!-- FEATURES — un bloc par fonction : texte à gauche, capture du
+     manuel à droite. Le contenu suit le manuel, qui fait référence. -->
 <section id="features">
   <div class="container">
     <div class="section-header">
       <span class="section-label">Features</span>
-      <h2 class="section-title">Built for sound professionals</h2>
-      <p class="section-desc">Everything you need for multitrack recording in the field.</p>
+      <h2 class="section-title">Multitrack recording with a workflow that holds up</h2>
+      <p class="section-desc">A native macOS interface — clear and dense — with features that save you a LOT of time</p>
     </div>
-    <div class="features-list">
-      <div class="feature-row">
-        <div class="feature-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/><rect x="3" y="17" width="4" height="4" rx="1"/><rect x="10" y="17" width="4" height="4" rx="1"/><rect x="17" y="17" width="4" height="4" rx="1"/></svg></div>
-        <div>
-          <div class="feature-row-title">Up to 512 channels</div>
-          <div class="feature-row-sub">512 simultaneous tracks · 32-bit float WAV · RF64</div>
+    <div class="feature-blocks">
+      <article class="feature-block">
+        <div class="feature-text">
+          <h3 class="feature-title">512 channels, a native engine</h3>
+          <p class="feature-desc">VAREC records up to 512 simultaneous channels from any CoreAudio interface — Dante Virtual Soundcard, MADI, USB, Thunderbolt — as multi-mono or as a polyphonic file. The audio engine is written in native code and runs in a process separate from the interface: capture, writing and metering do not depend on the display. 128 VU meters, open analysers or a window being resized cannot cause audio to be lost.</p>
+          <ul class="feature-facts">
+            <li>24-bit or 32-bit float WAV (BWF)</li>
+            <li>44.1 to 192 kHz</li>
+            <li>Automatic RF64 beyond 4 GB, without a cut</li>
+            <li>Automatic buffer</li>
+          </ul>
         </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-row-icon blu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="9" ry="3"/><path d="M3 6v6c0 1.66 4.03 3 9 3s9-1.34 9-3V6"/><path d="M3 12v6c0 1.66 4.03 3 9 3s9-1.34 9-3v-6"/></svg></div>
-        <div>
-          <div class="feature-row-title">Simultaneous multi-disk</div>
-          <div class="feature-row-sub">An independent write stream per disk · true real-time redundancy (not a post-recording copy)</div>
+        <a class="feature-media" href="/img/manuel/en/rec-vu.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/rec-vu.webp" width="1600" height="1000" alt="VAREC during a take: VU meters for every track, red clock and frame." loading="lazy" decoding="async"></a>
+      </article>
+      <article class="feature-block">
+        <div class="feature-text">
+          <h3 class="feature-title">Multi-disk: real redundancy</h3>
+          <p class="feature-desc">The same take is written to several drives at once; it is not a copy made afterwards. Each drive has its own writing thread: a slow or unplugged backup drive is set aside within 3 seconds without slowing the main one, and if the main drive fails, the take carries on to the backups. The destination is write-tested before every take.</p>
+          <ul class="feature-facts">
+            <li>False redundancy detected (two volumes on the same physical disk)</li>
+            <li>Live free space and remaining time</li>
+            <li>Falls back to the Desktop rather than lose the take</li>
+          </ul>
         </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-row-icon tea"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></div>
-        <div>
-          <div class="feature-row-title">Professional timecode</div>
-          <div class="feature-row-sub">Automatic LTC &amp; Tentacle Bluetooth detection</div>
+        <a class="feature-media" href="/img/manuel/en/card-disk.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-disk.webp" width="1500" height="500" alt="VAREC's drive cards: destination and backup drives, free space and remaining time." loading="lazy" decoding="async"></a>
+      </article>
+      <article class="feature-block">
+        <div class="feature-text">
+          <h3 class="feature-title">Built to lose nothing</h3>
+          <p class="feature-desc">WAV headers are updated continuously: after a power cut or a crash, files stay readable up to the last block written, with no recovery tool. If the engine stops — a driver crashing, for instance — VAREC cleanly closes the take, repairs the files and restarts the engine in under a second.</p>
+          <ul class="feature-facts">
+            <li>Silent interface detected and restarted</li>
+            <li>Automatic split when waking from sleep</li>
+            <li>Signal-less files prefixed _VIDE_</li>
+            <li>Reliability test before a critical shoot</li>
+          </ul>
         </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></div>
-        <div>
-          <div class="feature-row-title">Sound Report PDF</div>
-          <div class="feature-row-sub">PDF · CSV · HTML export</div>
+        <a class="feature-media" href="/img/manuel/en/card-buffer.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-buffer.webp" width="1500" height="660" alt="The BUFFER card and its audio engine load ring." loading="lazy" decoding="async"></a>
+      </article>
+      <article class="feature-block">
+        <div class="feature-text">
+          <h3 class="feature-title">Sample-accurate timecode</h3>
+          <p class="feature-desc">Three sources: LTC on an audio input — VAREC finds the channel carrying it by itself — wireless Bluetooth with Tentacle Sync E and Deity TC-1, or time of day. The timecode stamped in the files is that of the first sample actually recorded, pre-roll included: no offset at conform.</p>
+          <ul class="feature-facts">
+            <li>23.976 to 60 fps, drop-frame included</li>
+            <li>Automatic Bluetooth reconnection</li>
+            <li>Clock drift warning at the end of a take</li>
+            <li>Full BWF / iXML metadata</li>
+          </ul>
         </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-row-icon red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
-        <div>
-          <div class="feature-row-title">Crash Recovery</div>
-          <div class="feature-row-sub">Continuously written WAV headers · zero data loss</div>
+        <a class="feature-media" href="/img/manuel/en/card-tc.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-tc.webp" width="1100" height="460" alt="The timecode panel: Time of Day, Bluetooth or LTC source, and frame rate." loading="lazy" decoding="async"></a>
+      </article>
+      <article class="feature-block">
+        <div class="feature-text">
+          <h3 class="feature-title">Takes, playback and virtual soundcheck</h3>
+          <p class="feature-desc">The TAKES tab sorts takes by scene, with circled, false start and wild track statuses. One click plays the take back in multitrack: waveforms, notes on a timecode timeline, peak markers. Virtual soundcheck sends each track to an output of the interface, to set up a console on a recorded take.</p>
+          <ul class="feature-facts">
+            <li>Split without interruption</li>
+            <li>2, 5 or 10 s pre-roll</li>
+            <li>Take numbering per scene</li>
+            <li>REC always takes priority</li>
+          </ul>
         </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-row-icon blu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg></div>
-        <div>
-          <div class="feature-row-title">Cloud sharing</div>
-          <div class="feature-row-sub">Automatic upload to Gofile, no account needed · one unique link per project, included in the Sound Report · resumes after a network drop</div>
+        <a class="feature-media" href="/img/manuel/en/takes-playback.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/takes-playback.webp" width="1600" height="1000" alt="Playing back a take: per-track waveforms and notes on the timecode timeline." loading="lazy" decoding="async"></a>
+      </article>
+      <article class="feature-block">
+        <div class="feature-text">
+          <h3 class="feature-title">Notes on the fly, markers for DAWs</h3>
+          <p class="feature-desc">One key, N, and the note is timestamped with the timecode, during the take as well as on playback. Auto Peak Marker adds a marker at every peak reaching 0 dBFS, naming the channel. Notes and take starts export as markers, with no converter.</p>
+          <ul class="feature-facts">
+            <li>MIDI: Pro Tools, Cubase, Nuendo, Logic</li>
+            <li>CSV: Nuendo, Reaper</li>
+            <li>XML: Premiere</li>
+            <li>Notes written to the iXML</li>
+          </ul>
         </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-row-icon tea"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-        <div>
-          <div class="feature-row-title">Analysis tools</div>
-          <div class="feature-row-sub">Phase · spectrogram · histogram</div>
+        <a class="feature-media" href="/img/manuel/en/notes-panel.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/notes-panel.webp" width="1600" height="1000" alt="Typing a timestamped note during the take." loading="lazy" decoding="async"></a>
+      </article>
+      <article class="feature-block">
+        <div class="feature-text">
+          <h3 class="feature-title">Cloud and SHARE: a single link</h3>
+          <p class="feature-desc">Each take goes to the cloud as soon as you hit STOP, without leaving the application: Gofile, with no account to create, or your own FTP / FTPS server. Each project has its folder and a single link. SHARE also drops the sound report and the markers there, then opens an e-mail ready to send, with a QR code.</p>
+          <ul class="feature-facts">
+            <li>Upload queue that resumes after a network drop</li>
+            <li>Link included in the Sound Report</li>
+            <li>Uploading does not disturb the next take</li>
+          </ul>
         </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-row-icon blu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-        <div>
-          <div class="feature-row-title">Stereo signal detection</div>
-          <div class="feature-row-sub">Automatic stereo pairing of adjacent channels</div>
+        <a class="feature-media" href="/img/manuel/en/share.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/share.webp" width="1260" height="1340" alt="The SHARE window: audio files, sound report and markers sent to the project's cloud folder." loading="lazy" decoding="async"></a>
+      </article>
+      <article class="feature-block">
+        <div class="feature-text">
+          <h3 class="feature-title">Sound Report</h3>
+          <p class="feature-desc">Each take has its record, frozen at REC, STOP and split: the report does not depend on the state of the tracks at export time. It gathers the production header and the takes by scene, with TC IN and OUT, duration, status, notes and tracks.</p>
+          <ul class="feature-facts">
+            <li>PDF in A4 landscape</li>
+            <li>CSV, one line per take</li>
+            <li>A take stays listed even after a crash</li>
+          </ul>
         </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
-        <div>
-          <div class="feature-row-title">Notes on the fly</div>
-          <div class="feature-row-sub">TC-stamped markers · auto peak (&gt; 0 dBFS)</div>
+        <a class="feature-media" href="/img/manuel/en/report-preview.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/report-preview.webp" width="1318" height="680" alt="The sound report preview: production header and takes by scene." loading="lazy" decoding="async"></a>
+      </article>
+      <article class="feature-block">
+        <div class="feature-text">
+          <h3 class="feature-title">Analysis tools</h3>
+          <p class="feature-desc">Six tools open below the monitored track, live as well as on played-back takes: spectrum, spectrogram, peak, LUFS loudness, Intonation and phase alignment. The Phase tool measures the offset between two microphones with sub-sample accuracy and writes a corrected copy; the original stays untouched.</p>
+          <ul class="feature-facts">
+            <li>EBU R128 / BS.1770-4, 15 preset standards</li>
+            <li>Click to listen to a frequency band</li>
+            <li>Detachable window</li>
+            <li>Automatic stereo pair detection</li>
+          </ul>
         </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-row-icon tea"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4"/><path d="M5 4h12l-3 4 3 4H5"/></svg></div>
-        <div>
-          <div class="feature-row-title">Markers for your DAW</div>
-          <div class="feature-row-sub">Notes and take starts as markers · MIDI (Pro Tools, Cubase, Nuendo, Logic) · CSV (Nuendo, Reaper) · XML (Premiere)</div>
+        <a class="feature-media" href="/img/manuel/en/tool-loudness.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tool-loudness.webp" width="1600" height="1000" alt="The Loudness tool: integrated level, offset from target, short-term, LRA and True Peak." loading="lazy" decoding="async"></a>
+      </article>
+      <article class="feature-block">
+        <div class="feature-text">
+          <h3 class="feature-title">Fader mode, touch and control</h3>
+          <p class="feature-desc">Fader mode turns each track into a console strip: fader, pan, equaliser, compressor and 4 effect buses. The stereo MAIN MIX is recorded separately; the tracks themselves stay raw. Touch mode serves touch screens, XL view serves 128 or 256-channel sessions.</p>
+          <ul class="feature-facts">
+            <li>MIDI control of transport and faders</li>
+            <li>Automatic start at a set time or on signal</li>
+            <li>5 themes</li>
+            <li>French, English, German</li>
+          </ul>
         </div>
-      </div>
+        <a class="feature-media" href="/img/manuel/en/fader.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/fader.webp" width="1600" height="1000" alt="Fader mode: mute, solo, FX, pan and fader per strip, FX buses and MAIN MIX." loading="lazy" decoding="async"></a>
+      </article>
     </div>
   </div>
 </section>
@@ -468,7 +429,7 @@
     <div class="faq-list">
       <div class="faq-item">
         <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-en-1"><span>What is VAREC?</span><svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
-        <div class="faq-a" id="faq-en-1" hidden><p>VAREC is a multitrack audio field recorder for macOS, published by BERNIK. It records up to 512 simultaneous channels from any CoreAudio interface, handles LTC and Tentacle Bluetooth timecode, writes to several disks in parallel and produces a Sound Report. It is currently in beta.</p></div>
+        <div class="faq-a" id="faq-en-1" hidden><p>VAREC is a multitrack audio field recorder for macOS, published by BERNIK. It records up to 512 simultaneous channels from any CoreAudio interface, handles LTC and Bluetooth timecode (Tentacle Sync E, Deity TC-1), writes to several disks in parallel and produces a Sound Report. It is currently in beta.</p></div>
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-en-2"><span>Which Macs does VAREC run on?</span><svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
@@ -480,11 +441,11 @@
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-en-4"><span>What file formats does VAREC record?</span><svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
-        <div class="faq-a" id="faq-en-4" hidden><p>VAREC writes 32-bit float WAV, using the RF64 format to pass the 4 GB ceiling of a regular WAV file. The Sound Report exports to PDF, CSV and HTML.</p></div>
+        <div class="faq-a" id="faq-en-4" hidden><p>VAREC writes 24-bit PCM or 32-bit float WAV (BWF), from 44.1 to 192 kHz, as multi-mono or as a polyphonic file. A file that exceeds 4 GB switches to RF64 automatically, without a cut. The Sound Report exports to PDF and CSV.</p></div>
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-en-5"><span>How does VAREC handle timecode?</span><svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
-        <div class="faq-a" id="faq-en-5" hidden><p>VAREC detects timecode automatically, over LTC as well as Bluetooth through Tentacle generators. No manual setup is required: the source is recognised and the timecode is written into the files.</p></div>
+        <div class="faq-a" id="faq-en-5" hidden><p>VAREC accepts three timecode sources: LTC on an audio input, finding the channel by itself, Bluetooth with Tentacle Sync E and Deity TC-1 units, and time of day. The timecode is written into the files with sample accuracy.</p></div>
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-en-6"><span>What happens if the application crashes mid-recording?</span><svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
@@ -500,7 +461,7 @@
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-en-9"><span>Is there a Windows or Linux version?</span><svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
-        <div class="faq-a" id="faq-en-9" hidden><p>Windows and Linux binaries are published, but they are untested and do not track the macOS version. VAREC is developed for macOS: that is the only platform on which the application is proven.</p></div>
+        <div class="faq-a" id="faq-en-9" hidden><p>Windows and Linux builds are published with every release, at the same version number as the macOS build, but they are untested. VAREC is developed for macOS: that is the only platform on which the application is proven.</p></div>
       </div>
     </div>
   </div>
@@ -524,7 +485,6 @@
   <div class="footer-inner">
     <img src="/logo.png" alt="VAREC" class="footer-logo">
     <ul class="footer-links">
-      <li><a href="#preview">Overview</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="/en/resources.html">Resources</a></li>
       <li><a href="#download">Download</a></li>
