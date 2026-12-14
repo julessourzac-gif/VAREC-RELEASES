@@ -46,6 +46,10 @@
 .doc-fig a{display:block}
 .doc-fig img{display:block;width:100%;height:auto;border:1px solid var(--bdr);border-radius:8px;background:#000}
 .doc-fig figcaption{margin-top:8px;font-size:13px;line-height:1.5;color:var(--txt3)}
+.doc-fig-phones .doc-fig-row{display:flex;gap:14px;flex-wrap:wrap}
+.doc-fig-phones a{flex:0 1 210px;min-width:0}
+.doc-fig-phones img{border-radius:20px}
+.doc-appstore{margin:18px 0 6px}
 </style>
 </head>
 <body>
@@ -119,12 +123,13 @@
 
         <div class="doc-toc-group">Contrôle &amp; configuration</div>
         <a href="#midi">16. Contrôle MIDI</a>
-        <a href="#projects">17. Fichiers projet (.varec)</a>
-        <a href="#prefs">18. Réglages</a>
+        <a href="#remote">17. VAREC Remote (iOS)</a>
+        <a href="#projects">18. Fichiers projet (.varec)</a>
+        <a href="#prefs">19. Réglages</a>
 
         <div class="doc-toc-group">Référence</div>
-        <a href="#shortcuts">19. Raccourcis clavier</a>
-        <a href="#faq">20. FAQ &amp; Dépannage</a>
+        <a href="#shortcuts">20. Raccourcis clavier</a>
+        <a href="#faq">21. FAQ &amp; Dépannage</a>
       </nav>
     </aside>
 
@@ -167,6 +172,7 @@
           <li>Écoute à faible latence, sur n'importe quelle sortie</li>
           <li><strong>Touch mode</strong> pour écran tactile ; vue XL pour les sessions de 128 ou 256 canaux</li>
           <li>Contrôle MIDI du transport et des faders, raccourcis clavier personnalisables</li>
+          <li><strong>VAREC Remote</strong> : application iPhone et iPad pour piloter et écouter VAREC en Wi-Fi, avec un accès invité par QR code</li>
           <li>Interface en <strong>français, anglais et allemand</strong></li>
           <li>Crash Recovery : en-têtes WAV écrits en continu, aucun fichier corrompu en cas de coupure</li>
         </ul>
@@ -224,7 +230,7 @@
         <table class="doc-table">
           <thead><tr><th>Champ</th><th>Rôle</th></tr></thead>
           <tbody>
-            <tr><td><strong>Partir d'un template</strong></td><td>Reprend la configuration d'un modèle (voir <a href="#projects">§17</a>), ou un projet vierge.</td></tr>
+            <tr><td><strong>Partir d'un template</strong></td><td>Reprend la configuration d'un modèle (voir <a href="#projects">§18</a>), ou un projet vierge.</td></tr>
             <tr><td><strong>Nom du projet</strong></td><td>Nom du dossier de la session et du fichier <code>.varec</code>.</td></tr>
             <tr><td><strong>Emplacement</strong></td><td>Dossier dans lequel le projet est créé.</td></tr>
             <tr><td><strong>Canaux</strong></td><td>Nombre de canaux à créer, jusqu'à 512 (vide = AUTO, selon l'interface).</td></tr>
@@ -934,9 +940,99 @@
         </div>
       </section>
 
-      <!-- ===================== 17. PROJETS .VAREC ===================== -->
+      <!-- ===================== 17. VAREC REMOTE ===================== -->
+      <section id="remote" class="doc-section">
+        <h2>17. VAREC Remote (iPhone &amp; iPad)</h2>
+        <p><strong>VAREC Remote</strong> est l'application iPhone et iPad qui pilote et écoute VAREC à distance, en Wi-Fi local. Elle reprend les commandes du <a href="#interface">Touch mode</a> : transport, pistes, patch, prises, notes, cloud. L'enregistrement reste fait par VAREC, sur le Mac : l'app n'affiche que l'état que VAREC lui renvoie.</p>
+        <div class="doc-appstore"><span class="btn-appstore is-soon" data-appstore role="link" aria-disabled="true"><svg class="btn-appstore-logo" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="btn-appstore-text"><span class="btn-appstore-small">Télécharger dans</span><span class="btn-appstore-big">l'App Store</span></span><span class="btn-appstore-badge">BIENTÔT</span></span></div>
+        <figure class="doc-fig doc-fig-phones"><div class="doc-fig-row"><a href="/img/remote/tracks.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/remote/tracks.webp" width="923" height="2000" alt="Onglet Pistes : transport, scène et prise, pistes avec leurs VU-mètres." loading="lazy" decoding="async"></a><a href="/img/remote/rec.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/remote/rec.webp" width="923" height="2000" alt="Pendant une prise : cadre rouge autour de l'écran, durée en rouge." loading="lazy" decoding="async"></a><a href="/img/remote/cloud.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/remote/cloud.webp" width="923" height="2000" alt="Onglet Cloud : AUTOCLOUD, disques et appareils connectés." loading="lazy" decoding="async"></a></div><figcaption>VAREC Remote en mode démonstration : les pistes, l'écran pendant une prise, l'onglet Cloud. Les captures montrent l'interface en anglais ; l'app existe aussi en français et en allemand.</figcaption></figure>
+
+        <h3>Deux accès</h3>
+        <table class="doc-table">
+          <thead><tr><th>Accès</th><th>Comment on entre</th><th>Ce qu'on peut faire</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Remote</strong> (opérateur)</td><td>Mot de passe Remote du VAREC, saisi une fois puis gardé dans le trousseau de l'appareil</td><td>Tout piloter : transport, pistes, patch, scènes, prises, notes, cloud ; écouter n'importe quelle piste patchée</td></tr>
+            <tr><td><strong>Invité</strong> (réalisation, production, scripte…)</td><td>Scan du QR code affiché par VAREC, sans mot de passe</td><td>Écouter au casque les pistes proposées par l'opérateur, avec le VU-mètre de la piste écoutée. Aucun bouton n'agit sur l'enregistrement</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Connexion</h3>
+        <ol>
+          <li>Dans les réglages de VAREC, activez <strong>Remote</strong> et choisissez un mot de passe (8 caractères au moins). Tant qu'aucun mot de passe n'est réglé, l'accès Remote reste fermé.</li>
+          <li>Connectez l'iPhone ou l'iPad au <strong>même réseau Wi-Fi</strong> que le Mac. L'app liste les VAREC trouvés sous <em>Sur ce réseau</em>.</li>
+          <li>Touchez le VAREC et saisissez son mot de passe. Il est mémorisé pour chaque VAREC : l'app s'y reconnecte ensuite seule, y compris après une coupure du réseau.</li>
+        </ol>
+        <ul>
+          <li><strong>ADRESSE IP</strong> — si le VAREC n'apparaît pas, saisissez <code>adresse:port</code>, par exemple <code>192.168.1.20:47810</code> (47810 est le port par défaut).</li>
+          <li><strong>SCANNER LE QR INVITÉ</strong> — vise le QR code affiché par VAREC. On peut aussi le scanner avec l'appareil photo du téléphone. L'accès invité prend fin quand la session change ou quand l'opérateur régénère le code.</li>
+          <li><strong>Déjà connus (hors ligne)</strong> — les VAREC déjà utilisés restent dans la liste ; <em>Oublier ce VAREC</em> efface son mot de passe de l'appareil.</li>
+          <li><strong>MODE DÉMONSTRATION</strong> — essaie l'app sans VAREC, en accès Remote ou Invité : état et son simulés, rien n'est mémorisé.</li>
+        </ul>
+        <p>Le mot de passe n'est jamais envoyé en clair, la liaison de contrôle est chiffrée et le son l'est paquet par paquet. Si l'identité d'un VAREC connu change, l'app redemande le mot de passe.</p>
+
+        <h3>Transport</h3>
+        <p>L'en-tête affiche le <strong>timecode</strong> et sa cadence, puis la <strong>durée</strong> de la prise en cours. Dessous :</p>
+        <ul>
+          <li><strong>REC</strong> — un appui simple lance la prise.</li>
+          <li><strong>STOP</strong> et <strong>FAUX</strong> — à <strong>maintenir 3 secondes</strong>, comme <kbd>Esc</kbd> dans VAREC : un appui court ne fait rien. FAUX arrête la prise et la marque faux départ.</li>
+          <li><strong>SPLIT</strong> — ferme le fichier en cours et ouvre une nouvelle prise, sans perdre un échantillon.</li>
+          <li><strong>Projet · scène · prise</strong> — touchez le bloc pour créer une <strong>nouvelle scène</strong> ; la numérotation des prises repart à 1. Pendant une prise, la scène s'applique à la prise suivante.</li>
+        </ul>
+        <p>Pendant l'enregistrement, un <strong>cadre rouge</strong> entoure l'écran. Une commande envoyée reste « en attente » jusqu'à la réponse de VAREC : l'affichage ne change qu'une fois l'action confirmée, et un refus est expliqué en clair (aucune piste armée, aucun disque d'enregistrement, piste armée non patchée…).</p>
+
+        <h3>Pistes</h3>
+        <figure class="doc-fig doc-fig-phones"><div class="doc-fig-row"><a href="/img/remote/track-sheet.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/remote/track-sheet.webp" width="923" height="2000" alt="Fiche de piste : nom, armement, écoute et couleur." loading="lazy" decoding="async"></a></div><figcaption>La fiche d'une piste : renommer, armer, écouter, choisir la couleur.</figcaption></figure>
+
+        <ul>
+          <li>Chaque piste montre sa couleur, son numéro, son nom et son VU-mètre (deux barres pour une paire stéréo).</li>
+          <li><strong>R</strong> arme ou désarme la piste ; <strong>ARMER TOUT</strong> / <strong>DÉSARMER TOUT</strong> agit sur toutes les pistes ; <strong>RESET CRÊTES</strong> efface les crêtes.</li>
+          <li>Le <strong>casque</strong> lance l'écoute de la piste (voir <em>Écoute</em>).</li>
+          <li>Touchez le nom d'une piste pour ouvrir sa <strong>fiche</strong> : renommer, armer, écouter, choisir la <strong>couleur</strong> parmi les 9 de VAREC, ou aucune.</li>
+        </ul>
+        <p>Comme dans VAREC, le nom et l'armement sont verrouillés pendant l'enregistrement ; la couleur reste modifiable. Une paire stéréo liée s'arme, se renomme et s'écoute ensemble ; une piste non patchée ne peut pas être armée.</p>
+
+        <h3>Patch</h3>
+        <figure class="doc-fig doc-fig-phones"><div class="doc-fig-row"><a href="/img/remote/patch.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/remote/patch.webp" width="923" height="2000" alt="Onglet Patch : choix de l'entrée d'une piste." loading="lazy" decoding="async"></a></div><figcaption>Le choix de l'entrée d'une piste.</figcaption></figure>
+
+        <p>L'onglet <strong>Patch</strong> liste les pistes avec leur entrée. Touchez une piste pour choisir son entrée — gauche et droite séparément pour une paire stéréo —, ou <strong>AUCUNE ENTRÉE</strong>. <strong>STRAIGHT</strong> patche les pistes en ligne droite, <strong>CLEAR</strong> retire tout le patch après confirmation (les pistes sont alors désarmées). Le patch est verrouillé pendant l'enregistrement. Voir <a href="#patch">§5</a>.</p>
+
+        <h3>Prises et notes</h3>
+        <figure class="doc-fig doc-fig-phones"><div class="doc-fig-row"><a href="/img/remote/takes.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/remote/takes.webp" width="359" height="780" alt="Onglet Prises : prises par scène, statut, durée, note et état cloud." loading="lazy" decoding="async"></a></div><figcaption>Les prises de la scène, avec leur statut et leur état d'envoi.</figcaption></figure>
+
+        <ul>
+          <li>L'onglet <strong>Prises</strong> reprend la liste de VAREC, classée par scène, la prise en cours en tête : numéro, durée, note, état d'envoi vers le cloud.</li>
+          <li>Un appui sur la pastille change le <strong>statut</strong> : cerclée, faux départ (FS), wild track (WT), puis aucun.</li>
+          <li><strong>+ NOUVELLE SCÈNE</strong> crée une scène ; <strong>+ NOTE / MARQUEUR</strong> ajoute une ligne à la note de la prise. Pendant une prise, VAREC place le timecode devant la ligne : c'est un marqueur (voir <a href="#notes">§8</a>).</li>
+          <li>L'onglet <strong>Notes</strong> édite la note de la prise. Elle n'est envoyée qu'avec <strong>ENREGISTRER LA NOTE</strong> ; l'app signale si la note a changé dans VAREC pendant la saisie.</li>
+        </ul>
+
+        <h3>Cloud, disques et appareils</h3>
+        <ul>
+          <li><strong>AUTOCLOUD</strong> — active ou coupe l'envoi automatique des prises ; l'état et la progression de l'envoi s'affichent dessous, et <strong>ENVOYER LA PRISE</strong> envoie la dernière prise (voir <a href="#cloud">§14</a>).</li>
+          <li><strong>Disques</strong> — espace libre, durée d'enregistrement restante et état de chaque disque : OK, BAS, CRITIQUE, BLOQUÉ, DÉBRANCHÉ (voir <a href="#multidisk">§10</a>).</li>
+          <li><strong>Appareils connectés</strong> — qui est connecté, avec quel accès, et ce que chaque invité écoute. <strong>DÉCONNECTER</strong> renvoie un invité.</li>
+        </ul>
+
+        <h3>Écoute</h3>
+        <p>Touchez le casque d'une piste pour l'écouter. En accès Remote, l'app affiche la <strong>latence</strong>, le <strong>tampon</strong> et les <strong>pertes</strong> ; l'invité a le VU-mètre de la piste écoutée, la coupure du son et le volume.</p>
+        <ul>
+          <li><strong>Casque obligatoire</strong> — l'app ne sort jamais le son sur le haut-parleur. Sans casque, la piste choisie reste demandée et l'écoute démarre seule au branchement.</li>
+          <li><strong>Préférez un casque filaire</strong> — l'objectif est de 45 ms entre l'entrée de l'interface et le casque, en Wi-Fi local. Un casque Bluetooth ajoute 150 à 250 ms : le son est en retard sur l'action, et l'app le signale.</li>
+          <li>Jusqu'à <strong>8 canaux différents</strong> peuvent être écoutés en même temps, tous appareils confondus ; cette limite est partagée avec les outils d'analyse de VAREC. Si l'opérateur reprend un canal, l'app l'indique : touchez la piste pour réécouter.</li>
+          <li>Après une coupure du réseau, le son reprend seul.</li>
+        </ul>
+
+        <h3>Réglages de l'app</h3>
+        <p>La roue dentée de l'écran de connexion règle le <strong>thème</strong> (Clair ou Sombre) et la <strong>langue</strong> (français, anglais, allemand). Tant que rien n'est choisi, l'app suit le thème et la langue du VAREC connecté.</p>
+
+        <div class="doc-callout">
+          <strong>Version de VAREC.</strong> Si l'app affiche « Ce VAREC n'envoie pas encore son patch » ou « Commande désactivée sur ce VAREC », mettez VAREC à jour : le patch, la liste complète des prises et la couleur des pistes demandent une version récente. Si le pilotage est désactivé dans VAREC, l'app n'offre que l'affichage et l'écoute.
+        </div>
+      </section>
+
+      <!-- ===================== 18. PROJETS .VAREC ===================== -->
       <section id="projects" class="doc-section">
-        <h2>17. Fichiers projet (.varec)</h2>
+        <h2>18. Fichiers projet (.varec)</h2>
         <p>Un fichier <code>.varec</code> contient toute la configuration d'un projet : il est portable, partageable et réutilisable.</p>
 
         <h3>Contenu</h3>
@@ -970,9 +1066,9 @@
         </div>
       </section>
 
-      <!-- ===================== 18. RÉGLAGES ===================== -->
+      <!-- ===================== 19. RÉGLAGES ===================== -->
       <section id="prefs" class="doc-section">
-        <h2>18. Réglages</h2>
+        <h2>19. Réglages</h2>
         <p>Accessibles via <kbd>⌘</kbd>+<kbd>,</kbd> ou le bouton <strong>Réglages</strong> (roue dentée) de la barre du haut. Les onglets sont regroupés dans la barre de gauche — <strong>Session</strong>, <strong>Affichage</strong>, <strong>Contrôle</strong>, <strong>Système</strong> — et chaque réglage tient sur une ligne : son nom et son explication à gauche, le contrôle à droite.</p>
         <figure class="doc-fig"><a href="/img/manuel/fr/set-general.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/set-general.webp" width="1600" height="1309" alt="Réglages → Général." loading="lazy" decoding="async"></a><figcaption>Réglages → Général.</figcaption></figure>
         <p>Les interfaces audio, le timecode, le format et le buffer ne sont pas dans les réglages : ils se règlent dans les <strong>cartes du bas</strong> (voir <a href="#interface">§4</a>).</p>
@@ -1014,7 +1110,7 @@
         <p>Voir <a href="#midi">§16 Contrôle MIDI</a>.</p>
 
         <h3>Raccourcis</h3>
-        <p>Tous les raccourcis clavier, modifiables — voir <a href="#shortcuts">§19</a>.</p>
+        <p>Tous les raccourcis clavier, modifiables — voir <a href="#shortcuts">§20</a>.</p>
 
         <h3>Diagnostic</h3>
         <ul>
@@ -1024,9 +1120,9 @@
         </ul>
       </section>
 
-      <!-- ===================== 19. RACCOURCIS ===================== -->
+      <!-- ===================== 20. RACCOURCIS ===================== -->
       <section id="shortcuts" class="doc-section">
-        <h2>19. Raccourcis clavier</h2>
+        <h2>20. Raccourcis clavier</h2>
         <p>Tous les raccourcis utiles, groupés par usage. La touche <kbd>?</kbd> affiche à tout moment l'aide-mémoire dans l'application.</p>
         <figure class="doc-fig"><a href="/img/manuel/fr/set-shortcuts.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/set-shortcuts.webp" width="1600" height="1309" alt="Réglages → Raccourcis : cliquez sur une touche pour la changer." loading="lazy" decoding="async"></a><figcaption>Réglages → Raccourcis : cliquez sur une touche pour la changer.</figcaption></figure>
         <p>Les raccourcis sont <strong>personnalisables</strong> dans <em>Réglages → Raccourcis</em> : cliquez sur une touche pour la changer, sur <strong>+</strong> pour en ajouter une ; pendant la saisie, <kbd>Esc</kbd> annule et <kbd>⌫</kbd> retire la touche. <em>Tout réinitialiser</em> revient aux valeurs ci-dessous. Ne sont pas modifiables : <kbd>Esc</kbd>, <kbd>↵</kbd>, <kbd>Tab</kbd> dans les fenêtres, les flèches et les touches de relecture de PRISES.</p>
@@ -1118,9 +1214,9 @@
         </table>
       </section>
 
-      <!-- ===================== 20. FAQ & DÉPANNAGE ===================== -->
+      <!-- ===================== 21. FAQ & DÉPANNAGE ===================== -->
       <section id="faq" class="doc-section">
-        <h2>20. FAQ &amp; Dépannage</h2>
+        <h2>21. FAQ &amp; Dépannage</h2>
 
         <h3>Aucun canal d'entrée détecté</h3>
         <ul>
@@ -1230,11 +1326,12 @@
     <a href="#crash">15. Crash Recovery</a>
     <div class="toc-drawer-group">Contrôle &amp; configuration</div>
     <a href="#midi">16. Contrôle MIDI</a>
-    <a href="#projects">17. Fichiers projet (.varec)</a>
-    <a href="#prefs">18. Réglages</a>
+    <a href="#remote">17. VAREC Remote (iOS)</a>
+    <a href="#projects">18. Fichiers projet (.varec)</a>
+    <a href="#prefs">19. Réglages</a>
     <div class="toc-drawer-group">Référence</div>
-    <a href="#shortcuts">19. Raccourcis clavier</a>
-    <a href="#faq">20. FAQ &amp; Dépannage</a>
+    <a href="#shortcuts">20. Raccourcis clavier</a>
+    <a href="#faq">21. FAQ &amp; Dépannage</a>
   </nav>
 </div>
 
