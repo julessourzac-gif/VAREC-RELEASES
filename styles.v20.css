@@ -2675,3 +2675,45 @@ mark.doc-hit.fade { background: transparent; }
 @media (max-width: 640px) {
   .doc-search-trigger--header { display: flex; margin: 22px 0 0; padding: 11px 12px; font-size: 14px; }
 }
+
+/* ── VAREC Remote : bloc de l'accueil et bouton App Store ── */
+.feature-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 22px; }
+.feature-more { font-size: 13.5px; font-weight: 600; color: var(--brand); text-decoration: none; }
+.feature-more:hover { text-decoration: underline; }
+/* Trois téléphones côte à côte : l'image porte déjà son fond et ses marges. */
+.feature-media-phones { background: #0a0d12; }
+.btn-appstore {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px 9px 14px;
+  background: #000;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 10px;
+  text-decoration: none;
+  line-height: 1.1;
+  text-align: left;
+  transition: border-color .25s, transform .25s;
+}
+a.btn-appstore:hover { border-color: #fff; transform: translateY(-2px); }
+.btn-appstore-logo { flex: none; }
+.btn-appstore-text { display: flex; flex-direction: column; }
+.btn-appstore-small { font-size: 10.5px; font-weight: 500; opacity: .85; }
+.btn-appstore-big { font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+/* Tant que l'app n'est pas publiée : bouton visible mais inactif. */
+.btn-appstore.is-soon { opacity: .72; cursor: default; }
+.btn-appstore-badge {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  padding: 2px 7px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--bg);
+  background: var(--brand);
+  border-radius: 999px;
+}
+.download-remote-sub { margin: -4px 0 18px; font-size: 13.5px; color: var(--txt2); font-weight: 300; }
