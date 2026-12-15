@@ -1061,7 +1061,7 @@ footer {
 }
 /* Sur l'accueil le pied de page est le dernier écran de la scène : un fond
    plein y masquerait la vidéo sur toute sa hauteur. Le filet du haut suffit à
-   le détacher de la licence. Ressources et vidéos, qui défilent normalement,
+   le détacher de la FAQ. Ressources et vidéos, qui défilent normalement,
    gardent le pied de page plein. */
 .box-end footer { background: none; }
 .footer-inner {
@@ -2298,7 +2298,7 @@ footer {
      script interroge avant d'autoriser le passage à la suivante. */
   overflow-y: auto;
 }
-/* La dernière boîte réunit la licence et le pied de page : les liens
+/* La dernière boîte réunit la FAQ et le pied de page : les liens
    légaux doivent rester atteignables, le RGPD l'impose. */
 .sidenav.locked .stage > .box-end {
   height: 100%;
