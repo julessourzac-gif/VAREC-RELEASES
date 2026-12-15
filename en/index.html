@@ -146,7 +146,7 @@
       "name": "Is VAREC free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The download is free and asks for no email address. During the beta every feature is unlocked with no restriction. A licence will be required for commercial use; pricing will be announced later."
+        "text": "The download is free and asks for no email address. Every feature is available during a 30-day free trial. After that, the free version stays usable with no time limit, with limited features and 32 channels. The Pro version is a perpetual licence at €89 including tax (launch offer), with one year of updates included; after that, the upgrade costs €49 including tax."
       }
     },
     {
@@ -400,7 +400,7 @@
     <div class="download-card">
       <div class="v-info" data-v-label="Latest version: "><div class="v-dot"></div>Latest version: v1.9.4 · 15 December 2026<span class="beta-badge sm">BETA</span></div>
       <div class="download-title">Download VAREC</div>
-      <p class="download-sub">Free to download. A licence is required for commercial use.</p>
+      <p class="download-sub">Free to download · 30-day trial, all features · Pro version €89 incl. tax.</p>
       <p class="download-beta-note">Currently in beta — your feedback matters.</p>
       <div class="download-buttons">
         <a href="https://github.com/julessourzac-gif/VAREC-RELEASES/releases/download/v1.9.4/VAREC-1.9.4-arm64.dmg" class="btn-download" data-arch="arm64">
@@ -485,7 +485,7 @@
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-en-8"><span>Is VAREC free?</span><svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
-        <div class="faq-a" id="faq-en-8" hidden><p>The download is free and asks for no email address. During the beta every feature is unlocked with no restriction. A licence will be required for commercial use; pricing will be announced later.</p></div>
+        <div class="faq-a" id="faq-en-8" hidden><p>The download is free and asks for no email address. Every feature is available during a 30-day free trial. After that, the free version stays usable with no time limit, with limited features and 32 channels. The Pro version is a perpetual licence at €89 including tax (launch offer), with one year of updates included; after that, the upgrade costs €49 including tax.</p></div>
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-en-9"><span>Is there a Windows or Linux version?</span><svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
@@ -497,13 +497,104 @@
 
 <div class="box-end">
 <!-- LICENCE -->
-<!-- Section commerciale masquée pendant la bêta fermée. Tunnel complet préparé dans tarifs.html (non indexée, non liée). Réactivation : voir README → « Passage en commercial ». -->
 <section id="licence">
   <div class="container">
     <div class="section-header">
       <span class="section-label">Licence</span>
-      <h2 class="section-title">Licence</h2>
-      <p class="section-desc">VAREC is in beta: download and test it for free, with every feature unlocked. Pricing will be announced soon.</p>
+      <h2 class="section-title">Trial, free version, Pro version</h2>
+      <p class="section-desc">Download for free and try every feature for 30 days, no card required. After that, the free version stays usable with no time limit (limited features, 32 channels); the Pro version unlocks everything with a perpetual licence.</p>
+    </div>
+    <div class="compare-wrap">
+      <div class="compare-table">
+        <div class="compare-header">
+          <div class="compare-col-label"></div>
+          <div class="compare-col free">
+            <div class="plan-name">Free version</div>
+            <div class="plan-price">Free</div>
+            <div class="plan-sub">30-day trial, all features</div>
+          </div>
+          <div class="compare-col pro">
+            <div class="plan-badge">LAUNCH OFFER</div>
+            <div class="plan-name">Pro version</div>
+            <div class="plan-price">€89<span style="font-size:.5em; font-weight:500; opacity:.7;"> incl. tax</span></div>
+            <div class="plan-sub">Perpetual licence · 1 year of updates</div>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-feat">Multitrack recording</div>
+          <div class="compare-val"><span class="chk yes">✓</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">LTC / Tentacle BLE timecode</div>
+          <div class="compare-val"><span class="chk yes">✓</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Simultaneous multi-disk</div>
+          <div class="compare-val"><span class="chk yes">✓</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row compare-row-limited">
+          <div class="compare-feat">Simultaneous channels</div>
+          <div class="compare-val"><span class="chk limited">32 max</span></div>
+          <div class="compare-val pro"><span class="chk yes txt">512 max</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Fader mode</div>
+          <div class="compare-val"><span class="chk limited">30 days</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Metadata & PDF Sound Report</div>
+          <div class="compare-val"><span class="chk limited">30 days</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Compact mode</div>
+          <div class="compare-val"><span class="chk limited">30 days</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Analysis tools (phase, spectrum)</div>
+          <div class="compare-val"><span class="chk limited">30 days</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">MIDI control</div>
+          <div class="compare-val"><span class="chk limited">30 days</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Cloud upload & take sharing</div>
+          <div class="compare-val"><span class="chk limited">30 days</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Updates</div>
+          <div class="compare-val"><span class="chk limited">—</span></div>
+          <div class="compare-val pro"><span class="chk yes txt">1 year included</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Devices per licence</div>
+          <div class="compare-val"><span class="chk limited">—</span></div>
+          <div class="compare-val pro"><span class="chk yes txt">2</span></div>
+        </div>
+
+        <div class="compare-footer">
+          <div class="compare-col-label"></div>
+          <div class="compare-col free">
+            <a href="#download" class="btn-compare-free">Download</a>
+          </div>
+          <div class="compare-col pro">
+            <!-- Lien de paiement Stripe à insérer ici (licence 89 €, paiement unique, avec case de
+                 renoncement au droit de rétractation — CGV art. 7). L'ancien lien pointait vers
+                 l'abonnement 12 €/mois et a été retiré. -->
+            <p class="stripe-note">Perpetual licence for the version purchased, 2 devices.<br>Upgrade after the first year: €49 incl. tax.<br>Online purchase coming soon — <a href="/en/terms-of-sale.html">Terms of sale</a>.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

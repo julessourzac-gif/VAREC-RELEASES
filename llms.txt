@@ -4,7 +4,8 @@
 > BERNIK. Jusqu'à 512 canaux simultanés, moteur audio natif isolé de
 > l'interface, timecode LTC, Bluetooth (Tentacle Sync E, Deity TC-1) ou heure
 > du jour, enregistrement multi-disque en redondance réelle, envoi cloud
-> Gofile ou FTP, Sound Report PDF et CSV. Version bêta, téléchargement libre.
+> Gofile ou FTP, Sound Report PDF et CSV. Téléchargement libre, essai
+> 30 jours ; version gratuite limitée (32 canaux) ; version Pro 89 € TTC.
 
 Ce fichier suit la convention llms.txt. Rien n'indique à ce jour qu'un
 assistant la lise en production : il est fourni au cas où elle s'imposerait,
