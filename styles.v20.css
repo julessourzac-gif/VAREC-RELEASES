@@ -2719,3 +2719,13 @@ a.btn-appstore:hover { border-color: #fff; transform: translateY(-2px); }
   border-radius: 999px;
 }
 .download-remote-sub { margin: -4px 0 18px; font-size: 13.5px; color: var(--txt2); font-weight: 300; }
+
+/* Achat : case de renoncement au droit de rétractation (CGV art. 7) */
+.buy-consent {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin: 0 0 12px; text-align: left;
+  font-size: 12px; line-height: 1.45; color: var(--txt2); cursor: pointer;
+}
+.buy-consent input { margin: 2px 0 0; flex: none; width: 15px; height: 15px; accent-color: var(--brand); }
+.buy-consent a { color: inherit; text-decoration: underline; }
+.buy-consent-error { margin: 0 0 10px; font-size: 12px; color: var(--amb); text-align: left; }
