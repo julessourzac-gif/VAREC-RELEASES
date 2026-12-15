@@ -90,7 +90,7 @@
       "name": "Qu'est-ce que VAREC ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "VAREC est un enregistreur audio multipiste — un field recorder — pour macOS, édité par BERNIK. Il enregistre jusqu'à 512 canaux simultanés depuis n'importe quelle interface CoreAudio, gère le timecode LTC et Bluetooth (Tentacle Sync E, Deity TC-1), écrit sur plusieurs disques en parallèle et produit un Sound Report. Il est actuellement en version bêta."
+        "text": "VAREC est un enregistreur audio multipiste — un field recorder — pour macOS, édité par BERNIK. Il enregistre jusqu'à 512 canaux simultanés depuis n'importe quelle interface CoreAudio, gère le timecode LTC et Bluetooth (Tentacle Sync E, Deity TC-1), écrit sur plusieurs disques en parallèle et produit un Sound Report."
       }
     },
     {
@@ -199,7 +199,7 @@
     <a href="#faq" data-g="faq"><b>03</b><span>FAQ</span></a>
     <a href="ressources.html"><b>04</b><span>RESSOURCES</span></a>
     <a href="videos.html"><b>05</b><span>VIDÉOS</span></a>
-    <a href="#download" class="nav-cta">↓ v1.9.4 <span class="beta-badge sm">BETA</span></a>
+    <a href="#download" class="nav-cta">↓ v1.9.4</a>
 </nav>
 
 
@@ -229,7 +229,7 @@
         </span>
       </p>
       <div class="hero-ctas">
-        <a href="#download" class="btn-primary">Télécharger la version bêta</a>
+        <a href="#download" class="btn-primary">Télécharger VAREC</a>
       </div>
     </div>
   </div>
@@ -398,10 +398,9 @@
 <section id="download">
   <div class="container">
     <div class="download-card">
-      <div class="v-info" data-v-label="Dernière version : "><div class="v-dot"></div>Dernière version : v1.9.4 · 15 décembre 2026<span class="beta-badge sm">BETA</span></div>
+      <div class="v-info" data-v-label="Dernière version : "><div class="v-dot"></div>Dernière version : v1.9.4 · 15 décembre 2026</div>
       <div class="download-title">Télécharger VAREC</div>
       <p class="download-sub">Gratuit à télécharger · essai 30 jours, toutes fonctionnalités · version Pro à 89 € TTC.</p>
-      <p class="download-beta-note">Logiciel actuellement en version beta — votre retour est précieux.</p>
       <div class="download-buttons">
         <a href="https://github.com/julessourzac-gif/VAREC-RELEASES/releases/download/v1.9.4/VAREC-1.9.4-arm64.dmg" class="btn-download" data-arch="arm64">
           <span class="btn-download-title">Apple Silicon</span>
@@ -458,7 +457,7 @@
     <div class="faq-list">
       <div class="faq-item">
         <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-fr-1"><span>Qu'est-ce que VAREC ?</span><svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
-        <div class="faq-a" id="faq-fr-1" hidden><p>VAREC est un enregistreur audio multipiste — un field recorder — pour macOS, édité par BERNIK. Il enregistre jusqu'à 512 canaux simultanés depuis n'importe quelle interface CoreAudio, gère le timecode LTC et Bluetooth (Tentacle Sync E, Deity TC-1), écrit sur plusieurs disques en parallèle et produit un Sound Report. Il est actuellement en version bêta.</p></div>
+        <div class="faq-a" id="faq-fr-1" hidden><p>VAREC est un enregistreur audio multipiste — un field recorder — pour macOS, édité par BERNIK. Il enregistre jusqu'à 512 canaux simultanés depuis n'importe quelle interface CoreAudio, gère le timecode LTC et Bluetooth (Tentacle Sync E, Deity TC-1), écrit sur plusieurs disques en parallèle et produit un Sound Report.</p></div>
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-fr-2"><span>Sur quels Mac VAREC fonctionne-t-il ?</span><svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
@@ -523,17 +522,27 @@
         </div>
 
         <div class="compare-row">
-          <div class="compare-feat">Enregistrement multipiste</div>
+          <div class="compare-feat">Enregistrement multipiste WAV 24 bits et 32 bits float</div>
           <div class="compare-val"><span class="chk yes">✓</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
         <div class="compare-row">
-          <div class="compare-feat">Timecode LTC / Tentacle BLE</div>
+          <div class="compare-feat">Timecode LTC, Bluetooth (Tentacle Sync E, Deity TC-1), Time of Day</div>
           <div class="compare-val"><span class="chk yes">✓</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
         <div class="compare-row">
           <div class="compare-feat">Multi-disque simultané</div>
+          <div class="compare-val"><span class="chk yes">✓</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Prises, scènes, notes et relecture</div>
+          <div class="compare-val"><span class="chk yes">✓</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Crash Recovery</div>
           <div class="compare-val"><span class="chk yes">✓</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
@@ -543,22 +552,17 @@
           <div class="compare-val pro"><span class="chk yes txt">512 max</span></div>
         </div>
         <div class="compare-row">
-          <div class="compare-feat">Fader mode</div>
+          <div class="compare-feat">Mode Fader, MAIN MIX et effets</div>
           <div class="compare-val"><span class="chk limited">30 jours</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
         <div class="compare-row">
-          <div class="compare-feat">Metadata & Sound Report PDF</div>
+          <div class="compare-feat">Sound Report (PDF, CSV)</div>
           <div class="compare-val"><span class="chk limited">30 jours</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
         <div class="compare-row">
-          <div class="compare-feat">Compact mode</div>
-          <div class="compare-val"><span class="chk limited">30 jours</span></div>
-          <div class="compare-val pro"><span class="chk yes">✓</span></div>
-        </div>
-        <div class="compare-row">
-          <div class="compare-feat">Outils d'analyse (phase, spectre)</div>
+          <div class="compare-feat">Outils d'analyse (spectre, loudness, justesse, phase)</div>
           <div class="compare-val"><span class="chk limited">30 jours</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
@@ -568,7 +572,12 @@
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
         <div class="compare-row">
-          <div class="compare-feat">Cloud upload & partage de prises</div>
+          <div class="compare-feat">Partage cloud (Gofile, FTP) et repères vers les DAW</div>
+          <div class="compare-val"><span class="chk limited">30 jours</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">VAREC Remote (iPhone &amp; iPad)</div>
           <div class="compare-val"><span class="chk limited">30 jours</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
@@ -589,10 +598,11 @@
             <a href="#download" class="btn-compare-free">Télécharger</a>
           </div>
           <div class="compare-col pro">
-            <!-- Lien de paiement Stripe à insérer ici (licence 89 €, paiement unique, avec case de
-                 renoncement au droit de rétractation — CGV art. 7). L'ancien lien pointait vers
-                 l'abonnement 12 €/mois et a été retiré. -->
-            <p class="stripe-note">Licence perpétuelle pour la version achetée, 2 appareils.<br>Mise à niveau au-delà d'un an : 49 € TTC.<br>Achat en ligne bientôt disponible — <a href="cgv.html">CGV</a>.</p>
+            <button type="button" class="btn-compare-pro" data-stripe-buy data-buy-button-id="buy_btn_1UmwCUEy2UukModcfy70p4NQ" data-publishable-key="pk_live_51TT4FwEy2UukModc7HFcJcK0sgKnKQ2a0eto4CGQBy5U53aBXgOadpm3zIxA3e22EUVgT0rhqKHCb2VkwbL1FuIp00KO1RlqND">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Acheter — 89 €
+            </button>
+            <p class="stripe-note">Paiement sécurisé par Stripe, chargé au clic.<br>Lien d'activation envoyé par email.<br>Mise à niveau au-delà d'un an : 49 € TTC — <a href="cgv.html">CGV</a>.</p>
           </div>
         </div>
       </div>
@@ -626,5 +636,6 @@
 </main>
 
 <script src="script.js"></script>
+<script src="buy.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- NON INDEXÉE : page de préparation du tunnel commercial, masquée pendant la bêta fermée. -->
+<!-- NON INDEXÉE : page de préparation du tunnel commercial, non liée depuis le site. -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="description" content="Page interne de préparation des tarifs VAREC — non publiée.">
@@ -17,7 +17,7 @@
 
 <!-- BANDEAU INTERNE — à retirer lors du passage en commercial (voir README) -->
 <div style="background:#ff9f0a;color:#000;text-align:center;padding:10px 16px;font-weight:700;font-size:13px;line-height:1.4;">
-  PAGE INTERNE — NON PUBLIÉE · Tunnel commercial préparé pour la bascule (bêta en cours). Non indexée, non liée depuis le site. Voir README → « Passage en commercial ».
+  PAGE INTERNE — NON PUBLIÉE · Page tarifs dédiée, non indexée, non liée depuis le site. Voir README → « Passage en commercial ».
 </div>
 
 <!-- NAV minimale -->
@@ -62,17 +62,27 @@
         </div>
 
         <div class="compare-row">
-          <div class="compare-feat">Enregistrement multipiste</div>
+          <div class="compare-feat">Enregistrement multipiste WAV 24 bits et 32 bits float</div>
           <div class="compare-val"><span class="chk yes">✓</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
         <div class="compare-row">
-          <div class="compare-feat">Timecode LTC / Tentacle BLE</div>
+          <div class="compare-feat">Timecode LTC, Bluetooth (Tentacle Sync E, Deity TC-1), Time of Day</div>
           <div class="compare-val"><span class="chk yes">✓</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
         <div class="compare-row">
           <div class="compare-feat">Multi-disque simultané</div>
+          <div class="compare-val"><span class="chk yes">✓</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Prises, scènes, notes et relecture</div>
+          <div class="compare-val"><span class="chk yes">✓</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">Crash Recovery</div>
           <div class="compare-val"><span class="chk yes">✓</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
@@ -82,22 +92,17 @@
           <div class="compare-val pro"><span class="chk yes txt">512 max</span></div>
         </div>
         <div class="compare-row">
-          <div class="compare-feat">Fader mode</div>
+          <div class="compare-feat">Mode Fader, MAIN MIX et effets</div>
           <div class="compare-val"><span class="chk limited">30 jours</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
         <div class="compare-row">
-          <div class="compare-feat">Metadata & Sound Report PDF</div>
+          <div class="compare-feat">Sound Report (PDF, CSV)</div>
           <div class="compare-val"><span class="chk limited">30 jours</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
         <div class="compare-row">
-          <div class="compare-feat">Compact mode</div>
-          <div class="compare-val"><span class="chk limited">30 jours</span></div>
-          <div class="compare-val pro"><span class="chk yes">✓</span></div>
-        </div>
-        <div class="compare-row">
-          <div class="compare-feat">Outils d'analyse (phase, spectre)</div>
+          <div class="compare-feat">Outils d'analyse (spectre, loudness, justesse, phase)</div>
           <div class="compare-val"><span class="chk limited">30 jours</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
@@ -107,7 +112,12 @@
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
         <div class="compare-row">
-          <div class="compare-feat">Cloud upload & partage de prises</div>
+          <div class="compare-feat">Partage cloud (Gofile, FTP) et repères vers les DAW</div>
+          <div class="compare-val"><span class="chk limited">30 jours</span></div>
+          <div class="compare-val pro"><span class="chk yes">✓</span></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-feat">VAREC Remote (iPhone &amp; iPad)</div>
           <div class="compare-val"><span class="chk limited">30 jours</span></div>
           <div class="compare-val pro"><span class="chk yes">✓</span></div>
         </div>
@@ -128,10 +138,11 @@
             <a href="index.html#download" class="btn-compare-free">Télécharger</a>
           </div>
           <div class="compare-col pro">
-            <!-- Lien de paiement Stripe à insérer ici (licence 89 €, paiement unique, avec case de
-                 renoncement au droit de rétractation — CGV art. 7). L'ancien lien pointait vers
-                 l'abonnement 12 €/mois et a été retiré. -->
-            <p class="stripe-note">Licence perpétuelle pour la version achetée, 2 appareils.<br>Mise à niveau au-delà d'un an : 49 € TTC.<br>Achat en ligne bientôt disponible — <a href="cgv.html">CGV</a>.</p>
+            <button type="button" class="btn-compare-pro" data-stripe-buy data-buy-button-id="buy_btn_1UmwCUEy2UukModcfy70p4NQ" data-publishable-key="pk_live_51TT4FwEy2UukModc7HFcJcK0sgKnKQ2a0eto4CGQBy5U53aBXgOadpm3zIxA3e22EUVgT0rhqKHCb2VkwbL1FuIp00KO1RlqND">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Acheter — 89 €
+            </button>
+            <p class="stripe-note">Paiement sécurisé par Stripe, chargé au clic.<br>Lien d'activation envoyé par email.<br>Mise à niveau au-delà d'un an : 49 € TTC — <a href="cgv.html">CGV</a>.</p>
           </div>
         </div>
       </div>
@@ -216,5 +227,6 @@
   </div>
 </footer>
 
+<script src="buy.js"></script>
 </body>
 </html>

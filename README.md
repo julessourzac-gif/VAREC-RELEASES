@@ -223,9 +223,12 @@ Ces valeurs figurent dans la section `#licence` de `index.html` et `en/index.htm
 leur FAQ (HTML **et** JSON-LD), dans `tarifs.html`, dans `cgv.html` / `cgu.html` et leurs
 jumelles EN, et dans `llms.txt` : tout changement de prix doit y être répercuté partout.
 
-**Aucun bouton d'achat n'est en ligne.** L'ancien Payment Link Stripe (abonnement
-12 €/mois) a été retiré ; le lien de la licence à 89 € reste à créer et à insérer à
-l'emplacement commenté du tableau comparatif. `tarifs.html` reste non indexée et non liée.
+**Bouton d'achat.** Le bouton « Acheter » du tableau comparatif (`index.html`,
+`en/index.html`, `tarifs.html`) charge le Buy Button Stripe de la licence à 89 € **au clic
+seulement** (`buy.js`) : aucun appel à `js.stripe.com` à l'affichage, ce que décrit la
+section 7 des politiques de confidentialité. L'ancien Payment Link (abonnement 12 €/mois)
+a été retiré. `tarifs.html` reste non indexée et non liée. Le site ne porte plus aucune
+mention « bêta ».
 
 ### Passage en commercial (bascule)
 
