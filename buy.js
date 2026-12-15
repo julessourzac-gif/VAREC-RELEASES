@@ -7,18 +7,6 @@
     triggers[i].addEventListener('click', function (e) {
       e.preventDefault();
       var btn = e.currentTarget;
-      // Renoncement exprès au droit de rétractation (CGV art. 7) : sans la case cochée,
-      // le paiement ne s'ouvre pas.
-      var scope = btn.parentNode;
-      var box = scope.querySelector('[data-buy-consent]');
-      var err = scope.querySelector('[data-buy-consent-error]');
-      if (box && !box.checked) {
-        if (err) err.hidden = false;
-        box.focus();
-        return;
-      }
-      if (err) err.hidden = true;
-      if (box) box.disabled = true;
       var el = document.createElement('stripe-buy-button');
       el.setAttribute('buy-button-id', btn.getAttribute('data-buy-button-id'));
       el.setAttribute('publishable-key', btn.getAttribute('data-publishable-key'));
