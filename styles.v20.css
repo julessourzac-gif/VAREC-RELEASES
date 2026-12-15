@@ -916,7 +916,7 @@ body > nav.open .nav-burger span:nth-child(3) { transform: translateY(-7px) rota
   border: 1px solid var(--bdr);
   border-radius: var(--rbox);
   overflow: hidden;
-  background: var(--bg);
+  background: var(--panel);
 }
 
 /* Header plans */
@@ -2300,9 +2300,13 @@ footer {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   overflow-y: auto;
 }
+/* Centrage par marges automatiques et non par justify-content : quand le
+   contenu dépasse la scène, justify-content: center rogne le haut, qui
+   devient inatteignable au défilement. */
+.sidenav.locked .stage > .box-end > :first-child { margin-top: auto; }
+.sidenav.locked .stage > .box-end > :last-child { margin-bottom: auto; }
 /* Le héros occupait toute la fenêtre ; dans la scène il occupe la scène. */
 .sidenav #hero { min-height: 0; height: 100%; padding-top: 40px; }
 
