@@ -112,13 +112,15 @@ collecte d'adresse. Ne subsistent que les traces techniques inhérentes à toute
 consultation : journaux de l'hébergeur, mesure d'audience Vercel (sans cookie), requête
 vers GitHub au téléchargement, et requête vers Google pour la police de caractères.
 
-Quatre pages décrivent cet état et **doivent être mises à jour avant** toute
+Les pages suivantes décrivent cet état (et, pour les CGV/CGU, les conditions de vente et d'usage) et **doivent être mises à jour avant** toute
 réintroduction d'un formulaire, d'un cookie, d'un script tiers ou d'un outil de mesure :
 
 | Page | Jumelle EN |
 |---|---|
 | `mentions-legales.html` | `en/legal-notice.html` |
 | `confidentialite.html` | `en/privacy.html` |
+| `cgv.html` | `en/terms-of-sale.html` |
+| `cgu.html` | `en/terms-of-use.html` |
 
 Elles réutilisent les classes `doc-*` du manuel — aucun CSS spécifique. Les champs entre
 crochets `[À COMPLÉTER : …]` sont **volontairement visibles en clair** sur la page tant

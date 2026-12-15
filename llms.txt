@@ -28,4 +28,6 @@ HTML elles-mêmes, et notamment dans la FAQ de la page d'accueil.
 ## Mentions légales
 
 - [Mentions légales](https://varec.bernik.io/mentions-legales.html)
-- [Confidentialité](https://varec.bernik.io/confidentialite.html): aucun cookie, aucune collecte, police auto-hébergée.
+- [Confidentialité](https://varec.bernik.io/confidentialite.html): site sans cookie ni collecte ; achat et activation limités à l'adresse électronique et à un identifiant d'appareil.
+- [Conditions générales de vente](https://varec.bernik.io/cgv.html)
+- [Conditions générales d'utilisation](https://varec.bernik.io/cgu.html)
