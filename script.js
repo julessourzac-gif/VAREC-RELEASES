@@ -541,8 +541,8 @@
     } catch (_) { return ''; }
   }
 
-  // Le CTA de nav et le bandeau version contiennent aussi un badge BETA et une
-  // pastille : on ne réécrit que le nœud texte, jamais l'innerHTML.
+  // Le CTA de nav et le bandeau version peuvent contenir d'autres nœuds (pastille,
+  // badge) : on ne réécrit que le nœud texte, jamais l'innerHTML.
   function firstTextNode(el, re) {
     if (!el) return null;
     for (var i = 0; i < el.childNodes.length; i++) {
@@ -588,7 +588,7 @@
     // Bandeau « Dernière version : … », page d'accueil uniquement. Le libellé
     // vient du HTML (data-v-label) et non d'ici : il change avec la langue de
     // la page, alors que le repérage du nœud, lui, doit rester le même. .v-info
-    // n'a qu'un seul nœud texte, entre la pastille .v-dot et le badge BETA.
+    // n'a qu'un seul nœud texte, après la pastille .v-dot.
     var vinfo = document.querySelector('.v-info');
     var infoText = firstTextNode(vinfo, /\S/);
     if (infoText) {

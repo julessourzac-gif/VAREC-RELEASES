@@ -38,8 +38,8 @@ function check(label, actual, expected) {
 // mêmes ancres. Seuls changent la langue du document et le libellé du bandeau,
 // que script.js lit dans data-v-label — c'est exactement ce que ce test couvre.
 const LOCALES = [
-  { page: 'index.html',    url: 'https://varec.bernik.io/',    banner: 'Dernière version : v1.5.35 · 31 juillet 2026BETA' },
-  { page: 'en/index.html', url: 'https://varec.bernik.io/en/', banner: 'Latest version: v1.5.35 · 31 July 2026BETA' },
+  { page: 'index.html',    url: 'https://varec.bernik.io/',    banner: 'Dernière version : v1.5.35 · 31 juillet 2026' },
+  { page: 'en/index.html', url: 'https://varec.bernik.io/en/', banner: 'Latest version: v1.5.35 · 31 July 2026' },
 ];
 
 async function run(fetchImpl, scenario, locale) {
@@ -82,9 +82,7 @@ async function scenarios(locale) {
     sub('win'), '.exe · x64 · v1.5.28 · 81 MB');
 
   check('CTA de nav recalé sur la dernière version téléchargeable',
-    doc.querySelector('.nav-cta').textContent.trim().replace(/\s+/g, ' '), '↓ v1.5.35 BETA');
-  check('badge BETA du CTA préservé',
-    !!doc.querySelector('.nav-cta .beta-badge'), true);
+    doc.querySelector('.nav-cta').textContent.trim().replace(/\s+/g, ' '), '↓ v1.5.35');
   // Le libellé ET la date suivent la langue de la page : c'est le seul point
   // où les deux accueils divergent, et celui qui casserait si script.js
   // réintroduisait une chaîne française en dur.
@@ -135,7 +133,7 @@ async function scenarios(locale) {
   check('win reste sur sa propre dernière release pourvue',
     href('win'), `${DL}/v1.5.28/VAREC.Setup.1.5.28.exe`);
   check('CTA de nav suit la version désormais servable',
-    doc.querySelector('.nav-cta').textContent.trim().replace(/\s+/g, ' '), '↓ v1.5.37 BETA');
+    doc.querySelector('.nav-cta').textContent.trim().replace(/\s+/g, ' '), '↓ v1.5.37');
 
 }
 

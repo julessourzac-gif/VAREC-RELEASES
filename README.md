@@ -112,13 +112,15 @@ collecte d'adresse. Ne subsistent que les traces techniques inhérentes à toute
 consultation : journaux de l'hébergeur, mesure d'audience Vercel (sans cookie), requête
 vers GitHub au téléchargement, et requête vers Google pour la police de caractères.
 
-Quatre pages décrivent cet état et **doivent être mises à jour avant** toute
+Les pages suivantes décrivent cet état (et, pour les CGV/CGU, les conditions de vente et d'usage) et **doivent être mises à jour avant** toute
 réintroduction d'un formulaire, d'un cookie, d'un script tiers ou d'un outil de mesure :
 
 | Page | Jumelle EN |
 |---|---|
 | `mentions-legales.html` | `en/legal-notice.html` |
 | `confidentialite.html` | `en/privacy.html` |
+| `cgv.html` | `en/terms-of-sale.html` |
+| `cgu.html` | `en/terms-of-use.html` |
 
 Elles réutilisent les classes `doc-*` du manuel — aucun CSS spécifique. Les champs entre
 crochets `[À COMPLÉTER : …]` sont **volontairement visibles en clair** sur la page tant
@@ -208,23 +210,25 @@ Sans objet, vérifié : les messages de commit du dépôt customers étaient de 
 
 ---
 
-## Statut commercial — bêta fermée
+## Statut commercial — offres publiées, achat en ligne à brancher
 
-L'app VAREC est en **bêta de validation**. Conformément au brief produit, le site
-**ne publie aucun prix** et **aucun bouton d'achat / abonnement** pendant cette phase :
+Le site publie désormais les offres (décembre 2026) :
 
-- `index.html` : la section `#licence` est réduite à un **bloc bêta** (« tarifs bientôt
-  disponibles ») + CTA « Demander une licence bêta-testeur ». Aucun prix, aucun bouton
-  Stripe en source.
-- Liens « **Acheter** » retirés de la nav, du hero et du footer (sur `index.html`,
-  `manuel.html`, `ressources.html`, `videos.html`).
-- Le tunnel commercial complet (tableau **12 €/mois**, bouton Stripe, argumentaire
-  concurrents) est **préparé** dans **`tarifs.html`**, page **non indexée**
-  (`<meta robots noindex>` + `robots.txt`) et **non liée** depuis le site.
-- L'infrastructure de paiement (Payment Link Stripe, Customer Portal côté app) reste en
-  place, **prête à activer**. Elle ne dépend d'aucun code de ce dépôt : le répertoire
-  `api/` n'existe plus (voir « À corriger avant le lancement commercial »), les webhooks
-  vivent dans le projet Vercel dédié à l'activation.
+- **Essai gratuit** : 30 jours, toutes les fonctionnalités.
+- **Version gratuite** : fonctions limitées, 32 canaux.
+- **Version Pro** : licence perpétuelle, 1 an de mises à jour — **89 € TTC** (offre de lancement).
+- **Mise à niveau** au-delà d'un an : **49 € TTC**.
+
+Ces valeurs figurent dans la section `#licence` de `index.html` et `en/index.html`, dans
+leur FAQ (HTML **et** JSON-LD), dans `tarifs.html`, dans `cgv.html` / `cgu.html` et leurs
+jumelles EN, et dans `llms.txt` : tout changement de prix doit y être répercuté partout.
+
+**Bouton d'achat.** Le bouton « Acheter » du tableau comparatif (`index.html`,
+`en/index.html`, `tarifs.html`) charge le Buy Button Stripe de la licence à 89 € **au clic
+seulement** (`buy.js`) : aucun appel à `js.stripe.com` à l'affichage, ce que décrit la
+section 7 des politiques de confidentialité. L'ancien Payment Link (abonnement 12 €/mois)
+a été retiré. `tarifs.html` reste non indexée et non liée. Le site ne porte plus aucune
+mention « bêta ».
 
 ### Passage en commercial (bascule)
 
