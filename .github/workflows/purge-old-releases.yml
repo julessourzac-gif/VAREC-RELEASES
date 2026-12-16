@@ -1,0 +1,72 @@
+name: purge-old-releases
+
+# Supprime de ce dépôt public les releases antérieures à la 2.0.0 (versions
+# entièrement gratuites, d'avant le passage payant), avec leurs installeurs
+# macOS, Windows et Linux. Les originaux restent dans le dépôt privé VAREC.
+# Les releases 2.x ne sont jamais touchées : l'app y lit ses mises à jour et
+# le site y pointe ses téléchargements. Les tags git sont conservés.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'simulation = liste seulement ; suppression = supprime réellement'
+        required: true
+        default: simulation
+        type: choice
+        options:
+          - simulation
+          - suppression
+
+concurrency:
+  group: purge-old-releases
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Purge releases < 2.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          # Liste paginée : id, tag et nombre de fichiers de chaque release dont
+          # la version majeure est 0 ou 1. Tout tag d'une autre forme est ignoré.
+          : > old.tsv
+          page=1
+          while :; do
+            chunk=$(gh api "repos/$REPO/releases?per_page=100&page=$page" \
+              --jq '.[] | select(.tag_name | test("^v[01]\\.[0-9]+\\.[0-9]+$")) | "\(.id)\t\(.tag_name)\t\(.assets | length)"')
+            count=$(gh api "repos/$REPO/releases?per_page=100&page=$page" --jq 'length')
+            [ -n "$chunk" ] && echo "$chunk" >> old.tsv
+            [ "$count" -lt 100 ] && break
+            page=$((page + 1))
+          done
+
+          total=$(wc -l < old.tsv | tr -d ' ')
+          echo "Releases antérieures à la 2.0.0 : $total"
+          if [ "$total" -eq 0 ]; then echo "Rien à supprimer."; exit 0; fi
+
+          fail=0
+          while IFS=$'\t' read -r id tag assets; do
+            if [ "$MODE" != "suppression" ]; then
+              echo "[simulation] $tag ($assets fichiers)"
+              continue
+            fi
+            if gh api -X DELETE "repos/$REPO/releases/$id" >/dev/null; then
+              echo "supprimée : $tag ($assets fichiers)"
+            else
+              echo "::error::échec de suppression : $tag"
+              fail=1
+            fi
+          done < old.tsv
+
+          echo "--- Releases restantes ---"
+          gh api "repos/$REPO/releases?per_page=100" \
+            --jq '.[] | "\(.tag_name) (\(.assets | length) fichiers)"'
+          exit $fail
