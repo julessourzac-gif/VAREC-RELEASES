@@ -71,15 +71,16 @@ async function scenarios(locale) {
     href('arm64'), `${DL}/v1.5.35/VAREC-1.5.35-arm64.dmg`);
   check('intel → DMG Intel 1.5.35 (et non le -arm64)',
     href('intel'), `${DL}/v1.5.35/VAREC-1.5.35.dmg`);
-  check('win → .exe 1.5.28, nom de fichier réel avec points',
-    href('win'), `${DL}/v1.5.28/VAREC.Setup.1.5.28.exe`);
-  check('linux → AppImage 1.5.28',
-    href('linux'), `${DL}/v1.5.28/VAREC-1.5.28.AppImage`);
+  // Windows et Linux ne sont plus proposés : leurs derniers binaires étaient
+  // des versions gratuites d'avant la 2.0. Même si une release porte encore un
+  // .exe ou un AppImage, la page ne doit offrir aucun bouton pour eux.
+  check('aucun bouton Windows', doc.querySelector('[data-arch="win"]'), null);
+  check('aucun bouton Linux', doc.querySelector('[data-arch="linux"]'), null);
+  check('aucun lien vers un .exe ou un AppImage',
+    doc.querySelectorAll('a[href$=".exe"], a[href$=".AppImage"]').length, 0);
 
   check('sous-titre arm64 porte sa version et sa taille réelle',
     sub('arm64'), 'macOS · arm64 · v1.5.35 · 94 MB');
-  check('sous-titre win porte sa propre version (désalignée de macOS)',
-    sub('win'), '.exe · x64 · v1.5.28 · 81 MB');
 
   check('CTA de nav recalé sur la dernière version téléchargeable',
     doc.querySelector('.nav-cta').textContent.trim().replace(/\s+/g, ' '), '↓ v1.5.35');
@@ -105,7 +106,6 @@ async function scenarios(locale) {
 
   check('arm64 conserve le href statique du HTML', href('arm64'), rawHref('arm64'));
   check('intel conserve le href statique du HTML', href('intel'), rawHref('intel'));
-  check('win conserve le href statique du HTML', href('win'), rawHref('win'));
   check('CTA de nav intact',
     doc.querySelector('.nav-cta').textContent.trim().replace(/\s+/g, ' '), rawCta);
 
@@ -130,8 +130,8 @@ async function scenarios(locale) {
 
   check('arm64 suit la release fraîchement pourvue',
     href('arm64'), `${DL}/v1.5.37/VAREC-1.5.37-arm64.dmg`);
-  check('win reste sur sa propre dernière release pourvue',
-    href('win'), `${DL}/v1.5.28/VAREC.Setup.1.5.28.exe`);
+  check('intel suit la release fraîchement pourvue',
+    href('intel'), `${DL}/v1.5.37/VAREC-1.5.37.dmg`);
   check('CTA de nav suit la version désormais servable',
     doc.querySelector('.nav-cta').textContent.trim().replace(/\s+/g, ' '), '↓ v1.5.37');
 
