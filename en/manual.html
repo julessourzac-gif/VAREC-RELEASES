@@ -154,7 +154,7 @@
         <ul>
           <li>Multitrack capture of up to <strong>512 channels</strong> simultaneously (depending on the CoreAudio interface), as multi-mono or as a polyphonic file</li>
           <li><strong>Native audio engine</strong>, isolated from the interface: audio is captured, written and metered in a separate process that a busy interface cannot slow down</li>
-          <li><strong>24-bit PCM WAV</strong> and <strong>32-bit float WAV</strong> (BWF) formats; automatic switch to <strong>RF64</strong> beyond 4 GB, with no break</li>
+          <li>Several <strong>files per take</strong>: poly, multi-mono (ISO) or both, each with its own tracks, bit depth (<strong>16, 24 or 32-bit float</strong>) and drives; BWF WAV, automatic switch to <strong>RF64</strong> beyond 4 GB, with no break</li>
           <li>Sample rates from 44.1 kHz up to <strong>192 kHz</strong></li>
           <li>Timecode sources: <strong>Time of Day</strong>, <strong>LTC</strong> (automatic input search) and <strong>Bluetooth</strong> (Tentacle Sync E, Deity TC-1), frame rates up to <strong>60 fps</strong>, drop-frame included</li>
           <li>Simultaneous multi-disk recording (true real-time redundancy, not a post-recording copy), with the destination checked before every take</li>
@@ -163,12 +163,12 @@
           <li><strong>Marker export for DAWs</strong>: timestamped notes and the start of every take as <strong>MIDI</strong> (Pro Tools, Cubase, Nuendo, Logic), <strong>CSV</strong> (Nuendo, Reaper) or <strong>XML</strong> (Premiere) markers</li>
           <li><strong>Auto start</strong> at a scheduled time or on signal detection</li>
           <li>Complete BWF / iXML metadata (scene, take, status, notes, engineer, track list)</li>
-          <li>Fader mode: faders, <strong>pan</strong>, <strong>EQ, compressor and effects buses</strong>, recording of a stereo <strong>MAIN MIX</strong></li>
+          <li>Fader mode: faders, <strong>pan</strong>, <strong>gate, EQ, compressor and effects buses</strong>, recording of a stereo <strong>MAIN MIX</strong>, <strong>mix adjustable on playback</strong> and exported with timecode and metadata</li>
           <li><strong>PDF / CSV</strong> Sound Report</li>
           <li>Automatic upload to <strong>Gofile</strong> (no account) or to <strong>your own FTP / FTPS server</strong>: one folder and one unique link per project, upload queue that resumes after a network drop</li>
           <li>Instant Peak / RMS+PPM VU meters with configurable peak hold</li>
-          <li>Analysis tools: spectrum, spectrogram, peak, <strong>LUFS loudness</strong> (EBU R128 / BS.1770-4), <strong>Intonation</strong>, <strong>phase alignment</strong> — live as well as on played-back takes</li>
-          <li><strong>Live waveforms</strong> while recording, with range playback and annotation</li>
+          <li>Analysis tools: spectrum, spectrogram, peak, <strong>LUFS loudness</strong> (EBU R128 / BS.1770-4), <strong>Intonation</strong> — live as well as on played-back takes; <strong>phase alignment</strong> by groups of tracks</li>
+          <li><strong>Live waveforms</strong> while recording, and a <strong>Replay</strong> tool to play back and annotate a passage of the take in progress</li>
           <li>Low-latency monitoring, on any output</li>
           <li><strong>Touch mode</strong> for touch screens; XL view for 128 or 256-channel sessions</li>
           <li>MIDI control of transport and faders, customisable keyboard shortcuts</li>
@@ -244,7 +244,7 @@
         <ol>
           <li><strong>INPUT DEVICE</strong> card (bottom bar): choose the input interface. <strong>PATCH</strong> tab: assign channels to physical inputs (<strong>Straight</strong> for a 1:1 patch).</li>
           <li><strong>REC</strong> tab: add channels with <kbd>T</kbd> (<kbd>⌥</kbd>+<kbd>T</kbd> for a stereo channel, <kbd>⌘</kbd>+<kbd>T</kbd> for batch creation) and arm them with the <strong>R</strong> button.</li>
-          <li>In the bottom bar, check the <strong>FORMAT</strong> card (recommended: 48 kHz / WAV 32F, poly for post) and the ● destination card. Add a backup drive with <strong>＋ Drive</strong> if needed.</li>
+          <li>In the bottom bar, check the sample rate in the <strong>INPUT DEVICE</strong> card (recommended: 48 kHz), the <strong>FILES</strong> card (a poly for post, in 32-bit float) and the ● destination card. Add a backup drive with <strong>＋ Drive</strong> if needed.</li>
           <li>Press <kbd>Space</kbd> or click <strong>REC</strong>. A second <kbd>Space</kbd> splits the take; the ■ button (or <kbd>Esc</kbd> held for 3 s) stops it.</li>
           <li>Open the <strong>TAKES</strong> tab (<kbd>⌘</kbd>+<kbd>3</kbd>) to find and play back the take.</li>
         </ol>
@@ -274,9 +274,9 @@
         <h3>Areas</h3>
         <ul>
           <li><strong>Top bar</strong>: REC, Stop (■), False Take (✕) and auto start (clock) buttons; timecode with the take duration underneath; session name; Settings (gear) and shortcuts (?) buttons. While recording, the logo and the Dock icon blink.</li>
-          <li><strong>Tabs</strong>: REC, PATCH, TAKES, METADATA, with their shortcut. Below the tabs, a row of tools: <strong>View</strong> menu (eye icon), global arming, peak reset and peak hold.</li>
+          <li><strong>Tabs</strong>: REC, PATCH, TAKES, METADATA, with their shortcut. Below the tabs, a row of tools: <strong>View</strong> menu (eye icon), <strong>PHASE</strong> button (plus <strong>ANALYSIS</strong> and <strong>FX</strong> in fader mode), global arming, peak reset and peak hold.</li>
           <li><strong>Channel area</strong> (centre): one track per channel — name, <strong>R</strong> (arm) button, monitoring (headphones) button, VU meter with dB scale and peak value; in fader mode, mute, solo, FX, pan and fader.</li>
-          <li><strong>Bottom cards</strong>: TC, INPUT DEVICE, BUFFER, MONITOR, FORMAT, drives, AUTOCLOUD and NOTES &amp; MARKERS.</li>
+          <li><strong>Bottom cards</strong>: TC, INPUT DEVICE, BUFFER, MONITOR, FILES, drives, AUTOCLOUD and NOTES &amp; MARKERS.</li>
         </ul>
 
         <h3>Tabs</h3>
@@ -292,15 +292,15 @@
         <p>The PATCH, TAKES and METADATA tabs open on the right: the tracks and their VU meters stay visible on the left.</p>
 
         <h3>Bottom cards</h3>
-        <figure class="doc-fig"><a href="/img/manuel/en/cards.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/cards.webp" width="1563" height="322" alt="The card bar. A card only takes on colour to signal a state." loading="lazy" decoding="async"></a><figcaption>The card bar. A card only takes on colour to signal a state.</figcaption></figure>
+        <figure class="doc-fig"><a href="/img/manuel/en/cards.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/cards.webp" width="1600" height="89" alt="The card bar. A card only takes on colour to signal a state." loading="lazy" decoding="async"></a><figcaption>The card bar. A card only takes on colour to signal a state.</figcaption></figure>
         <table class="doc-table">
           <thead><tr><th>Card</th><th>Display and action</th></tr></thead>
           <tbody>
             <tr><td><strong>TC</strong></td><td>Current timecode, source and frame rate. Click: timecode panel (see <a href="#timecode">§11</a>).</td></tr>
-            <tr><td><strong>INPUT DEVICE</strong></td><td>Input interface and channel count. Click: change interface.</td></tr>
+            <tr><td><strong>INPUT DEVICE</strong></td><td>Input interface, channel count and sample rate (SR). Click: change interface or sample rate.</td></tr>
             <tr><td><strong>BUFFER</strong></td><td>Buffer size (<strong>Auto</strong> or 128 to 8192 samples), latency in ms and engine load ring. Click: change it (see <a href="#patch">§5</a>).</td></tr>
             <tr><td><strong>MONITOR</strong></td><td>Monitoring output, volume and default track. Click: set them, even during a take (see <a href="#metering">§13</a>).</td></tr>
-            <tr><td><strong>FORMAT</strong></td><td>Codec, MONO / POLY mode and sample rate. Click: change them (outside recording).</td></tr>
+            <tr><td><strong>FILES</strong></td><td>One chip per take file (<code>POLY 14</code>, <code>ISO ×11</code>, bit depth when it is not 24, <code>MIX</code>), then the total number of files and tracks. Click: set up the files (see <a href="#recording">§6</a>). Locked while recording.</td></tr>
             <tr><td><strong>Drives</strong></td><td>Free space, remaining time and fill level. The card marked ● is the destination, the others are backup drives (see <a href="#multidisk">§10</a>).</td></tr>
             <tr><td><strong>AUTOCLOUD</strong></td><td>Cloud upload status. Click: turn automatic upload on or off; right-click: settings and project link (see <a href="#cloud">§14</a>).</td></tr>
             <tr><td><strong>NOTES &amp; MARKERS</strong></td><td>The take's last three notes. Click: enter a note.</td></tr>
@@ -325,7 +325,7 @@
         <p><strong>Touch mode</strong> (<em>Settings → General</em>, suggested automatically on a touch screen) is an interface designed for fingers. At launch, a pop-up only asks for the project name and the number of channels.</p>
         <figure class="doc-fig"><a href="/img/manuel/en/touch.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/touch.webp" width="1600" height="1000" alt="Touch mode: controls on the left, VU meters in XL view on the right." loading="lazy" decoding="async"></a><figcaption>Touch mode: controls on the left, VU meters in XL view on the right.</figcaption></figure>
         <ul>
-          <li><strong>Left column</strong>: large REC / STOP / FALSE buttons, a large clock (a tap toggles between TC and take duration), NEW SCENE, TAKES, NEW NOTE, then the INPUT DEVICE, PATCH, drives, AUTOCLOUD and TC cards, and a VIEW button (horizontal / vertical).</li>
+          <li><strong>Left column</strong>: large REC / STOP / FALSE buttons, a large clock (a tap toggles between TC and take duration), NEW SCENE, TAKES, NEW NOTE, then the INPUT DEVICE (interface and sample rate), PATCH, drives, AUTOCLOUD and TC cards, and a VIEW button (horizontal / vertical).</li>
           <li><strong>STOP</strong> and <strong>FALSE</strong> require a 3 s long press, with no confirmation window.</li>
           <li><strong>PATCH</strong> opens the patch across the whole right side: IN (press and hold, then drag, to patch diagonally), MONITOR (output, volume, monitored track) and TRACKS (channel count, names, stereo pairs, arming).</li>
           <li><strong>TAKES</strong>: take list, notes per take, metadata and a simplified SHARE. BACK returns to live.</li>
@@ -351,17 +351,16 @@
         <p>VAREC relies on CoreAudio: any Mac-compatible interface can be used, including Dante Virtual Soundcard, RME MADI, Focusrite Red, etc. The input interface is chosen in the <strong>INPUT DEVICE</strong> card, the monitoring output in the <strong>MONITOR</strong> card.</p>
 
         <h3>Selection</h3>
-        <figure class="doc-fig"><a href="/img/manuel/en/card-device.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-device.webp" width="1500" height="420" alt="Clicking the INPUT DEVICE card lists the input interfaces." loading="lazy" decoding="async"></a><figcaption>Clicking the INPUT DEVICE card lists the input interfaces.</figcaption></figure>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-device.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-device.webp" width="1496" height="484" alt="The INPUT DEVICE card menu: input interface and sample rate." loading="lazy" decoding="async"></a><figcaption>The INPUT DEVICE card menu: input interface and sample rate.</figcaption></figure>
         <ul>
           <li><strong>Input interface</strong> (INPUT DEVICE card) — the one whose channels you are going to record.</li>
           <li><strong>Output interface</strong> (MONITOR card) — the destination for headphone / control-room monitoring, on any pair or on a single channel of the interface. With no output chosen ("none"), nothing is played — sound does not go to the Mac's default output. See <a href="#metering">§13</a>.</li>
-          <li><strong>Sample rate</strong> (FORMAT card) — <em>AUTO</em> to use the native rate, or a forced value. The menu only lists the rates <strong>actually accepted by the interface</strong>, as reported by CoreAudio: on a fixed-48 kHz interface (an Allen &amp; Heath SQ, for example), 44.1 and 96 kHz are simply not offered.</li>
+          <li><strong>Sample rate</strong> (INPUT DEVICE card, <strong>SAMPLE RATE</strong> row of its menu, below the interface) — the rate depends on the interface: the row is rebuilt whenever the interface changes. It only lists the rates <strong>actually accepted by the interface</strong>, as reported by CoreAudio: on a fixed-48 kHz interface (an Allen &amp; Heath SQ, for example), 44.1 and 96 kHz are simply not offered.</li>
           <li><strong>Buffer</strong> (BUFFER card) — <strong>Auto</strong>, or 128 to 8192 samples.</li>
         </ul>
-        <figure class="doc-fig"><a href="/img/manuel/en/card-format.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-format.webp" width="1600" height="480" alt="The FORMAT card: codec, file mode and sample rate." loading="lazy" decoding="async"></a><figcaption>The FORMAT card: codec, file mode and sample rate.</figcaption></figure>
 
         <h3>Automatic buffer</h3>
-        <figure class="doc-fig"><a href="/img/manuel/en/card-buffer.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-buffer.webp" width="1500" height="660" alt="The BUFFER card menu." loading="lazy" decoding="async"></a><figcaption>The BUFFER card menu.</figcaption></figure>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-buffer.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-buffer.webp" width="1600" height="660" alt="The BUFFER card menu." loading="lazy" decoding="async"></a><figcaption>The BUFFER card menu.</figcaption></figure>
         <p>In <strong>Auto</strong> (active on every new project; the card then reads BUFFER AUTO), VAREC picks the size from the number of open channels and the sample rate, checks it for two seconds whenever a track is added or the interface changes, then watches the stream: at the first lost block, the buffer goes up one step and a message tells you. Nothing changes during a take: the increase waits for STOP. Choosing a size by hand turns Auto off.</p>
         <p>The card's <strong>ring</strong> shows the engine's actual load: the processing time of a block relative to its duration. Hover over the card for the details (capture queue, lost blocks, input overflows, disk write queue), even during a take. The outline turns red for three seconds when a block is lost.</p>
 
@@ -452,24 +451,32 @@
           <li>The <kbd>W</kbd> key (or the View menu) shows one waveform lane per armed channel, with a translucent VU meter on top. The displayed duration can be set: <strong>5 s, 10 s, 30 s</strong> (default) or the whole take.</li>
           <li><strong>Stereo pairs</strong> show both sides separately (L above R in horizontal view).</li>
           <li>Channels that are <strong>patched but not armed</strong> show their live level as a greyed-out VU.</li>
-          <li>In the <strong>solo panel</strong>, the interactive waveform is drawn from the start of the take, below the analysis tools. Select a passage to <strong>play it back</strong> (<strong>Replay</strong>) or add a <strong>note</strong> to it (<strong>Note</strong>): the range is written as a timestamped note in the iXML. During selection, the waveform freezes to make spotting easier; <kbd>Esc</kbd> or a single click resumes the live view.</li>
+          <li>To replay a passage of the take in progress or add a note to it, solo the track and choose the <strong>Replay</strong> tool (see <a href="#metering">§13</a>).</li>
         </ul>
 
-        <h3>Audio formats</h3>
+        <h3>Take files</h3>
+        <p>The <strong>FILES</strong> card decides what a take writes to disk. A click opens the <strong>TAKE FILES</strong> panel: one row per file, with its label, a preview of the real file name, its tracks, mode, bit depth and drives. A single recording can thus give a poly of every track for post, an ISO of each track and a poly of the vocals only.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-files.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-files.webp" width="1600" height="464" alt="The FILES panel: a POLY of every track, the ISOs, and a VOCALS poly in 32-bit float." loading="lazy" decoding="async"></a><figcaption>The FILES panel: a POLY of every track, the ISOs, and a VOCALS poly in 32-bit float.</figcaption></figure>
+        <ul>
+          <li><strong>Mode</strong> — <strong>POLY</strong>: a single multichannel file, tracks in session order (recommended for film and post). <strong>MONO</strong>: one file per track (ISO); a stereo pair gives a stereo file with the <code>_STEREO</code> suffix.</li>
+          <li><strong>Tracks</strong> — the strip of boxes shows, under the group names, which tracks go into the file. By default, all of them: the file follows the session's tracks. <strong>SELECT</strong> empties the strip; a click then adds a track, a drag a range, a click on a group name the whole group. <strong>ALL</strong> goes back to every track. From "all", a click on a box or a group removes it from the file.</li>
+          <li><strong>Bits</strong> — 16, 24 or 32-bit float, file by file.</li>
+          <li><strong>Drives</strong> — <strong>P</strong> (main drive) always; each backup drive is ticked file by file.</li>
+          <li><strong>+ File</strong> adds a row, ✕ removes it. The panel footer gives the total number of files and tracks, and the data rate per drive; the remaining time on the drive cards takes it into account.</li>
+        </ul>
+        <p>The <strong>first file</strong> always records every armed track: no armed track is left without a file. Its mode, bit depth, label and drives remain adjustable. Arming does not change: it is done on the tracks, and a disarmed track is written to no file. In fader mode, the <strong>MIX</strong> row sets the MAIN MIX bit depth (24 or 32-bit float) and its drives.</p>
         <table class="doc-table">
-          <thead><tr><th>Format</th><th>Bits</th><th>Encoding</th><th>Use</th></tr></thead>
+          <thead><tr><th>Bit depth</th><th>Encoding</th><th>Use</th></tr></thead>
           <tbody>
-            <tr><td><strong>WAV 24</strong></td><td>24 bits</td><td>Signed PCM (3 bytes/sample)</td><td>Broadcast standard.</td></tr>
-            <tr><td><strong>WAV 32F</strong></td><td>32 bits</td><td>IEEE 754 float</td><td>Post-production: impossible to clip digitally.</td></tr>
+            <tr><td><strong>16-bit</strong></td><td>Signed PCM (2 bytes/sample)</td><td>Light files: working copies, picture editing.</td></tr>
+            <tr><td><strong>24-bit</strong></td><td>Signed PCM (3 bytes/sample)</td><td>Broadcast standard.</td></tr>
+            <tr><td><strong>32-bit float</strong></td><td>IEEE 754 float</td><td>Post-production: impossible to clip digitally.</td></tr>
           </tbody>
         </table>
-        <p>Files are standard WAV (BWF), readable everywhere.</p>
-
-        <h3>File mode</h3>
-        <ul>
-          <li><strong>MONO</strong> (multi-mono) — one WAV file per armed channel; a stereo pair gives a stereo file with the <code>_STEREO</code> suffix.</li>
-          <li><strong>POLY</strong> — a single multichannel file holding every armed channel, in track order. The recommended mode for film and post.</li>
-        </ul>
+        <p>Files are standard WAV (BWF), readable everywhere. The TAKES tab plays back the take's first file, plus the MAIN MIX.</p>
+        <div class="doc-callout">
+          <strong>Free version.</strong> One file per take: the panel only offers the mode (MONO / POLY) and the bit depth.
+        </div>
 
         <h3>File naming</h3>
         <p>Files are written to <code>{location}/{project}/{scene}/</code>. With no template, they are named <code>Project_T001_CH01_Name.wav</code>. In the <strong>METADATA</strong> tab, a custom template is built from tokens:</p>
@@ -485,7 +492,7 @@
             <tr><td><code>{ingenieur}</code></td><td>Sound engineer's name</td></tr>
           </tbody>
         </table>
-        <p>Special characters are replaced with <code>_</code>. With a template that has neither <code>{ch}</code> nor <code>{nom}</code>, each file still carries its track number: two files cannot receive the same name.</p>
+        <p>A poly file takes its row's label (<code>…_POLY_14ch.wav</code> for the POLY label, <code>…_VOCALS.wav</code> for VOCALS); a second set of ISOs gets the <code>_</code> + label suffix. Special characters are replaced with <code>_</code>. With a template that has neither <code>{ch}</code> nor <code>{nom}</code>, each file still carries its track number: two files cannot receive the same name.</p>
         <div class="doc-callout">
           <strong>Take numbering per scene.</strong> The take number belongs to the current scene: on every scene change, VAREC scans the actual folder on disk and resumes at the highest number + 1. Numbering therefore survives going back to a previous scene and reopening the project. As long as no scene has been entered, no placeholder scene is injected into the file name and those takes are labelled <strong>NO SCENE</strong> in the Sound Report.
         </div>
@@ -497,6 +504,7 @@
           <li>Start timecode and frame rate (<code>TimeReference</code>), sample-accurate — pre-roll is taken into account, with no offset at conform in post-production</li>
           <li>Scene, take, notes, and the take's <strong>status</strong> (circled, false start, wild track)</li>
           <li>Name of each track in <code>iXML/TRACK_LIST</code> — both channels of a stereo pair and of the MAIN MIX are declared</li>
+          <li>The take's file set in <code>iXML/FILE_SET</code>: a shared identifier (new for each take and each split), the number of files and the letter of each, MAIN MIX last. Post-production software can thus recognise the files of one take.</li>
           <li>bext loudness fields compliant with EBU 3285</li>
         </ul>
 
@@ -551,28 +559,31 @@
         <ul>
           <li>a <strong>fader</strong> (double-click: back to 0 dB) — dragging a selected channel's fader moves the whole selection while keeping the offsets, each fader stopping at its end stop without blocking the others. On a trackpad, a two-finger drag over a selected track moves the selection's faders;</li>
           <li>a <strong>pan</strong> control (double-click <strong>C</strong>: back to centre); on a stereo pair it acts as a balance;</li>
-          <li>an <strong>FX</strong> button: equaliser, compressor and sends (see below).</li>
+          <li>an <strong>FX</strong> button: gate, equaliser, compressor and sends (see below).</li>
         </ul>
         <p>A <strong>MAIN MIX</strong> track appears at the bottom of the list: it is recorded to a separate stereo file, computed <strong>exactly like what you hear</strong>, effects included. The track files themselves stay raw: no fader, no effect, at their input level. The MAIN MIX has its own <strong>R</strong> arm button: when disarmed, the take writes no MAIN MIX file. It is copied to the backup drives like the tracks.</p>
         <figure class="doc-fig"><a href="/img/manuel/en/fader-vert.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/fader-vert.webp" width="1600" height="1000" alt="Fader mode in vertical view: strips, FX buses and MAIN MIX." loading="lazy" decoding="async"></a><figcaption>Fader mode in vertical view: strips, FX buses and MAIN MIX.</figcaption></figure>
 
         <h3>Effects (fader mode)</h3>
-        <p>A strip's <strong>FX</strong> button opens its panel below the track:</p>
-        <figure class="doc-fig"><a href="/img/manuel/en/fader-fx.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/fader-fx.webp" width="1600" height="1000" alt="The FX panel: equaliser, compressor with its meters, sends to the buses." loading="lazy" decoding="async"></a><figcaption>The FX panel: equaliser, compressor with its meters, sends to the buses.</figcaption></figure>
+        <p>A strip's <strong>FX</strong> button opens its panel below the track. One tab per stage, in processing order — <strong>Gate</strong>, <strong>EQ</strong>, <strong>Compressor</strong> — then <strong>Sends</strong>. A tab's dot lights up when its stage is active. The graph takes the full width, with the settings below it. <strong>Copy</strong> and <strong>Paste</strong> carry a strip's settings over to another.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/fader-fx.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/fader-fx.webp" width="1600" height="1000" alt="EQ tab: correction curve, spectrum before and after, one box per filter." loading="lazy" decoding="async"></a><figcaption>EQ tab: correction curve, spectrum before and after, one box per filter.</figcaption></figure>
         <ul>
-          <li><strong>Parametric equaliser</strong> — high-pass from 6 to 24 dB/oct and 4 bands. The curve shows the channel's spectrum, before and after correction.</li>
-          <li><strong>Compressor</strong> — threshold, ratio, knee, attack, release, gain, with its IN, GR (gain reduction) and OUT meters.</li>
-          <li><strong>Sends to 4 FX buses</strong> — reverb or delay, with 11 reverbs and 7 delays ready to use. The buses appear below the tracks (FX BUS) with their fader and their EDIT button.</li>
+          <li><strong>Gate</strong> — threshold, depth, attack, hold, release. The graph shows the transfer curve with the operating point, and the last 5 seconds of input, output and attenuation.</li>
+          <li><strong>EQ</strong> — high-pass from 6 to 24 dB/oct and 4 bands. Frequency and gain are set by dragging the handles on the graph, with their value shown next to them; each filter has its box (on/off, slope or shape, Q). The spectrum is shown before correction, after, or both; <strong>Compare…</strong> overlays another channel's spectrum.</li>
+          <li><strong>Compressor</strong> — threshold, ratio, knee, attack, release and gain (automatic release and gain available). Same graph as the gate, with the IN, GR (gain reduction) and OUT meters.</li>
+          <li><strong>Sends</strong> — send level to each of the 4 FX buses; the tab's dot turns purple as soon as a send is open. <strong>Bus settings</strong> opens the buses.</li>
         </ul>
+        <figure class="doc-fig"><a href="/img/manuel/en/fx-comp.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/fx-comp.webp" width="1600" height="410" alt="Compressor tab: transfer curve, 5 s of history and IN, GR, OUT meters." loading="lazy" decoding="async"></a><figcaption>Compressor tab: transfer curve, 5 s of history and IN, GR, OUT meters.</figcaption></figure>
+        <p><strong>FX buses.</strong> Four reverb or delay buses, with 11 reverbs and 7 delays ready to use, appear below the tracks (FX BUS) with their fader and their EDIT button. The bus panel has one tab per bus and draws the effect: the reverb (direct sound, pre-delay, early reflections, tail over its length, highs according to damping) or the delay's echoes (left / right, ping-pong). Below come the settings, then the return, <strong>Mute</strong>, the pre-fader sends and the channels sending to the bus.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/fx-bus.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/fx-bus.webp" width="1600" height="883" alt="The FX buses in the FX window: the Hall reverb and the channels sending to it." loading="lazy" decoding="async"></a><figcaption>The FX buses in the FX window: the Hall reverb and the channels sending to it.</figcaption></figure>
         <p>Effects are heard in monitoring and written to the MAIN MIX file. The settings are saved in the project; a new project starts from scratch (0 dB, centre, no effect). In eco mode, reverbs are switched off.</p>
-        <p>Two toolbar buttons, <strong>ANALYSIS</strong> and <strong>FX</strong>, each open a <strong>detached window</strong>. The ANALYSIS window chooses what it analyses: the soloed channel, the selected channel, a channel from the list or the MAIN MIX (as written to the file). The FX window follows the soloed channel or the selected channel. In fader mode, solo is only used for listening.</p>
+        <p>In fader mode, the <strong>ANALYSIS</strong> and <strong>FX</strong> toolbar buttons each open a <strong>detached window</strong>. The ANALYSIS window chooses what it analyses: the soloed channel, the selected channel, a channel from the list or the MAIN MIX (as written to the file). The FX window follows either the soloed channel or the selected channel (<strong>Solo</strong> / <strong>Selection</strong>); <strong>Bus settings</strong> shows the buses there, and <strong>◂ Channel</strong> returns to the strip. In fader mode, solo is only used for listening. The <strong>PHASE</strong> button is there in both modes (see <a href="#metering">§13</a>).</p>
 
         <h3>Solo &amp; monitoring</h3>
         <p>Solo is a <strong>temporary listening state</strong>. It is not saved in the session file: a session never opens with a soloed channel.</p>
         <ul>
           <li>A channel that is both muted and soloed stays silent.</li>
           <li><strong>Pairing a soloed channel as stereo</strong> moves the solo onto the left channel.</li>
-          <li>The <strong>Phase</strong> tool puts its reference channel in solo — with a visible indicator — and releases it however the panel is closed.</li>
           <li>Turning on fader mode, linking or splitting a pair cuts neither monitoring nor the VU meters.</li>
         </ul>
       </section>
@@ -623,8 +634,16 @@
             <tr><td>Zoom</td><td><kbd>⌘</kbd> + scroll wheel, trackpad pinch, <kbd>+</kbd> <kbd>−</kbd>, <kbd>0</kbd> or FIT for the whole take</td></tr>
           </tbody>
         </table>
-        <p>Playback reads <strong>every track from disk</strong>, not limited to stereo, and goes to the monitoring output following the same rules as monitoring: solo, default track, volume. A stereo pair recorded in poly plays back L on the left, R on the right. In fader mode, the recorded MAIN MIX is played if it exists.</p>
-        <p>During playback, a track's headphones button opens the <strong>analysis tools</strong> below it (Spectrum, Spectrogram, Peak, Loudness, Intonation, Phase), as in REC, on the track as recorded. The Phase tool reads 5 seconds around the playhead; "Write corrected file" creates a shifted copy next to the original, which stays intact.</p>
+        <p>Playback reads <strong>every track from disk</strong>, not limited to stereo, and goes to the monitoring output following the same rules as monitoring: solo, default track, volume. A stereo pair recorded in poly plays back L on the left, R on the right. When the take has several files, the first one (every armed track) is played back, together with the MAIN MIX. In fader mode, playback goes through the mixer (see below).</p>
+        <p>During playback, a track's headphones button opens the <strong>analysis tools</strong> below it (Spectrum, Spectrogram, Peak, Loudness, Intonation), as in REC, on the track as recorded. The <strong>PHASE</strong> window then measures on the take's files (see <a href="#metering">§13</a>).</p>
+        <h3>Adjustable mix (fader mode)</h3>
+        <p>In fader mode, playing back a take goes through the live mixing engine: high-pass, gate, EQ, compressor, FX buses, faders, pan, mutes and phase alignment. Any setting changed during playback is heard at once and stays attached to the take.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/takes-mix.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/takes-mix.webp" width="1600" height="1000" alt="A take recorded in normal mode, played back in fader mode: Export mix in the take bar." loading="lazy" decoding="async"></a><figcaption>A take recorded in normal mode, played back in fader mode: Export mix in the take bar.</figcaption></figure>
+        <ul>
+          <li>Each take keeps a snapshot of its settings (faders, mutes, strips, buses, alignment), taken at STOP or at a split. During playback, the mixer uses the take's settings; when you leave, you get the live settings back.</li>
+          <li>The <strong>MAIN MIX</strong> track plays the recomputed mix, with its VU meters and FX meters. Its <strong>A/B</strong> button (in place of solo) plays the recorded MAIN MIX file, or the latest exported copy, for comparison.</li>
+          <li><strong>Export mix</strong> renders the adjusted mix to a <code>…_MAIN_MIX_RETOUCHE.wav</code> file, next to the original MAIN MIX, which is never modified; further exports are numbered. The file carries the timecode, scene, take and notes, in the MAIN MIX format, or in the tracks' format when the take was recorded in normal mode, without a MAIN MIX. Beyond 4 GB, it is written as RF64.</li>
+        </ul>
         <div class="doc-callout">
           <strong>REC always wins.</strong> A recording started by any means (button, MIDI, auto start) first leaves playback: REC is never blocked.
         </div>
@@ -661,7 +680,7 @@
 
         <h3>Destination and backup drives</h3>
         <p>In the bottom bar, the card marked <strong>●</strong> is the <strong>recording destination</strong>: click it to change folder. The other cards are <strong>backup drives</strong>: when ticked, they receive a simultaneous copy of every take. Each card carries the volume's name (editable) and shows free space and remaining recording time, updated during the take.</p>
-        <figure class="doc-fig"><a href="/img/manuel/en/card-disk.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-disk.webp" width="1500" height="500" alt="A drive card&#x27;s menu (right-click)." loading="lazy" decoding="async"></a><figcaption>A drive card's menu (right-click).</figcaption></figure>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-disk.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-disk.webp" width="1600" height="423" alt="A drive card&#x27;s menu (right-click)." loading="lazy" decoding="async"></a><figcaption>A drive card's menu (right-click).</figcaption></figure>
         <ul>
           <li><strong>＋ Drive</strong> — adds a backup drive by choosing its folder; it is checked before being accepted.</li>
           <li><strong>Right-click</strong> a card — change the folder, reveal in Finder, rename, delete.</li>
@@ -786,7 +805,7 @@
 
         <h3>Monitoring</h3>
         <p>Monitoring is set in the <strong>MONITOR</strong> card of the bottom bar. It is always active: to cut the sound, choose "none" as the output or turn the volume down.</p>
-        <figure class="doc-fig"><a href="/img/manuel/en/card-monitor.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-monitor.webp" width="1300" height="520" alt="The MONITOR card: output interface, volume and default track." loading="lazy" decoding="async"></a><figcaption>The MONITOR card: output interface, volume and default track.</figcaption></figure>
+        <figure class="doc-fig"><a href="/img/manuel/en/card-monitor.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/card-monitor.webp" width="1600" height="460" alt="The MONITOR card: output interface, volume and default track." loading="lazy" decoding="async"></a><figcaption>The MONITOR card: output interface, volume and default track.</figcaption></figure>
         <ul>
           <li><strong>Output interface</strong> and <strong>output</strong> — any pair, or a single channel, of the chosen interface.</li>
           <li><strong>Volume</strong> — the percentage is recalled on the card.</li>
@@ -799,9 +818,9 @@
         </div>
 
         <h3>Analysis tools (solo mode)</h3>
-        <p>Outside fader mode, solo a channel (headphones button) to open the analysis suite below the track. The six tools — <strong>Spectrum</strong>, <strong>Spectrogram</strong>, <strong>Peak</strong>, <strong>Loudness</strong>, <strong>Intonation</strong> and <strong>Phase</strong> — share the same layout: settings on the left, graph on the right, the take's waveform underneath. The <kbd>←</kbd> <kbd>→</kbd> keys (<kbd>↑</kbd> <kbd>↓</kbd> in vertical view) move from one tool to the next.</p>
+        <p>Outside fader mode, solo a channel (headphones button) to open the analysis suite below the track. The tools — <strong>Spectrum</strong>, <strong>Spectrogram</strong>, <strong>Peak</strong>, <strong>Loudness</strong>, <strong>Intonation</strong> — and <strong>Replay</strong> are tabs at the top of the panel; the graph takes the full width and the settings sit in the bar below. The <kbd>←</kbd> <kbd>→</kbd> keys (<kbd>↑</kbd> <kbd>↓</kbd> in vertical view) move from one tool to the next.</p>
         <figure class="doc-fig"><a href="/img/manuel/en/tool-spectrum.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tool-spectrum.webp" width="1600" height="1000" alt="The solo panel of the Lead track, Spectrum tool." loading="lazy" decoding="async"></a><figcaption>The solo panel of the Lead track, Spectrum tool.</figcaption></figure>
-        <p><em>Settings → Analysis tools</em> chooses which tools are shown. A tool turned off disappears from the solo panel, the analysis window and played-back takes. If neither any tool nor range playback is active, solo only listens.</p>
+        <p><em>Settings → Analysis tools</em> chooses which tools are shown. A tool turned off disappears from the solo panel, the analysis window and played-back takes; the <strong>Phase</strong> switch hides the PHASE button. If neither any tool nor Replay is active, solo only listens.</p>
         <figure class="doc-fig"><a href="/img/manuel/en/set-analysis.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-analysis.webp" width="1600" height="1309" alt="Settings → Analysis tools." loading="lazy" decoding="async"></a><figcaption>Settings → Analysis tools.</figcaption></figure>
 
         <div class="doc-callout">
@@ -809,10 +828,22 @@
         </div>
 
         <h3>Detachable analysis window</h3>
-        <p>The <strong>⤢</strong> button of the solo panel detaches the analysis into a separate, resizable window; a tool selector sits in its top bar, with a choice of analysed channel. In fader mode, the <strong>ANALYSIS</strong> and <strong>FX</strong> toolbar buttons open these windows (see <a href="#stereo-groups">§7</a>).</p>
+        <p>The <strong>⤢</strong> button of the solo panel detaches the analysis into a separate, resizable window; in fader mode, the <strong>ANALYSIS</strong> toolbar button opens it (see <a href="#stereo-groups">§7</a>). The tools are cards in the left column. Above the graph: the analysed source (in fader mode: solo, selection, a track or the MAIN MIX), the channel of a stereo source (L, R, L+R) and the comparison with another track; the other settings are in the bottom bar.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/ana-window.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/ana-window.webp" width="1600" height="1013" alt="The ANALYSIS window in fader mode: spectrum of the MAIN MIX, L and R channels." loading="lazy" decoding="async"></a><figcaption>The ANALYSIS window in fader mode: spectrum of the MAIN MIX, L and R channels.</figcaption></figure>
+
+        <h3>Replay</h3>
+        <p>The <strong>Replay</strong> tool (a solo panel tab, a card in the analysis window) shows the waveform of the take in progress across the whole graph area: ruler, notes as flags, selection with handles, playhead and live edge. It works while recording; the waveform is drawn from the start of the take, without reading the disk.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/tool-replay.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tool-replay.webp" width="1600" height="1000" alt="Replay during a take: a selected passage, and a note further on shown as a flag." loading="lazy" decoding="async"></a><figcaption>Replay during a take: a selected passage, and a note further on shown as a flag.</figcaption></figure>
+        <ul>
+          <li>Drag on the waveform to select a passage; the handles adjust its edges. <strong>Replay selection</strong> plays it back, in a loop when <strong>Loop</strong> is On. During replay, the live sound is <strong>dimmed</strong> or <strong>muted</strong>, as you choose.</li>
+          <li><strong>+ Note on selection</strong> adds a timestamped note on the range: it shows as a flag and is written to the iXML.</li>
+          <li><strong>Zoom</strong>: the whole take, 1 min, 30 s or 10 s. When zoomed in, horizontal scrolling (trackpad, <kbd>⇧</kbd> + wheel) moves the view through the take; <strong>Follow live</strong> keeps the live edge in view.</li>
+          <li>On a stereo pair, choose the channel shown: L, R or L+R.</li>
+          <li><kbd>Esc</kbd> or a single click clears the selection.</li>
+        </ul>
 
         <h3>Spectrum &amp; spectrogram</h3>
-        <p>The real-time FFT analyser shows a spectrum and a scrolling spectrogram. Useful for spotting hiss, a stray frequency or a tonal imbalance. Settings: dB scale, FFT dynamic range, peak hold, spectrogram palette, time window.</p>
+        <p>The real-time FFT analyser shows a spectrum and a scrolling spectrogram. Useful for spotting hiss, a stray frequency or a tonal imbalance. Settings: dB scale (in steps, − and +), FFT dynamics (Fast, Normal, Slow), peak hold, spectrogram palette, time window (5 s to 1 min).</p>
         <figure class="doc-fig"><a href="/img/manuel/en/tool-spectro.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tool-spectro.webp" width="1600" height="1000" alt="The Spectrogram tool." loading="lazy" decoding="async"></a><figcaption>The Spectrogram tool.</figcaption></figure>
         <ul>
           <li><strong>Stereo track</strong>: the spectrum draws L in green and R in blue, each with its level.</li>
@@ -842,10 +873,17 @@
         <p>Intonation is not offered on the MAIN MIX, which plays several notes at once.</p>
 
         <h3>Phase alignment</h3>
-        <p>The Phase tool measures the offset between two channels picking up the same source — two mics, a mic and a line feed, a lavalier and a boom — using <strong>GCC-PHAT</strong> correlation over 5 seconds of signal, with sub-sample accuracy. Range <strong>±30 ms</strong> whatever the sample rate.</p>
-        <figure class="doc-fig"><a href="/img/manuel/en/tool-phase.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/tool-phase.webp" width="1600" height="1000" alt="The Phase tool: choice of the reference channel, then Analyse and Apply." loading="lazy" decoding="async"></a><figcaption>The Phase tool: choice of the reference channel, then Analyse and Apply.</figcaption></figure>
-        <p>Choose a <strong>reference</strong> channel: both channels go into solo, <strong>panned to the centre</strong> (otherwise a polarity inversion would not be audible), and collection starts. When it ends, the offset is shown in milliseconds and samples, with a confidence index; both waveforms are overlaid and zoomed onto a transient so you can check the alignment by eye. An <strong>inverted polarity</strong> is detected and flagged.</p>
-        <p><strong>Apply</strong> compensates the offset in monitoring (the leading channel is delayed); the <strong>Ø</strong> button inverts polarity. Both corrections are carried over to the files after the take, in a copy named <code>…_DELAI±X.Xms</code> / <code>…_POL-Ø</code>: the original is kept intact and the copy keeps its BWF/iXML metadata. On a stereo pair or a poly file, only the corrected track is shifted. The Apply button stays disabled until the measurement is deemed reliable.</p>
+        <p>The <strong>PHASE</strong> toolbar button, in normal mode as in fader mode, opens the <strong>Phase alignment</strong> window. It measures the delay between tracks picking up the same source — the mics of a drum kit, a mic and a line feed, a lavalier and a boom — and compensates for it.</p>
+        <figure class="doc-fig"><a href="/img/manuel/en/phase-window.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/phase-window.webp" width="1600" height="938" alt="The PHASE window: the Drums group aligned on the overheads, before and after for the snare." loading="lazy" decoding="async"></a><figcaption>The PHASE window: the Drums group aligned on the overheads, before and after for the snare.</figcaption></figure>
+        <ul>
+          <li><strong>Groups</strong> — <strong>+ New group</strong>, then tick its tracks: the first one is the <strong>reference</strong> (REF), the others are aligned on it. A track belongs to one group only; groups are saved in the project.</li>
+          <li><strong>Analyse</strong> captures up to 20 s of signal (more reliable on a busy take) and measures, by <strong>GCC-PHAT</strong> correlation, each track's delay in milliseconds and samples, its polarity and its correlation with the reference, up to 500 ms apart. <strong>Analyse all groups</strong>, in the bottom bar, measures them one after the other.</li>
+          <li><strong>Correction applied</strong> — the switch in the group header applies the correction: tracks that are early are delayed, never trimming the start, and the <strong>Applied</strong> badge shows it. A track's <strong>Ø</strong> button inverts its polarity.</li>
+          <li>Clicking a track shows, below the table, its waveform overlaid on the reference, before and after correction.</li>
+          <li><strong>Listen A · before / B · corrected</strong>, in the bottom bar, compares by ear with and without correction.</li>
+        </ul>
+        <p>The correction is heard in monitoring and, in fader mode, written to the MAIN MIX; the track files stay raw. Better set it before REC: during a take, a correction in force no longer changes.</p>
+        <p>When playing back a take, the measurement is made on the files and the correction applies to playback of the originals. <strong>Write corrected copies</strong> produces <code>…_DELAI</code> copies next to the originals, which stay intact; the copies keep their BWF / iXML metadata.</p>
       </section>
 
       <!-- ===================== 14. CLOUD ===================== -->
@@ -1050,6 +1088,7 @@
           <li><strong>Prefer wired headphones</strong> — typical delay from microphone to headphones is 35 to 50 ms on local Wi-Fi. Bluetooth headphones add 150 to 250 ms: sound lags behind the action, and the app says so.</li>
           <li>Up to <strong>8 different channels</strong> can be listened to at once, across all devices; a stereo track counts as 2, several devices on the same track count as one. VAREC's analysis tools (phase, intonation, loudness) come first: if they need a channel, a device's listening may be interrupted, and the app says so — tap the track to listen again.</li>
           <li>Each device chooses its own track: that choice changes neither your monitoring nor anyone else's. The sound is the track's, pre-fader.</li>
+          <li>Above 48 kHz, the sound sent to the app is brought down to 44.1 or 48 kHz (88.2 and 176.4 kHz → 44.1; 96 and 192 kHz → 48): half the Wi-Fi data rate, with no audible loss.</li>
           <li>After a network dropout, sound resumes by itself. A freeze of VAREC's interface (opening a very large project, for example) may be heard as a brief dropout on the phone; the files bear no trace of it.</li>
         </ul>
 
@@ -1082,7 +1121,7 @@
         <h3>Contents</h3>
         <ul>
           <li>Channels, names, colours, patch, stereo pairs, groups (and their folded state)</li>
-          <li>File mode, format, sample rate, buffer, drives</li>
+          <li>Take files, format, sample rate, buffer, drives, phase groups</li>
           <li>Project metadata, naming template</li>
           <li>Take records: notes, status, timecodes, cloud links</li>
           <li>Session settings: fader mode, faders, pan, effects, eco mode, monitoring</li>
@@ -1115,7 +1154,7 @@
         <h2>19. Settings</h2>
         <p>Open them with <kbd>⌘</kbd>+<kbd>,</kbd> or the <strong>Settings</strong> (gear) button in the top bar. The tabs are grouped in the left-hand bar — <strong>Session</strong>, <strong>Display</strong>, <strong>Control</strong>, <strong>System</strong> — and each setting fits on one row: its name and explanation on the left, the control on the right.</p>
         <figure class="doc-fig"><a href="/img/manuel/en/set-general.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-general.webp" width="1600" height="1309" alt="Settings → General." loading="lazy" decoding="async"></a><figcaption>Settings → General.</figcaption></figure>
-        <p>Audio interfaces, timecode, format and buffer are not in the settings: they are set in the <strong>bottom cards</strong> (see <a href="#interface">§4</a>).</p>
+        <p>Audio interfaces, sample rate, timecode, take files and buffer are not in the settings: they are set in the <strong>bottom cards</strong> (see <a href="#interface">§4</a>).</p>
 
         <h3>General</h3>
         <ul>
@@ -1142,7 +1181,7 @@
         <p>Style, measurement, transparency, speed, refresh rate and color thresholds (see <a href="#metering">§13</a>).</p>
 
         <h3>Analysis tools</h3>
-        <p>One switch per tool (Spectrum, Spectrogram, Peak, Loudness, Intonation, Phase) and one for take range playback (see <a href="#metering">§13</a>).</p>
+        <p>One switch per tool (Spectrum, Spectrogram, Peak, Loudness, Intonation), one for the PHASE button and one for take Replay (see <a href="#metering">§13</a>), then the Loudness tool's standards.</p>
 
         <h3>Notifications</h3>
         <figure class="doc-fig"><a href="/img/manuel/en/set-notifs.webp" target="_blank" rel="noopener" title="Open full size"><img src="/img/manuel/en/set-notifs.webp" width="1600" height="1309" alt="Settings → Notifications." loading="lazy" decoding="async"></a><figcaption>Settings → Notifications.</figcaption></figure>
