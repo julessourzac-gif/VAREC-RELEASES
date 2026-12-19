@@ -154,7 +154,7 @@
         <ul>
           <li>Capture multipiste jusqu'à <strong>512 canaux</strong> simultanés (selon l'interface CoreAudio), en multi-mono ou en fichier polyphonique</li>
           <li><strong>Moteur audio natif</strong>, isolé de l'interface : l'audio est capté, écrit et mesuré dans un process à part, qu'une interface chargée ne peut pas ralentir</li>
-          <li>Formats <strong>WAV 24 bits PCM</strong> et <strong>WAV 32 bits float</strong> (BWF) ; passage automatique en <strong>RF64</strong> au-delà de 4 Go, sans coupure</li>
+          <li>Plusieurs <strong>fichiers par prise</strong> : poly, multi-mono (ISO) ou les deux, chacun avec ses pistes, sa résolution (<strong>16, 24 ou 32 bits float</strong>) et ses disques ; WAV BWF, passage automatique en <strong>RF64</strong> au-delà de 4 Go, sans coupure</li>
           <li>Sample rates de 44,1 kHz à <strong>192 kHz</strong></li>
           <li>Sources timecode : <strong>Time of Day</strong>, <strong>LTC</strong> (recherche automatique de l'entrée) et <strong>Bluetooth</strong> (Tentacle Sync E, Deity TC-1), cadences jusqu'à <strong>60 i/s</strong>, drop-frame compris</li>
           <li>Multi-disque simultané (vraie redondance temps réel, pas une copie post-enregistrement), destination vérifiée avant chaque prise</li>
@@ -163,12 +163,12 @@
           <li>Export des <strong>repères vers les DAW</strong> : notes horodatées et début de chaque prise en marqueurs <strong>MIDI</strong> (Pro Tools, Cubase, Nuendo, Logic), <strong>CSV</strong> (Nuendo, Reaper) ou <strong>XML</strong> (Premiere)</li>
           <li><strong>Démarrage automatique</strong> à heure programmée ou sur détection de signal</li>
           <li>Métadonnées BWF / iXML complètes (scène, prise, statut, notes, ingénieur, track list)</li>
-          <li>Mode Fader : faders, <strong>panoramiques</strong>, <strong>EQ, compresseur et bus d'effets</strong>, enregistrement d'un <strong>MAIN MIX</strong> stéréo</li>
+          <li>Mode Fader : faders, <strong>panoramiques</strong>, <strong>gate, EQ, compresseur et bus d'effets</strong>, enregistrement d'un <strong>MAIN MIX</strong> stéréo, <strong>mix retouchable en relecture</strong> et exporté avec le timecode et les métadonnées</li>
           <li>Sound Report <strong>PDF / CSV</strong></li>
           <li>Envoi automatique vers <strong>Gofile</strong> (sans compte) ou vers <strong>votre serveur FTP / FTPS</strong> : un dossier et un lien unique par projet, file d'attente avec reprise après coupure réseau</li>
           <li>VU-mètres Instant Peak / RMS+PPM avec maintien de crête configurable</li>
-          <li>Outils d'analyse : spectre, spectrogramme, peak, <strong>Loudness LUFS</strong> (EBU R128 / BS.1770-4), <strong>Justesse</strong>, <strong>alignement de phase</strong> — en direct comme sur les prises relues</li>
-          <li><strong>Formes d'onde live</strong> pendant l'enregistrement, avec réécoute et annotation de plages</li>
+          <li>Outils d'analyse : spectre, spectrogramme, peak, <strong>Loudness LUFS</strong> (EBU R128 / BS.1770-4), <strong>Justesse</strong> — en direct comme sur les prises relues ; <strong>alignement de phase</strong> par groupes de pistes</li>
+          <li><strong>Formes d'onde live</strong> pendant l'enregistrement, et outil <strong>Réécoute</strong> pour rejouer et annoter un passage de la prise en cours</li>
           <li>Écoute à faible latence, sur n'importe quelle sortie</li>
           <li><strong>Touch mode</strong> pour écran tactile ; vue XL pour les sessions de 128 ou 256 canaux</li>
           <li>Contrôle MIDI du transport et des faders, raccourcis clavier personnalisables</li>
@@ -244,7 +244,7 @@
         <ol>
           <li>Carte <strong>INPUT DEVICE</strong> (barre du bas) : choisissez l'interface d'entrée. Onglet <strong>PATCH</strong> : assignez les canaux aux entrées physiques (<strong>Straight</strong> pour un patch 1:1).</li>
           <li>Onglet <strong>REC</strong> : ajoutez des canaux avec <kbd>T</kbd> (<kbd>⌥</kbd>+<kbd>T</kbd> pour un canal stéréo, <kbd>⌘</kbd>+<kbd>T</kbd> pour la création en lot) et armez-les avec le bouton <strong>R</strong>.</li>
-          <li>Dans la barre du bas, vérifiez la carte <strong>FORMAT</strong> (recommandé : 48 kHz / WAV 32F, poly pour la post) et la carte de destination ●. Ajoutez un disque de secours avec <strong>＋ Disque</strong> si besoin.</li>
+          <li>Dans la barre du bas, vérifiez la fréquence dans la carte <strong>INPUT DEVICE</strong> (recommandé : 48 kHz), la carte <strong>FICHIERS</strong> (un poly pour la post, en 32 bits float) et la carte de destination ●. Ajoutez un disque de secours avec <strong>＋ Disque</strong> si besoin.</li>
           <li>Pressez <kbd>Espace</kbd> ou cliquez sur <strong>REC</strong>. Un second <kbd>Espace</kbd> splitte la prise ; le bouton ■ (ou <kbd>Esc</kbd> maintenu 3 s) l'arrête.</li>
           <li>Ouvrez l'onglet <strong>PRISES</strong> (<kbd>⌘</kbd>+<kbd>3</kbd>) pour retrouver et relire la prise.</li>
         </ol>
@@ -274,9 +274,9 @@
         <h3>Zones</h3>
         <ul>
           <li><strong>Barre du haut</strong> : boutons REC, Stop (■), False Take (✕) et démarrage automatique (horloge) ; timecode avec, en dessous, la durée de la prise ; nom de la session ; boutons Réglages (roue dentée) et raccourcis (?). Pendant l'enregistrement, le logo et l'icône du Dock clignotent.</li>
-          <li><strong>Onglets</strong> : REC, PATCH, PRISES, MÉTADONNÉES, avec leur raccourci. Sous les onglets, une rangée d'outils : menu <strong>Vue</strong> (icône œil), armement général, remise à zéro et maintien des crêtes.</li>
+          <li><strong>Onglets</strong> : REC, PATCH, PRISES, MÉTADONNÉES, avec leur raccourci. Sous les onglets, une rangée d'outils : menu <strong>Vue</strong> (icône œil), bouton <strong>PHASE</strong> (plus <strong>ANALYSE</strong> et <strong>FX</strong> en mode fader), armement général, remise à zéro et maintien des crêtes.</li>
           <li><strong>Zone canaux</strong> (au centre) : une piste par canal — nom, bouton <strong>R</strong> (armer), bouton d'écoute (casque), VU-mètre avec échelle dB et valeur de crête ; en mode fader, mute, solo, FX, panoramique et fader.</li>
-          <li><strong>Cartes du bas</strong> : TC, INPUT DEVICE, BUFFER, MONITOR, FORMAT, disques, AUTOCLOUD et NOTES &amp; MARQUEURS.</li>
+          <li><strong>Cartes du bas</strong> : TC, INPUT DEVICE, BUFFER, MONITOR, FICHIERS, disques, AUTOCLOUD et NOTES &amp; MARQUEURS.</li>
         </ul>
 
         <h3>Onglets</h3>
@@ -292,15 +292,15 @@
         <p>Les onglets PATCH, PRISES et MÉTADONNÉES s'ouvrent à droite : les pistes et leurs VU-mètres restent visibles à gauche.</p>
 
         <h3>Cartes du bas</h3>
-        <figure class="doc-fig"><a href="/img/manuel/fr/cards.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/cards.webp" width="1563" height="322" alt="La barre de cartes. Une carte ne prend de la couleur que pour signaler un état." loading="lazy" decoding="async"></a><figcaption>La barre de cartes. Une carte ne prend de la couleur que pour signaler un état.</figcaption></figure>
+        <figure class="doc-fig"><a href="/img/manuel/fr/cards.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/cards.webp" width="1600" height="89" alt="La barre de cartes. Une carte ne prend de la couleur que pour signaler un état." loading="lazy" decoding="async"></a><figcaption>La barre de cartes. Une carte ne prend de la couleur que pour signaler un état.</figcaption></figure>
         <table class="doc-table">
           <thead><tr><th>Carte</th><th>Affichage et action</th></tr></thead>
           <tbody>
             <tr><td><strong>TC</strong></td><td>Timecode courant, source et cadence. Clic : panneau timecode (voir <a href="#timecode">§11</a>).</td></tr>
-            <tr><td><strong>INPUT DEVICE</strong></td><td>Interface d'entrée et nombre de canaux. Clic : changer d'interface.</td></tr>
+            <tr><td><strong>INPUT DEVICE</strong></td><td>Interface d'entrée, nombre de canaux et fréquence d'échantillonnage (SR). Clic : changer d'interface ou de fréquence.</td></tr>
             <tr><td><strong>BUFFER</strong></td><td>Taille du buffer (<strong>Auto</strong> ou 128 à 8192 échantillons), latence en ms et anneau de charge du moteur. Clic : la modifier (voir <a href="#patch">§5</a>).</td></tr>
             <tr><td><strong>MONITOR</strong></td><td>Sortie d'écoute, volume et piste par défaut. Clic : les régler, y compris pendant une prise (voir <a href="#metering">§13</a>).</td></tr>
-            <tr><td><strong>FORMAT</strong></td><td>Codec, mode MONO / POLY et fréquence d'échantillonnage. Clic : les modifier (hors enregistrement).</td></tr>
+            <tr><td><strong>FICHIERS</strong></td><td>Une pastille par fichier de la prise (<code>POLY 14</code>, <code>ISO ×11</code>, résolution si elle n'est pas 24 bits, <code>MIX</code>), puis le total de fichiers et de pistes. Clic : composer les fichiers (voir <a href="#recording">§6</a>). Verrouillée pendant l'enregistrement.</td></tr>
             <tr><td><strong>Disques</strong></td><td>Espace libre, durée restante et remplissage. La carte marquée ● est la destination, les autres des disques de secours (voir <a href="#multidisk">§10</a>).</td></tr>
             <tr><td><strong>AUTOCLOUD</strong></td><td>État de l'envoi cloud. Clic : activer ou couper l'envoi automatique ; clic droit : réglages et lien du projet (voir <a href="#cloud">§14</a>).</td></tr>
             <tr><td><strong>NOTES &amp; MARQUEURS</strong></td><td>Les trois dernières notes de la prise. Clic : saisir une note.</td></tr>
@@ -325,7 +325,7 @@
         <p>Le <strong>Touch mode</strong> (<em>Réglages → Général</em>, proposé automatiquement sur un écran tactile) est une interface pensée pour le doigt. Au lancement, un popup ne demande que le nom du projet et le nombre de canaux.</p>
         <figure class="doc-fig"><a href="/img/manuel/fr/touch.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/touch.webp" width="1600" height="1000" alt="Le Touch mode : commandes à gauche, VU-mètres en vue XL à droite." loading="lazy" decoding="async"></a><figcaption>Le Touch mode : commandes à gauche, VU-mètres en vue XL à droite.</figcaption></figure>
         <ul>
-          <li><strong>Colonne de gauche</strong> : gros boutons REC / STOP / FAUX, horloge en grand (un appui bascule entre le TC et la durée de la prise), NOUVELLE SCÈNE, PRISES, NOUVELLE NOTE, puis les cartes INPUT DEVICE, PATCH, disques, AUTOCLOUD et TC, et un bouton VUE (horizontal / vertical).</li>
+          <li><strong>Colonne de gauche</strong> : gros boutons REC / STOP / FAUX, horloge en grand (un appui bascule entre le TC et la durée de la prise), NOUVELLE SCÈNE, PRISES, NOUVELLE NOTE, puis les cartes INPUT DEVICE (interface et fréquence), PATCH, disques, AUTOCLOUD et TC, et un bouton VUE (horizontal / vertical).</li>
           <li><strong>STOP</strong> et <strong>FAUX</strong> demandent un appui long de 3 s, sans fenêtre de confirmation.</li>
           <li><strong>PATCH</strong> ouvre le patch sur toute la droite : IN (appui maintenu puis glissé pour patcher en diagonale), MONITOR (sortie, volume, piste écoutée) et TRACKS (nombre de canaux, noms, paires stéréo, armement).</li>
           <li><strong>PRISES</strong> : liste des prises, notes par prise, métadonnées et SHARE simplifié. RETOUR revient au direct.</li>
@@ -351,17 +351,16 @@
         <p>VAREC s'appuie sur CoreAudio : toute interface compatible Mac est utilisable, y compris Dante Virtual Soundcard, RME MADI, Focusrite Red, etc. L'interface d'entrée se choisit dans la carte <strong>INPUT DEVICE</strong>, la sortie d'écoute dans la carte <strong>MONITOR</strong>.</p>
 
         <h3>Sélection</h3>
-        <figure class="doc-fig"><a href="/img/manuel/fr/card-device.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/card-device.webp" width="1500" height="420" alt="Un clic sur la carte INPUT DEVICE liste les interfaces d&#x27;entrée." loading="lazy" decoding="async"></a><figcaption>Un clic sur la carte INPUT DEVICE liste les interfaces d'entrée.</figcaption></figure>
+        <figure class="doc-fig"><a href="/img/manuel/fr/card-device.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/card-device.webp" width="1496" height="484" alt="Le menu de la carte INPUT DEVICE : interface d&#x27;entrée et fréquence." loading="lazy" decoding="async"></a><figcaption>Le menu de la carte INPUT DEVICE : interface d'entrée et fréquence.</figcaption></figure>
         <ul>
           <li><strong>Interface d'entrée</strong> (carte INPUT DEVICE) — celle dont vous allez enregistrer les canaux.</li>
           <li><strong>Interface de sortie</strong> (carte MONITOR) — destination de l'écoute casque / régie, sur n'importe quelle paire ou sur un seul canal de l'interface. Sans sortie choisie (« aucune »), rien ne sort — le son ne part pas vers la sortie par défaut du Mac. Voir <a href="#metering">§13</a>.</li>
-          <li><strong>Fréquence d'échantillonnage</strong> (carte FORMAT) — <em>AUTO</em> pour utiliser le taux natif, ou une valeur forcée. Le menu n'affiche que les fréquences <strong>réellement acceptées par l'interface</strong>, lues auprès de CoreAudio : sur une interface à 48 kHz fixe (une Allen &amp; Heath SQ par exemple), 44,1 et 96 kHz ne sont tout simplement pas proposées.</li>
+          <li><strong>Fréquence d'échantillonnage</strong> (carte INPUT DEVICE, rangée <strong>FRÉQUENCE</strong> de son menu, sous l'interface) — la fréquence dépend de l'interface : la rangée est reconstruite à chaque changement d'interface. Elle n'affiche que les fréquences <strong>réellement acceptées par l'interface</strong>, lues auprès de CoreAudio : sur une interface à 48 kHz fixe (une Allen &amp; Heath SQ par exemple), 44,1 et 96 kHz ne sont tout simplement pas proposées.</li>
           <li><strong>Buffer</strong> (carte BUFFER) — <strong>Auto</strong>, ou 128 à 8192 échantillons.</li>
         </ul>
-        <figure class="doc-fig"><a href="/img/manuel/fr/card-format.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/card-format.webp" width="1600" height="480" alt="La carte FORMAT : codec, mode de fichiers et fréquence." loading="lazy" decoding="async"></a><figcaption>La carte FORMAT : codec, mode de fichiers et fréquence.</figcaption></figure>
 
         <h3>Buffer automatique</h3>
-        <figure class="doc-fig"><a href="/img/manuel/fr/card-buffer.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/card-buffer.webp" width="1500" height="660" alt="Le menu de la carte BUFFER." loading="lazy" decoding="async"></a><figcaption>Le menu de la carte BUFFER.</figcaption></figure>
+        <figure class="doc-fig"><a href="/img/manuel/fr/card-buffer.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/card-buffer.webp" width="1600" height="660" alt="Le menu de la carte BUFFER." loading="lazy" decoding="async"></a><figcaption>Le menu de la carte BUFFER.</figcaption></figure>
         <p>En <strong>Auto</strong> (actif sur tout nouveau projet, la carte affiche alors BUFFER AUTO), VAREC choisit la taille selon le nombre de canaux ouverts et la fréquence, la vérifie pendant deux secondes à chaque ajout de piste ou changement d'interface, puis surveille le flux : au premier bloc perdu, le buffer monte d'un cran et un message vous prévient. Rien ne change pendant une prise : la montée attend le STOP. Choisir une taille à la main désactive Auto.</p>
         <p>L'<strong>anneau</strong> de la carte affiche la charge réelle du moteur : le temps de traitement d'un bloc rapporté à sa durée. Laissez la souris sur la carte pour le détail (file de capture, blocs perdus, débordements d'entrée, file d'écriture disque), y compris pendant une prise. Le contour passe au rouge trois secondes quand un bloc est perdu.</p>
 
@@ -452,24 +451,32 @@
           <li>La touche <kbd>W</kbd> (ou le menu Vue) affiche une piste de forme d'onde par canal armé, VU-mètre translucide superposé. La durée affichée se règle : <strong>5 s, 10 s, 30 s</strong> (défaut) ou toute la prise.</li>
           <li>Les <strong>paires stéréo</strong> affichent leurs deux voies séparément (L au-dessus de R en horizontal).</li>
           <li>Les canaux <strong>patchés mais non armés</strong> affichent leur niveau live en VU grisé.</li>
-          <li>Dans le <strong>panneau solo</strong>, la forme d'onde interactive est tracée depuis le début de la prise, sous les outils d'analyse. Sélectionnez un passage pour le <strong>réécouter</strong> (<strong>Réécouter</strong>) ou y poser une <strong>note</strong> (<strong>Note</strong>) : la plage est écrite comme note horodatée dans l'iXML. Pendant la sélection, la forme d'onde se fige pour faciliter le repérage ; <kbd>Esc</kbd> ou un simple clic reprend le live.</li>
+          <li>Pour réécouter un passage de la prise en cours ou y poser une note, passez la piste en solo et choisissez l'outil <strong>Réécoute</strong> (voir <a href="#metering">§13</a>).</li>
         </ul>
 
-        <h3>Formats audio</h3>
+        <h3>Fichiers de la prise</h3>
+        <p>La carte <strong>FICHIERS</strong> décide de ce qu'une prise écrit sur le disque. Un clic ouvre le panneau <strong>Fichiers de la prise</strong> : une ligne par fichier, avec son libellé, l'aperçu du nom réel, ses pistes, son mode, sa résolution et ses disques. Un même enregistrement peut ainsi donner un poly de toutes les pistes pour la post, les ISO de chaque piste et un poly des seules voix.</p>
+        <figure class="doc-fig"><a href="/img/manuel/fr/card-files.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/card-files.webp" width="1600" height="464" alt="Le panneau FICHIERS : un POLY de toutes les pistes, les ISO, et un poly VOIX en 32 bits float." loading="lazy" decoding="async"></a><figcaption>Le panneau FICHIERS : un POLY de toutes les pistes, les ISO, et un poly VOIX en 32 bits float.</figcaption></figure>
+        <ul>
+          <li><strong>Mode</strong> — <strong>POLY</strong> : un seul fichier multicanal, pistes dans l'ordre de la session (recommandé pour le cinéma et la post). <strong>MONO</strong> : un fichier par piste (ISO) ; une paire stéréo donne un fichier stéréo suffixé <code>_STEREO</code>.</li>
+          <li><strong>Pistes</strong> — la bande de cases montre, sous les noms des groupes, les pistes qui entrent dans le fichier. Par défaut, toutes : le fichier suit les pistes de la session. <strong>CHOISIR</strong> vide la bande ; un clic ajoute alors une piste, un glissé une plage, un clic sur le nom d'un groupe tout le groupe. <strong>TOUT</strong> revient à toutes les pistes. Depuis « toutes », un clic sur une case ou sur un groupe le retire du fichier.</li>
+          <li><strong>Bits</strong> — 16, 24 ou 32 bits float, fichier par fichier.</li>
+          <li><strong>Disques</strong> — <strong>P</strong> (disque principal) toujours ; chaque disque de secours se coche fichier par fichier.</li>
+          <li><strong>+ Fichier</strong> ajoute une ligne, ✕ la retire. Le pied du panneau donne le total de fichiers et de pistes, et le débit par disque ; la durée restante des cartes disque en tient compte.</li>
+        </ul>
+        <p>Le <strong>premier fichier</strong> enregistre toujours toutes les pistes armées : aucune piste armée ne reste sans fichier. Son mode, sa résolution, son libellé et ses disques restent réglables. L'armement, lui, ne change pas : il se fait sur les pistes, et une piste désarmée n'est écrite dans aucun fichier. En mode fader, la ligne <strong>MIX</strong> règle la résolution du MAIN MIX (24 ou 32 bits float) et ses disques.</p>
         <table class="doc-table">
-          <thead><tr><th>Format</th><th>Bits</th><th>Encodage</th><th>Usage</th></tr></thead>
+          <thead><tr><th>Résolution</th><th>Encodage</th><th>Usage</th></tr></thead>
           <tbody>
-            <tr><td><strong>WAV 24</strong></td><td>24 bits</td><td>PCM signé (3 octets/échantillon)</td><td>Standard broadcast.</td></tr>
-            <tr><td><strong>WAV 32F</strong></td><td>32 bits</td><td>IEEE 754 float</td><td>Post-production : impossible de saturer numériquement.</td></tr>
+            <tr><td><strong>16 bits</strong></td><td>PCM signé (2 octets/échantillon)</td><td>Fichiers légers : copies de travail, montage image.</td></tr>
+            <tr><td><strong>24 bits</strong></td><td>PCM signé (3 octets/échantillon)</td><td>Standard broadcast.</td></tr>
+            <tr><td><strong>32 bits float</strong></td><td>IEEE 754 float</td><td>Post-production : impossible de saturer numériquement.</td></tr>
           </tbody>
         </table>
-        <p>Les fichiers sont des WAV standard (BWF), lisibles partout.</p>
-
-        <h3>Mode fichier</h3>
-        <ul>
-          <li><strong>MONO</strong> (multi-mono) — un fichier WAV par canal armé ; une paire stéréo donne un fichier stéréo suffixé <code>_STEREO</code>.</li>
-          <li><strong>POLY</strong> — un seul fichier multicanal regroupant tous les canaux armés, dans l'ordre des pistes. C'est le mode recommandé pour le cinéma et la post.</li>
-        </ul>
+        <p>Les fichiers sont des WAV standard (BWF), lisibles partout. L'onglet PRISES relit le premier fichier de la prise, plus le MAIN MIX.</p>
+        <div class="doc-callout">
+          <strong>Version gratuite.</strong> Un seul fichier par prise : le panneau ne propose que le mode (MONO / POLY) et la résolution.
+        </div>
 
         <h3>Nommage des fichiers</h3>
         <p>Les fichiers sont écrits dans <code>{emplacement}/{projet}/{scène}/</code>. Sans gabarit, ils sont nommés <code>Projet_T001_CH01_Nom.wav</code>. Dans l'onglet <strong>MÉTADONNÉES</strong>, un gabarit personnalisé se compose avec des tokens :</p>
@@ -485,7 +492,7 @@
             <tr><td><code>{ingenieur}</code></td><td>Nom de l'ingénieur son</td></tr>
           </tbody>
         </table>
-        <p>Les caractères spéciaux sont remplacés par <code>_</code>. Avec un gabarit sans <code>{ch}</code> ni <code>{nom}</code>, chaque fichier porte quand même le numéro de sa piste : deux fichiers ne peuvent pas recevoir le même nom.</p>
+        <p>Un fichier poly prend le libellé de sa ligne (<code>…_POLY_14ch.wav</code> pour le libellé POLY, <code>…_VOIX.wav</code> pour VOIX) ; un second jeu d'ISO reçoit le suffixe <code>_</code> + son libellé. Les caractères spéciaux sont remplacés par <code>_</code>. Avec un gabarit sans <code>{ch}</code> ni <code>{nom}</code>, chaque fichier porte quand même le numéro de sa piste : deux fichiers ne peuvent pas recevoir le même nom.</p>
         <div class="doc-callout">
           <strong>Numérotation des prises par scène.</strong> Le numéro de prise est rattaché à la scène courante : à chaque changement de scène, VAREC scanne le dossier réel sur disque et reprend au maximum + 1. La numérotation survit ainsi aux retours sur une scène précédente et aux réouvertures de projet. Tant qu'aucune scène n'est saisie, aucune scène factice n'est injectée dans le nom de fichier et ces prises sont étiquetées <strong>NO SCENE</strong> dans le Sound Report.
         </div>
@@ -497,6 +504,7 @@
           <li>Timecode de départ et cadence (<code>TimeReference</code>), exact à l'échantillon — le pré-roll est pris en compte, sans décalage au conform en post-production</li>
           <li>Scène, prise, notes, et le <strong>statut</strong> de la prise (cerclée, faux départ, wild track)</li>
           <li>Nom de chaque piste dans <code>iXML/TRACK_LIST</code> — les deux canaux d'une paire stéréo et du MAIN MIX y sont déclarés</li>
+          <li>Jeu de fichiers de la prise dans <code>iXML/FILE_SET</code> : identifiant commun (nouveau à chaque prise et à chaque split), nombre de fichiers et lettre de chacun, MAIN MIX en dernier. Les logiciels de post-production reconnaissent ainsi les fichiers d'une même prise.</li>
           <li>Champs loudness bext conformes EBU 3285</li>
         </ul>
 
@@ -551,28 +559,31 @@
         <ul>
           <li>un <strong>fader</strong> (double-clic : retour à 0 dB) — tirer celui d'un canal sélectionné déplace toute la sélection en conservant les écarts, chaque fader s'arrêtant à sa butée sans bloquer les autres. Au trackpad, glisser deux doigts sur une piste sélectionnée déplace les faders de la sélection ;</li>
           <li>un <strong>panoramique</strong> (double-clic sur <strong>C</strong> : retour au centre) ; pour une paire stéréo, il agit comme une balance ;</li>
-          <li>un bouton <strong>FX</strong> : égaliseur, compresseur et envois (voir ci-dessous).</li>
+          <li>un bouton <strong>FX</strong> : gate, égaliseur, compresseur et envois (voir ci-dessous).</li>
         </ul>
         <p>Une piste <strong>MAIN MIX</strong> apparaît en bas de la liste : elle est enregistrée dans un fichier stéréo à part, calculé <strong>exactement comme ce que vous entendez</strong>, effets compris. Les fichiers des pistes, eux, restent bruts : sans fader ni effet, à leur niveau d'entrée. Le MAIN MIX a son bouton d'armement <strong>R</strong> : désarmé, la prise n'écrit pas de fichier MAIN MIX. Il est copié sur les disques de secours comme les pistes.</p>
         <figure class="doc-fig"><a href="/img/manuel/fr/fader-vert.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/fader-vert.webp" width="1600" height="1000" alt="Le mode fader en vue verticale : tranches, bus FX et MAIN MIX." loading="lazy" decoding="async"></a><figcaption>Le mode fader en vue verticale : tranches, bus FX et MAIN MIX.</figcaption></figure>
 
         <h3>Effets (mode fader)</h3>
-        <p>Le bouton <strong>FX</strong> d'une tranche ouvre son panneau sous la piste :</p>
-        <figure class="doc-fig"><a href="/img/manuel/fr/fader-fx.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/fader-fx.webp" width="1600" height="1000" alt="Le panneau FX : égaliseur, compresseur avec ses mètres, envois vers les bus." loading="lazy" decoding="async"></a><figcaption>Le panneau FX : égaliseur, compresseur avec ses mètres, envois vers les bus.</figcaption></figure>
+        <p>Le bouton <strong>FX</strong> d'une tranche ouvre son panneau sous la piste. Un onglet par étage, dans l'ordre du traitement — <strong>Gate</strong>, <strong>EQ</strong>, <strong>Compresseur</strong> — puis <strong>Envois</strong>. La pastille d'un onglet s'allume quand son étage est actif. Le graphe occupe toute la largeur, les réglages sont dessous. <strong>Copier</strong> et <strong>Coller</strong> reportent les réglages d'une tranche sur une autre.</p>
+        <figure class="doc-fig"><a href="/img/manuel/fr/fader-fx.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/fader-fx.webp" width="1600" height="1000" alt="Onglet EQ : courbe de correction, spectre avant et après, une case par filtre." loading="lazy" decoding="async"></a><figcaption>Onglet EQ : courbe de correction, spectre avant et après, une case par filtre.</figcaption></figure>
         <ul>
-          <li><strong>Égaliseur paramétrique</strong> — passe-haut de 6 à 24 dB/oct et 4 bandes. La courbe affiche le spectre du canal, avant et après correction.</li>
-          <li><strong>Compresseur</strong> — seuil, ratio, genou, attaque, relâche, gain, avec ses mètres IN, GR (réduction de gain) et OUT.</li>
-          <li><strong>Envois vers 4 bus FX</strong> — réverbe ou delay, avec 11 réverbes et 7 delays prêts à l'emploi. Les bus apparaissent sous les pistes (BUS FX) avec leur fader et leur bouton EDIT.</li>
+          <li><strong>Gate</strong> — seuil, profondeur, attaque, maintien, relâche. Le graphe montre la courbe de transfert avec le point de fonctionnement, et les 5 dernières secondes d'entrée, de sortie et d'atténuation.</li>
+          <li><strong>EQ</strong> — passe-haut de 6 à 24 dB/oct et 4 bandes. Fréquence et gain se règlent en tirant les poignées sur le graphe, leur valeur affichée à côté ; chaque filtre a sa case (marche, pente ou forme, Q). Le spectre s'affiche avant, après correction ou les deux ; <strong>Comparer…</strong> superpose celui d'une autre voie.</li>
+          <li><strong>Compresseur</strong> — seuil, ratio, genou, attaque, relâche et gain (relâche et gain automatiques au choix). Même graphe que le gate, avec les mètres IN, GR (réduction de gain) et OUT.</li>
+          <li><strong>Envois</strong> — niveau d'envoi vers chacun des 4 bus FX ; la pastille de l'onglet passe au violet dès qu'un envoi est ouvert. <strong>Réglages des bus</strong> ouvre les bus.</li>
         </ul>
+        <figure class="doc-fig"><a href="/img/manuel/fr/fx-comp.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/fx-comp.webp" width="1600" height="410" alt="Onglet Compresseur : courbe de transfert, 5 s d&#x27;historique et mètres IN, GR, OUT." loading="lazy" decoding="async"></a><figcaption>Onglet Compresseur : courbe de transfert, 5 s d'historique et mètres IN, GR, OUT.</figcaption></figure>
+        <p><strong>Bus FX.</strong> Quatre bus de réverbe ou de delay, avec 11 réverbes et 7 delays prêts à l'emploi, apparaissent sous les pistes (BUS FX) avec leur fader et leur bouton EDIT. Le panneau des bus a un onglet par bus et dessine l'effet : la réverbe (son direct, pré-délai, premières réflexions, queue sur sa durée, aigus selon l'amorti) ou les échos du delay (gauche / droite, ping-pong). Dessous viennent les réglages, puis le retour, <strong>Muet</strong>, les envois pré-fader et les voies qui envoient vers le bus.</p>
+        <figure class="doc-fig"><a href="/img/manuel/fr/fx-bus.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/fx-bus.webp" width="1600" height="883" alt="Les bus FX dans la fenêtre FX : la réverbe Hall et les voies qui y envoient." loading="lazy" decoding="async"></a><figcaption>Les bus FX dans la fenêtre FX : la réverbe Hall et les voies qui y envoient.</figcaption></figure>
         <p>Les effets s'entendent à l'écoute et sont écrits dans le fichier MAIN MIX. Les réglages sont enregistrés dans le projet ; un nouveau projet repart de zéro (0 dB, centre, sans effet). En mode éco, les réverbes sont coupées.</p>
-        <p>Deux boutons de la barre d'outils, <strong>ANALYSE</strong> et <strong>FX</strong>, ouvrent chacun une <strong>fenêtre détachée</strong>. La fenêtre ANALYSE choisit ce qu'elle analyse : le canal en solo, le canal sélectionné, un canal de la liste ou le MAIN MIX (tel qu'il est écrit dans le fichier). La fenêtre FX suit le canal en solo ou le canal sélectionné. En mode fader, le solo ne sert qu'à l'écoute.</p>
+        <p>En mode fader, les boutons <strong>ANALYSE</strong> et <strong>FX</strong> de la barre d'outils ouvrent chacun une <strong>fenêtre détachée</strong>. La fenêtre ANALYSE choisit ce qu'elle analyse : le canal en solo, le canal sélectionné, un canal de la liste ou le MAIN MIX (tel qu'il est écrit dans le fichier). La fenêtre FX suit, au choix, le canal en solo ou le canal sélectionné (<strong>Solo</strong> / <strong>Sélection</strong>) ; <strong>Réglages des bus</strong> y affiche les bus, et <strong>◂ Voie</strong> revient à la tranche. En mode fader, le solo ne sert qu'à l'écoute. Le bouton <strong>PHASE</strong> est présent dans les deux modes (voir <a href="#metering">§13</a>).</p>
 
         <h3>Solo &amp; monitoring</h3>
         <p>Le solo est un <strong>état d'écoute temporaire</strong>. Il n'est pas mémorisé dans le fichier de session : une session ne s'ouvre jamais avec un canal soloé.</p>
         <ul>
           <li>Un canal à la fois muté et soloé reste silencieux.</li>
           <li><strong>Appairer en stéréo un canal soloé</strong> déplace le solo sur le canal gauche.</li>
-          <li>L'outil <strong>Phase</strong> place son canal de référence en solo — avec un indicateur visible — et le libère quelle que soit la façon dont le panneau est fermé.</li>
           <li>Activer le mode fader, lier ou séparer une paire ne coupe ni l'écoute ni les VU-mètres.</li>
         </ul>
       </section>
@@ -623,8 +634,16 @@
             <tr><td>Zoom</td><td><kbd>⌘</kbd> + molette, pincement du trackpad, <kbd>+</kbd> <kbd>−</kbd>, <kbd>0</kbd> ou TOUT pour toute la prise</td></tr>
           </tbody>
         </table>
-        <p>La relecture lit <strong>toutes les pistes depuis le disque</strong>, sans limite à la stéréo, et sort sur la sortie d'écoute avec les mêmes règles que le monitoring : solo, piste par défaut, volume. Une paire stéréo enregistrée en poly se relit L à gauche, R à droite. En mode fader, c'est le MAIN MIX enregistré qui est relu s'il existe.</p>
-        <p>Pendant la relecture, le bouton casque d'une piste ouvre sous elle les <strong>outils d'analyse</strong> (Spectre, Spectrogramme, Peak, Loudness, Justesse, Phase), comme en REC, sur la piste telle qu'enregistrée. L'outil Phase lit 5 secondes autour de la tête de lecture ; « Écrire le fichier corrigé » crée une copie décalée à côté de l'original, qui reste intact.</p>
+        <p>La relecture lit <strong>toutes les pistes depuis le disque</strong>, sans limite à la stéréo, et sort sur la sortie d'écoute avec les mêmes règles que le monitoring : solo, piste par défaut, volume. Une paire stéréo enregistrée en poly se relit L à gauche, R à droite. Quand la prise a plusieurs fichiers, c'est le premier (toutes les pistes armées) qui est relu, avec le MAIN MIX. En mode fader, la relecture passe par le mixeur (voir ci-dessous).</p>
+        <p>Pendant la relecture, le bouton casque d'une piste ouvre sous elle les <strong>outils d'analyse</strong> (Spectre, Spectrogramme, Peak, Loudness, Justesse), comme en REC, sur la piste telle qu'enregistrée. La fenêtre <strong>PHASE</strong> mesure alors sur les fichiers de la prise (voir <a href="#metering">§13</a>).</p>
+        <h3>Mix retouchable (mode fader)</h3>
+        <p>En mode fader, la relecture d'une prise passe par le moteur de mixage du direct : passe-haut, gate, EQ, compresseur, bus FX, faders, panoramiques, mutes et alignement de phase. Tout réglage modifié pendant la relecture s'entend aussitôt et reste attaché à la prise.</p>
+        <figure class="doc-fig"><a href="/img/manuel/fr/takes-mix.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/takes-mix.webp" width="1600" height="1000" alt="Une prise enregistrée en mode normal, relue en mode fader : Exporter le mix dans la barre de la prise." loading="lazy" decoding="async"></a><figcaption>Une prise enregistrée en mode normal, relue en mode fader : Exporter le mix dans la barre de la prise.</figcaption></figure>
+        <ul>
+          <li>Chaque prise garde une photo de ses réglages (faders, mutes, tranches, bus, alignement), prise au STOP ou au split. En relecture, le mixeur reprend les réglages de la prise ; en sortant, vous retrouvez ceux du direct.</li>
+          <li>La piste <strong>MAIN MIX</strong> fait entendre le mix recalculé, avec ses VU-mètres et les mètres FX. Son bouton <strong>A/B</strong> (à la place du solo) fait entendre le fichier MAIN MIX enregistré, ou la dernière copie exportée, pour comparer.</li>
+          <li><strong>Exporter le mix</strong> rend le mix retouché dans un fichier <code>…_MAIN_MIX_RETOUCHE.wav</code>, à côté du MAIN MIX d'origine, qui n'est jamais modifié ; les exports suivants sont numérotés. Le fichier porte le timecode, la scène, la prise et les notes, dans le format du MAIN MIX, ou dans celui des pistes quand la prise a été enregistrée en mode normal, sans MAIN MIX. Au-delà de 4 Go, il est écrit en RF64.</li>
+        </ul>
         <div class="doc-callout">
           <strong>Le REC reste prioritaire.</strong> Un enregistrement lancé par n'importe quel moyen (bouton, MIDI, démarrage automatique) quitte d'abord la relecture : le REC n'est jamais bloqué.
         </div>
@@ -661,7 +680,7 @@
 
         <h3>Destination et disques de secours</h3>
         <p>Dans la barre du bas, la carte marquée <strong>●</strong> est la <strong>destination d'enregistrement</strong> : un clic permet de changer de dossier. Les autres cartes sont des <strong>disques de secours</strong> : cochés, ils reçoivent une copie simultanée de chaque prise. Chaque carte porte le nom du volume (modifiable) et affiche l'espace libre et la durée d'enregistrement restante, mis à jour pendant la prise.</p>
-        <figure class="doc-fig"><a href="/img/manuel/fr/card-disk.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/card-disk.webp" width="1500" height="500" alt="Le menu d&#x27;une carte disque (clic droit)." loading="lazy" decoding="async"></a><figcaption>Le menu d'une carte disque (clic droit).</figcaption></figure>
+        <figure class="doc-fig"><a href="/img/manuel/fr/card-disk.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/card-disk.webp" width="1600" height="423" alt="Le menu d&#x27;une carte disque (clic droit)." loading="lazy" decoding="async"></a><figcaption>Le menu d'une carte disque (clic droit).</figcaption></figure>
         <ul>
           <li><strong>＋ Disque</strong> — ajoute un disque de secours en choisissant son dossier ; il est vérifié avant d'être accepté.</li>
           <li><strong>Clic droit</strong> sur une carte — changer le dossier, ouvrir dans le Finder, renommer, supprimer.</li>
@@ -786,7 +805,7 @@
 
         <h3>Écoute</h3>
         <p>L'écoute se règle dans la carte <strong>MONITOR</strong> de la barre du bas. Elle est toujours active : pour couper le son, choisissez « aucune » sortie ou baissez le volume.</p>
-        <figure class="doc-fig"><a href="/img/manuel/fr/card-monitor.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/card-monitor.webp" width="1300" height="520" alt="La carte MONITOR : interface de sortie, volume et piste par défaut." loading="lazy" decoding="async"></a><figcaption>La carte MONITOR : interface de sortie, volume et piste par défaut.</figcaption></figure>
+        <figure class="doc-fig"><a href="/img/manuel/fr/card-monitor.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/card-monitor.webp" width="1600" height="460" alt="La carte MONITOR : interface de sortie, volume et piste par défaut." loading="lazy" decoding="async"></a><figcaption>La carte MONITOR : interface de sortie, volume et piste par défaut.</figcaption></figure>
         <ul>
           <li><strong>Interface de sortie</strong> et <strong>sortie</strong> — n'importe quelle paire, ou un seul canal, de l'interface choisie.</li>
           <li><strong>Volume</strong> — le pourcentage est rappelé sur la carte.</li>
@@ -799,9 +818,9 @@
         </div>
 
         <h3>Outils d'analyse (mode solo)</h3>
-        <p>Hors mode fader, passez un canal en solo (bouton casque) pour ouvrir la suite d'analyse sous la piste. Les six outils — <strong>Spectre</strong>, <strong>Spectrogramme</strong>, <strong>Peak</strong>, <strong>Loudness</strong>, <strong>Justesse</strong> et <strong>Phase</strong> — partagent la même disposition : réglages à gauche, graphe à droite, forme d'onde de la prise en dessous. Les flèches <kbd>←</kbd> <kbd>→</kbd> (<kbd>↑</kbd> <kbd>↓</kbd> en vue verticale) passent d'un outil à l'autre.</p>
+        <p>Hors mode fader, passez un canal en solo (bouton casque) pour ouvrir la suite d'analyse sous la piste. Les outils — <strong>Spectre</strong>, <strong>Spectrogramme</strong>, <strong>Peak</strong>, <strong>Loudness</strong>, <strong>Justesse</strong> — et la <strong>Réécoute</strong> sont des onglets en haut du panneau ; le graphe occupe toute la largeur et les réglages sont dans la barre du dessous. Les flèches <kbd>←</kbd> <kbd>→</kbd> (<kbd>↑</kbd> <kbd>↓</kbd> en vue verticale) passent d'un outil à l'autre.</p>
         <figure class="doc-fig"><a href="/img/manuel/fr/tool-spectrum.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/tool-spectrum.webp" width="1600" height="1000" alt="Le panneau solo de la piste Lead, outil Spectre." loading="lazy" decoding="async"></a><figcaption>Le panneau solo de la piste Lead, outil Spectre.</figcaption></figure>
-        <p><em>Réglages → Outils d'analyse</em> choisit les outils affichés. Un outil désactivé disparaît du panneau solo, de la fenêtre d'analyse et des prises relues. Si aucun outil ni la réécoute ne sont actifs, le solo ne fait plus qu'écouter.</p>
+        <p><em>Réglages → Outils d'analyse</em> choisit les outils affichés. Un outil désactivé disparaît du panneau solo, de la fenêtre d'analyse et des prises relues ; l'interrupteur <strong>Phase</strong> masque le bouton PHASE. Si aucun outil ni la réécoute ne sont actifs, le solo ne fait plus qu'écouter.</p>
         <figure class="doc-fig"><a href="/img/manuel/fr/set-analysis.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/set-analysis.webp" width="1600" height="1309" alt="Réglages → Outils d&#x27;analyse." loading="lazy" decoding="async"></a><figcaption>Réglages → Outils d'analyse.</figcaption></figure>
 
         <div class="doc-callout">
@@ -809,10 +828,22 @@
         </div>
 
         <h3>Fenêtre d'analyse détachable</h3>
-        <p>Le bouton <strong>⤢</strong> du panneau solo détache l'analyse dans une fenêtre indépendante, redimensionnable ; un sélecteur d'outils occupe sa barre du haut, avec le choix du canal analysé. En mode fader, les boutons <strong>ANALYSE</strong> et <strong>FX</strong> de la barre d'outils ouvrent ces fenêtres (voir <a href="#stereo-groups">§7</a>).</p>
+        <p>Le bouton <strong>⤢</strong> du panneau solo détache l'analyse dans une fenêtre indépendante, redimensionnable ; en mode fader, c'est le bouton <strong>ANALYSE</strong> de la barre d'outils (voir <a href="#stereo-groups">§7</a>). Les outils y sont des cartes dans la colonne de gauche. Au-dessus du graphe : la source analysée (en mode fader : le solo, la sélection, une piste ou le MAIN MIX), la voie d'une source stéréo (L, R, L+R) et la comparaison avec une autre piste ; les autres réglages sont dans la barre du bas.</p>
+        <figure class="doc-fig"><a href="/img/manuel/fr/ana-window.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/ana-window.webp" width="1600" height="1013" alt="La fenêtre ANALYSE en mode fader : spectre du MAIN MIX, voies L et R." loading="lazy" decoding="async"></a><figcaption>La fenêtre ANALYSE en mode fader : spectre du MAIN MIX, voies L et R.</figcaption></figure>
+
+        <h3>Réécoute</h3>
+        <p>L'outil <strong>Réécoute</strong> (onglet du panneau solo, carte de la fenêtre d'analyse) affiche la forme d'onde de la prise en cours sur toute la place du graphe : règle, notes en drapeaux, sélection à poignées, tête de lecture et bord du direct. Il sert pendant l'enregistrement ; la forme d'onde est tracée depuis le début de la prise, sans relire le disque.</p>
+        <figure class="doc-fig"><a href="/img/manuel/fr/tool-replay.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/tool-replay.webp" width="1600" height="1000" alt="La Réécoute pendant une prise : un passage sélectionné, une note posée plus loin en drapeau." loading="lazy" decoding="async"></a><figcaption>La Réécoute pendant une prise : un passage sélectionné, une note posée plus loin en drapeau.</figcaption></figure>
+        <ul>
+          <li>Glissez sur la forme d'onde pour sélectionner un passage ; les poignées ajustent ses bords. <strong>Réécouter la sélection</strong> le rejoue, en boucle si <strong>Boucle</strong> est sur On. Pendant la réécoute, le direct est <strong>atténué</strong> ou <strong>coupé</strong>, au choix.</li>
+          <li><strong>+ Note sur la sélection</strong> pose une note horodatée sur la plage : elle apparaît en drapeau et elle est écrite dans l'iXML.</li>
+          <li><strong>Zoom</strong> : la prise entière, 1 min, 30 s ou 10 s. Zoomé, le défilement horizontal (trackpad, <kbd>⇧</kbd> + molette) déplace la vue dans la prise ; <strong>Suivre le direct</strong> garde le bord du direct dans la vue.</li>
+          <li>Sur une paire stéréo, choisissez la voie affichée : L, R ou L+R.</li>
+          <li><kbd>Esc</kbd> ou un simple clic lève la sélection.</li>
+        </ul>
 
         <h3>Spectre &amp; spectrogramme</h3>
-        <p>L'analyseur FFT temps réel affiche un spectre et un spectrogramme défilant. Utile pour identifier un souffle, une fréquence parasite ou un déséquilibre tonal. Réglages : échelle dB, dynamique FFT, maintien de crête, palette du spectrogramme, fenêtre de temps.</p>
+        <p>L'analyseur FFT temps réel affiche un spectre et un spectrogramme défilant. Utile pour identifier un souffle, une fréquence parasite ou un déséquilibre tonal. Réglages : échelle dB (pas à pas, − et +), dynamique FFT (Rapide, Normal, Lent), maintien de crête, palette du spectrogramme, fenêtre de temps (5 s à 1 min).</p>
         <figure class="doc-fig"><a href="/img/manuel/fr/tool-spectro.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/tool-spectro.webp" width="1600" height="1000" alt="L&#x27;outil Spectrogramme." loading="lazy" decoding="async"></a><figcaption>L'outil Spectrogramme.</figcaption></figure>
         <ul>
           <li><strong>Piste stéréo</strong> : le spectre trace L en vert et R en bleu, chacun avec son niveau.</li>
@@ -842,10 +873,17 @@
         <p>Justesse n'est pas proposé sur le MAIN MIX, qui joue plusieurs notes à la fois.</p>
 
         <h3>Alignement de phase</h3>
-        <p>L'outil Phase mesure le décalage entre deux canaux captant la même source — deux micros, un micro et un retour ligne, un micro-cravate et une perche — par corrélation <strong>GCC-PHAT</strong> sur 5 secondes de signal, avec une précision inférieure à l'échantillon. Plage <strong>±30 ms</strong> quelle que soit la fréquence d'échantillonnage.</p>
-        <figure class="doc-fig"><a href="/img/manuel/fr/tool-phase.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/tool-phase.webp" width="1600" height="1000" alt="L&#x27;outil Phase : choix du canal de référence, puis Analyser et Appliquer." loading="lazy" decoding="async"></a><figcaption>L'outil Phase : choix du canal de référence, puis Analyser et Appliquer.</figcaption></figure>
-        <p>Choisissez un canal de <strong>référence</strong> : les deux canaux passent en solo, <strong>au centre de l'image</strong> (sans quoi une inversion de polarité ne s'entendrait pas), et la collecte démarre. À la fin, le décalage s'affiche en millisecondes et en échantillons, avec un indice de confiance ; les deux formes d'onde sont superposées et zoomées sur un transitoire pour vérifier l'alignement à l'œil. Une <strong>polarité inversée</strong> est détectée et signalée.</p>
-        <p><strong>Appliquer</strong> compense le décalage au monitoring (le canal en avance est retardé) ; le bouton <strong>Ø</strong> inverse la polarité. Les deux corrections sont reportées sur les fichiers après la prise, dans une copie nommée <code>…_DELAI±X.Xms</code> / <code>…_POL-Ø</code> : l'original est conservé intact et la copie garde ses métadonnées BWF/iXML. Sur une paire stéréo ou un fichier poly, seule la piste corrigée est décalée. Le bouton Appliquer reste inactif tant que la mesure n'est pas jugée fiable.</p>
+        <p>Le bouton <strong>PHASE</strong> de la barre d'outils, en mode normal comme en mode fader, ouvre la fenêtre <strong>Alignement de phase</strong>. Elle mesure le retard entre des pistes qui captent la même source — les micros d'une batterie, un micro et un retour ligne, un micro-cravate et une perche — et le compense.</p>
+        <figure class="doc-fig"><a href="/img/manuel/fr/phase-window.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/phase-window.webp" width="1600" height="938" alt="La fenêtre PHASE : le groupe Batterie aligné sur les overheads, avant et après pour la caisse claire." loading="lazy" decoding="async"></a><figcaption>La fenêtre PHASE : le groupe Batterie aligné sur les overheads, avant et après pour la caisse claire.</figcaption></figure>
+        <ul>
+          <li><strong>Groupes</strong> — <strong>+ Nouveau groupe</strong>, puis cochez ses pistes : la première est la <strong>référence</strong> (RÉF), les autres s'alignent sur elle. Une piste n'appartient qu'à un groupe ; les groupes sont enregistrés dans le projet.</li>
+          <li><strong>Analyser</strong> capture jusqu'à 20 s de signal (plus fiable sur une prise chargée) et mesure, par corrélation <strong>GCC-PHAT</strong>, le retard de chaque piste en millisecondes et en échantillons, sa polarité et sa corrélation avec la référence, jusqu'à 500 ms d'écart. <strong>Analyser tous les groupes</strong>, dans la barre du bas, les mesure à la suite.</li>
+          <li><strong>Correction appliquée</strong> — l'interrupteur de la tête du groupe applique la correction : les pistes en avance sont retardées, sans jamais rogner le début, et la pastille <strong>Appliqué</strong> le rappelle. Le bouton <strong>Ø</strong> d'une piste inverse sa polarité.</li>
+          <li>Un clic sur une piste montre sous le tableau sa forme d'onde superposée à celle de la référence, avant et après correction.</li>
+          <li><strong>Écoute A · avant / B · corrigé</strong>, dans la barre du bas, compare à l'oreille avec et sans correction.</li>
+        </ul>
+        <p>La correction s'entend à l'écoute et, en mode fader, elle est écrite dans le MAIN MIX ; les fichiers des pistes restent bruts. Mieux vaut la poser avant le REC : pendant une prise, une correction en vigueur ne change plus.</p>
+        <p>En relecture d'une prise, la mesure se fait sur les fichiers et la correction s'applique à l'écoute des originaux. <strong>Écrire les copies corrigées</strong> produit des copies <code>…_DELAI</code> à côté des originaux, qui restent intacts ; les copies gardent leurs métadonnées BWF / iXML.</p>
       </section>
 
       <!-- ===================== 14. CLOUD ===================== -->
@@ -1050,6 +1088,7 @@
           <li><strong>Préférez un casque filaire</strong> — le retard typique entre le micro et le casque est de 35 à 50 ms en Wi-Fi local. Un casque Bluetooth ajoute 150 à 250 ms : le son est en retard sur l'action, et l'app le signale.</li>
           <li>Jusqu'à <strong>8 canaux différents</strong> peuvent être écoutés en même temps, tous appareils confondus ; une piste stéréo en compte 2, plusieurs appareils sur la même piste n'en comptent qu'un. Les outils d'analyse de VAREC (phase, justesse, loudness) passent avant : s'ils ont besoin d'un canal, l'écoute d'un appareil peut être interrompue, et l'app l'indique — touchez la piste pour réécouter.</li>
           <li>Chaque appareil choisit sa piste : ce choix ne change ni votre écoute ni celle des autres. Le son est celui de la piste, avant fader.</li>
+          <li>Au-delà de 48 kHz, le son envoyé à l'app est ramené à 44,1 ou 48 kHz (88,2 et 176,4 kHz → 44,1 ; 96 et 192 kHz → 48) : deux fois moins de débit Wi-Fi, sans perte audible.</li>
           <li>Après une coupure du réseau, le son reprend seul. Un gel de l'interface de VAREC (ouverture d'un très gros projet, par exemple) peut s'entendre comme une coupure brève sur le téléphone ; les fichiers n'en portent aucune trace.</li>
         </ul>
 
@@ -1082,7 +1121,7 @@
         <h3>Contenu</h3>
         <ul>
           <li>Canaux, noms, couleurs, patch, paires stéréo, groupes (et leur état replié)</li>
-          <li>Mode fichier, format, fréquence, buffer, disques</li>
+          <li>Fichiers de la prise, format, fréquence, buffer, disques, groupes de phase</li>
           <li>Métadonnées projet, gabarit de nommage</li>
           <li>Fiches des prises : notes, statuts, timecodes, liens cloud</li>
           <li>Réglages de session : mode fader, faders, panoramiques, effets, mode éco, écoute</li>
@@ -1115,7 +1154,7 @@
         <h2>19. Réglages</h2>
         <p>Accessibles via <kbd>⌘</kbd>+<kbd>,</kbd> ou le bouton <strong>Réglages</strong> (roue dentée) de la barre du haut. Les onglets sont regroupés dans la barre de gauche — <strong>Session</strong>, <strong>Affichage</strong>, <strong>Contrôle</strong>, <strong>Système</strong> — et chaque réglage tient sur une ligne : son nom et son explication à gauche, le contrôle à droite.</p>
         <figure class="doc-fig"><a href="/img/manuel/fr/set-general.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/set-general.webp" width="1600" height="1309" alt="Réglages → Général." loading="lazy" decoding="async"></a><figcaption>Réglages → Général.</figcaption></figure>
-        <p>Les interfaces audio, le timecode, le format et le buffer ne sont pas dans les réglages : ils se règlent dans les <strong>cartes du bas</strong> (voir <a href="#interface">§4</a>).</p>
+        <p>Les interfaces audio, la fréquence, le timecode, les fichiers de la prise et le buffer ne sont pas dans les réglages : ils se règlent dans les <strong>cartes du bas</strong> (voir <a href="#interface">§4</a>).</p>
 
         <h3>Général</h3>
         <ul>
@@ -1142,7 +1181,7 @@
         <p>Style, mesure, transparence, rapidité, rafraîchissement et paliers de couleur (voir <a href="#metering">§13</a>).</p>
 
         <h3>Outils d'analyse</h3>
-        <p>Un interrupteur par outil (Spectre, Spectrogramme, Peak, Loudness, Justesse, Phase) et un pour la réécoute de la prise (voir <a href="#metering">§13</a>).</p>
+        <p>Un interrupteur par outil (Spectre, Spectrogramme, Peak, Loudness, Justesse), un pour le bouton PHASE et un pour la réécoute de la prise (voir <a href="#metering">§13</a>), puis les normes de l'outil Loudness.</p>
 
         <h3>Notifications</h3>
         <figure class="doc-fig"><a href="/img/manuel/fr/set-notifs.webp" target="_blank" rel="noopener" title="Agrandir la capture"><img src="/img/manuel/fr/set-notifs.webp" width="1600" height="1309" alt="Réglages → Notifications." loading="lazy" decoding="async"></a><figcaption>Réglages → Notifications.</figcaption></figure>
