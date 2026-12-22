@@ -19,6 +19,10 @@ concurrency:
 
 jobs:
   update:
+    # Pré-version (bêta) : le site garde la dernière version stable. Sans cette
+    # condition, une bêta recopiée par le miroir remplacerait la version affichée
+    # et les liens de téléchargement. Un lancement manuel reste possible.
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
     runs-on: ubuntu-latest
     permissions:
       contents: write
