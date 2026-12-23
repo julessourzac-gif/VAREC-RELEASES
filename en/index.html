@@ -546,6 +546,21 @@
           <span class="btn-download-sub">macOS · x86_64 · ~101 MB</span>
         </a>
       </div>
+      <!-- Latest beta: hidden until script.js finds one newer than the stable release. -->
+      <div class="download-beta" id="betaDownload" hidden>
+        <div class="download-untested-label">Beta version · <span class="download-beta-ver" data-beta-ver></span></div>
+        <p class="download-remote-sub">New features ahead of time, less proven than the stable version. Not for an important recording.</p>
+        <div class="download-buttons">
+          <a href="https://github.com/julessourzac-gif/VAREC-RELEASES/releases" class="btn-download untested" data-beta-arch="arm64">
+            <span class="btn-download-title">Beta · Apple Silicon</span>
+            <span class="btn-download-sub">macOS · arm64</span>
+          </a>
+          <a href="https://github.com/julessourzac-gif/VAREC-RELEASES/releases" class="btn-download untested" data-beta-arch="intel">
+            <span class="btn-download-title">Beta · Mac Intel</span>
+            <span class="btn-download-sub">macOS · x86_64</span>
+          </a>
+        </div>
+      </div>
       <div class="download-untested-label">Windows &amp; Linux — on hold</div>
       <div class="download-untested-label">VAREC Remote — iPhone and iPad</div>
       <p class="download-remote-sub">The app that controls and listens to VAREC over Wi-Fi.</p>

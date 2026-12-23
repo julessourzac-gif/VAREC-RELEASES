@@ -135,6 +135,68 @@ async function scenarios(locale) {
   check('CTA de nav suit la version désormais servable',
     doc.querySelector('.nav-cta').textContent.trim().replace(/\s+/g, ' '), '↓ v1.5.37');
 
+  // ── Bêtas ──
+  // Une pré-version ne doit jamais prendre la place de la stable (boutons,
+  // CTA, bandeau) ; la plus avancée s'affiche dans son propre bloc, et
+  // seulement si elle dépasse la stable.
+  const betaBox = () => doc.getElementById('betaDownload');
+  const betaHref = (arch) => doc.querySelector(`[data-beta-arch="${arch}"]`).getAttribute('href');
+  const beta = (tag, date, prerelease) => {
+    const v = tag.slice(1);
+    return { tag_name: tag, draft: false, prerelease, published_at: date, assets: [
+      { name: `VAREC-${v}-arm64.dmg`, size: 98986125, browser_download_url: `${DL}/${tag}/VAREC-${v}-arm64.dmg` },
+      { name: `VAREC-${v}.dmg`,       size: 106505880, browser_download_url: `${DL}/${tag}/VAREC-${v}.dmg` },
+      { name: `VAREC-${v}.dmg.blockmap`, size: 1126, browser_download_url: `${DL}/${tag}/VAREC-${v}.dmg.blockmap` },
+    ]};
+  };
+
+  doc = await run(okFetch, 'aucune bêta publiée', locale);
+  check('sans bêta : bloc bêta caché', betaBox().hidden, true);
+
+  const WITH_BETA = [
+    beta('v1.6.0-beta.10', '2026-08-09T10:00:00Z', true),
+    beta('v1.6.0-beta.2',  '2026-08-08T10:00:00Z', true),
+  ].concat(RELEASES);
+  doc = await run(async () => ({ ok: true, status: 200, json: async () => WITH_BETA }),
+    'bêta plus récente que la stable', locale);
+  check('avec bêta : arm64 reste sur la stable', href('arm64'), `${DL}/v1.5.35/VAREC-1.5.35-arm64.dmg`);
+  check('avec bêta : intel reste sur la stable', href('intel'), `${DL}/v1.5.35/VAREC-1.5.35.dmg`);
+  check('avec bêta : CTA de nav reste sur la stable',
+    doc.querySelector('.nav-cta').textContent.trim().replace(/\s+/g, ' '), '↓ v1.5.35');
+  check('avec bêta : bandeau reste sur la stable',
+    doc.querySelector('.v-info').textContent.trim().replace(/\s+/g, ' '), locale.banner);
+  check('avec bêta : bloc bêta affiché', betaBox().hidden, false);
+  check('bêta arm64 → la plus avancée (beta.10, pas beta.2)',
+    betaHref('arm64'), `${DL}/v1.6.0-beta.10/VAREC-1.6.0-beta.10-arm64.dmg`);
+  check('bêta intel → DMG Intel de la bêta (et non le -arm64 ni le .blockmap)',
+    betaHref('intel'), `${DL}/v1.6.0-beta.10/VAREC-1.6.0-beta.10.dmg`);
+  check('bêta : version et date de la locale',
+    doc.querySelector('[data-beta-ver]').textContent,
+    'v1.6.0-beta.10 · ' + (locale.page === 'index.html' ? '9 août 2026' : '9 August 2026'));
+  check('bêta : sous-titre arm64 avec la taille réelle',
+    doc.querySelector('[data-beta-arch="arm64"] .btn-download-sub').textContent, 'macOS · arm64 · 94 MB');
+
+  // Bêta publiée sans le drapeau prerelease : le suffixe du tag suffit.
+  const NO_FLAG = [beta('v1.6.0-beta.1', '2026-08-08T10:00:00Z', false)].concat(RELEASES);
+  doc = await run(async () => ({ ok: true, status: 200, json: async () => NO_FLAG }),
+    'bêta sans drapeau prerelease', locale);
+  check('sans drapeau : arm64 reste sur la stable', href('arm64'), `${DL}/v1.5.35/VAREC-1.5.35-arm64.dmg`);
+  check('sans drapeau : bloc bêta affiché', betaBox().hidden, false);
+
+  // La stable est sortie : ses bêtas ne sont plus proposées.
+  const SUPERSEDED = [
+    { tag_name: 'v1.6.0', draft: false, prerelease: false, published_at: '2026-08-12T10:00:00Z',
+      assets: beta('v1.6.0', '', false).assets },
+    beta('v1.6.0-beta.2', '2026-08-08T10:00:00Z', true),
+  ].concat(RELEASES);
+  doc = await run(async () => ({ ok: true, status: 200, json: async () => SUPERSEDED }),
+    'stable sortie après ses bêtas', locale);
+  check('stable sortie : arm64 sur la 1.6.0', href('arm64'), `${DL}/v1.6.0/VAREC-1.6.0-arm64.dmg`);
+  check('stable sortie : bloc bêta caché', betaBox().hidden, true);
+
+  doc = await run(koFetch, 'API indisponible → pas de bloc bêta', locale);
+  check('API indisponible : bloc bêta caché', betaBox().hidden, true);
+
 }
 
 (async () => {

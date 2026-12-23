@@ -459,15 +459,21 @@
 // Chaque plateforme est résolue INDÉPENDAMMENT, sur la release la plus récente
 // qui porte réellement SON binaire : une release publiée sans asset — ou ne
 // portant que les DMG macOS — ne doit pas casser les autres plateformes.
+//
+// Les pré-versions (bêtas) ne comptent jamais pour ces boutons : ils servent la
+// dernière version stable. La dernière bêta a son propre bloc (#betaDownload),
+// affiché seulement si elle est plus récente que la stable.
 (function () {
   var API = 'https://api.github.com/repos/julessourzac-gif/VAREC-RELEASES/releases?per_page=100';
-  var CACHE_KEY = 'varec_releases';
+  var CACHE_KEY = 'varec_releases_v2'; // v2 : le cache porte le drapeau `pre`
   var CACHE_TTL = 10 * 60 * 1000;
 
   // Ancrés sur $ : écarte les .blockmap qui accompagnent chaque binaire.
   var MATCHERS = {
     arm64: function (n) { return /-arm64\.dmg$/i.test(n); },
-    intel: function (n) { return /^VAREC-[\d.]+\.dmg$/i.test(n); },
+    // Tout DMG qui n'est pas l'arm64 : le nom d'une bêta porte un suffixe
+    // (VAREC-2.2.0-beta.1.dmg), que [\d.]+ ne laissait pas passer.
+    intel: function (n) { return /^VAREC-\d.*\.dmg$/i.test(n) && !/-arm64\.dmg$/i.test(n); },
     win:   function (n) { return /\.exe$/i.test(n); },
     linux: function (n) { return /\.AppImage$/i.test(n); }
   };
@@ -503,6 +509,9 @@
           .map(function (r) {
             return {
               tag: r.tag_name,
+              // Le drapeau GitHub fait foi ; le suffixe du tag rattrape une
+              // bêta publiée sans lui.
+              pre: !!r.prerelease || /^v?\d+\.\d+\.\d+-/.test(r.tag_name || ''),
               published_at: r.published_at,
               assets: (r.assets || []).map(function (a) {
                 return { name: a.name, url: a.browser_download_url, size: a.size };
@@ -525,6 +534,31 @@
       }
     }
     return null;
+  }
+
+  // Ordre semver réduit à ce qu'il faut ici : 2.2.0 > 2.2.0-beta.2 >
+  // 2.2.0-beta.1 > 2.1.1. Les identifiants numériques se comparent en nombres.
+  function parseVer(tag) {
+    var m = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?/.exec(tag || '');
+    if (!m) return null;
+    return { n: [+m[1], +m[2], +m[3]], pre: m[4] ? m[4].split('.') : null };
+  }
+  function verGt(a, b) {
+    var x = parseVer(a), y = parseVer(b);
+    if (!x || !y) return false;
+    for (var i = 0; i < 3; i++) if (x.n[i] !== y.n[i]) return x.n[i] > y.n[i];
+    if (!x.pre || !y.pre) return !x.pre && !!y.pre;
+    for (var j = 0; j < Math.max(x.pre.length, y.pre.length); j++) {
+      var p = x.pre[j], q = y.pre[j];
+      if (p === undefined) return false;
+      if (q === undefined) return true;
+      if (p === q) continue;
+      var pn = /^\d+$/.test(p), qn = /^\d+$/.test(q);
+      if (pn && qn) return +p > +q;
+      if (pn !== qn) return qn;
+      return p > q;
+    }
+    return false;
   }
 
   function mb(bytes) { return Math.round(bytes / 1048576) + ' MB'; }
@@ -552,8 +586,48 @@
     return null;
   }
 
-  function apply(releases) {
+  // Bloc « Version bêta » : la bêta la plus avancée qui porte un DMG, et
+  // seulement si elle dépasse la dernière stable — une 2.2.0-beta.2 n'a plus
+  // lieu d'être proposée une fois la 2.2.0 sortie. Sans bêta, le bloc reste
+  // caché (attribut hidden du HTML).
+  function applyBeta(betas, stableTag) {
+    var box = document.getElementById('betaDownload');
+    if (!box) return;
+    var best = null;
+    betas.forEach(function (r) {
+      var hasDmg = r.assets.some(function (a) { return MATCHERS.arm64(a.name) || MATCHERS.intel(a.name); });
+      if (!hasDmg) return;
+      if (stableTag && !verGt(r.tag, stableTag)) return;
+      if (!best || verGt(r.tag, best.tag)) best = r;
+    });
+    if (!best) { box.hidden = true; return; }
+
+    ['arm64', 'intel'].forEach(function (arch) {
+      var btn = box.querySelector('[data-beta-arch="' + arch + '"]');
+      if (!btn) return;
+      var asset = null;
+      best.assets.forEach(function (a) { if (!asset && MATCHERS[arch](a.name)) asset = a; });
+      btn.hidden = !asset;
+      if (!asset) return;
+      btn.href = asset.url;
+      var sub = btn.querySelector('.btn-download-sub');
+      if (sub) {
+        var parts = sub.textContent.split('·').map(function (s) { return s.trim(); });
+        sub.textContent = parts.slice(0, 2).concat([mb(asset.size)]).join(' · ');
+      }
+    });
+    var ver = box.querySelector('[data-beta-ver]');
+    if (ver) {
+      var d = localeDate(best.published_at);
+      ver.textContent = best.tag + (d ? ' · ' + d : '');
+    }
+    box.hidden = false;
+  }
+
+  function apply(all) {
     var newest = null;
+    var releases = all.filter(function (r) { return !r.pre; });
+    var betas = all.filter(function (r) { return r.pre; });
 
     Object.keys(MATCHERS).forEach(function (arch) {
       var hit = findFor(releases, MATCHERS[arch]);
@@ -578,6 +652,8 @@
         newest = hit.release;
       }
     });
+
+    applyBeta(betas, newest && newest.tag);
 
     if (!newest) return; // aucune release téléchargeable : on garde le repli
 

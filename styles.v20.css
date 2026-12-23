@@ -2707,6 +2707,12 @@ a.btn-appstore:hover { border-color: #fff; transform: translateY(-2px); }
   border-radius: 999px;
 }
 .download-remote-sub { margin: -4px 0 18px; font-size: 13.5px; color: var(--txt2); font-weight: 300; }
+.download-beta[hidden], .download-beta [hidden] { display: none; }
+.download-beta .download-buttons { margin-bottom: 0; }
+.download-beta-ver { text-transform: none; letter-spacing: .5px; color: var(--txt2); }
+.download-beta .download-untested-label { margin-bottom: 10px; }
+.download-beta .download-remote-sub { margin: 0 0 14px; }
+.download-beta .btn-download { padding: 10px 24px; }
 
 /* Achat : case de renoncement au droit de rétractation (CGV art. 7) */
 .buy-consent {
