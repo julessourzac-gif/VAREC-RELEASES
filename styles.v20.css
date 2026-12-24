@@ -1008,12 +1008,48 @@ body > nav.open .nav-burger span:nth-child(3) { transform: translateY(-7px) rota
 }
 .compare-footer.compare-top .compare-col { padding-top: 14px; }
 .compare-table > .compare-row:last-child { border-bottom: 0; }
+.compare-mini { display: none; }
 @media (max-width: 600px) {
-  /* Sur téléphone, la colonne Pro est trop étroite pour le texte de la case
-     de consentement : le bloc d'achat passe sur une ligne à lui, en pleine
-     largeur, sous le bouton de téléchargement. */
-  .compare-footer.compare-top .compare-col.pro { grid-column: 1 / -1; padding: 4px 16px 18px; }
-  .compare-footer.compare-top .compare-col.free { padding-bottom: 12px; }
+  /* Téléphone : la version Pro d'abord, en pleine largeur (prix, case des
+     CGV, achat), puis la version gratuite sur une ligne avec son bouton,
+     puis le tableau. L'en-tête et la ligne des boutons sont dissous
+     (display: contents) : leurs cellules se rangent dans la grille du
+     tableau, dans l'ordre donné par « order ». */
+  .compare-table { display: grid; grid-template-columns: 1fr auto; }
+  .compare-header.compare-header-cta,
+  .compare-footer.compare-top { display: contents; }
+  .compare-header-cta .compare-col-label,
+  .compare-top .compare-col-label { display: none; }
+  .compare-table > .compare-row { grid-column: 1 / -1; }
+
+  .compare-header.compare-header-cta .compare-col.pro { order: -4; grid-column: 1 / -1; padding: 22px 18px 0; }
+  .compare-header-cta .plan-badge { display: none; }
+  .compare-footer.compare-top .compare-col.pro {
+    order: -3; grid-column: 1 / -1;
+    padding: 18px 18px 18px;
+    border-bottom: 1px solid var(--bdr);
+  }
+
+  .compare-header.compare-header-cta .compare-col.free {
+    order: -2; align-self: center;
+    padding: 14px 0 14px 18px; text-align: left;
+  }
+  .compare-header-cta .compare-col.free .plan-name,
+  .compare-header-cta .compare-col.free .plan-price {
+    display: inline; margin: 0;
+    font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--txt);
+  }
+  .compare-header-cta .compare-col.free .plan-price::before { content: " · "; }
+  .compare-header-cta .compare-col.free .plan-sub { margin-top: 3px; }
+  .compare-footer.compare-top .compare-col.free {
+    order: -1; justify-content: center;
+    padding: 14px 18px 14px 12px;
+  }
+
+  .compare-mini { display: grid; border-top: 1px solid var(--bdr2); }
+  .compare-mini .compare-val {
+    font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--txt3);
+  }
 }
 .btn-compare-free {
   display: inline-block;
