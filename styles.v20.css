@@ -922,6 +922,9 @@ body > nav.open .nav-burger span:nth-child(3) { transform: translateY(-7px) rota
 #licence { padding: 80px 0; }
 
 .compare-wrap { max-width: 780px; margin: 0 auto; }
+/* Cible du bouton « Acheter » du héros sur téléphone : le tableau s'arrête
+   sous la barre fixe. */
+#acheter { scroll-margin-top: 84px; }
 /* Tableau sobre : un seul cadre, des filets horizontaux, aucune teinte de
    colonne. Le seul aplat de couleur est le bouton d'achat. */
 .compare-table {

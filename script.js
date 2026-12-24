@@ -287,7 +287,15 @@
   // cette garde ; celui-ci l'avait perdue.
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click', function(e){
-      if(!GLISSE.matches) return;                     // mobile : saut natif
+      if(!GLISSE.matches){                            // mobile : saut natif
+        // Sauf si le lien nomme une cible plus précise (data-cible) : le
+        // bouton « Acheter » du héros arrive sur le tableau et non sur le
+        // titre de la section, sinon la case des CGV et le bouton d'achat
+        // restent sous le bas de l'écran d'un téléphone.
+        const cible = a.dataset.cible && document.getElementById(a.dataset.cible);
+        if(cible){ e.preventDefault(); cible.scrollIntoView(); }
+        return;
+      }
       const k = boxes.findIndex(function(b){ return '#' + b.id === a.getAttribute('href'); });
       if(k > -1){ e.preventDefault(); if(!lock) aller(k); }
     });
