@@ -46,7 +46,7 @@
     <!-- TABLEAU COMPARATIF -->
     <div class="compare-wrap">
       <div class="compare-table">
-        <div class="compare-header">
+        <div class="compare-header compare-header-cta">
           <div class="compare-col-label"></div>
           <div class="compare-col free">
             <div class="plan-name">Version gratuite</div>
@@ -58,6 +58,24 @@
             <div class="plan-name">Version Pro</div>
             <div class="plan-price">89 €<span style="font-size:.5em; font-weight:500; opacity:.7;"> TTC</span></div>
             <div class="plan-sub">Licence perpétuelle · 1 an de mises à jour</div>
+          </div>
+        </div>
+        <div class="compare-footer compare-top">
+          <div class="compare-col-label"></div>
+          <div class="compare-col free">
+            <a href="index.html#download" class="btn-compare-free">Télécharger</a>
+          </div>
+          <div class="compare-col pro">
+            <label class="buy-consent">
+              <input type="checkbox" data-buy-consent>
+              <span>J'accepte les <a href="cgv.html">CGV</a>. Je demande l'envoi immédiat du lien d'activation et je renonce à mon droit de rétractation.</span>
+            </label>
+            <p class="buy-consent-error" data-buy-consent-error role="alert" hidden>Cochez la case pour continuer.</p>
+            <button type="button" class="btn-compare-pro" data-stripe-buy data-buy-url="https://buy.stripe.com/00w5kD4xMcLscji4IW9IQ02">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Acheter — 89 €
+            </button>
+            <p class="stripe-note">Paiement sécurisé sur la page Stripe.<br>Lien d'activation envoyé par email.<br><a href="https://buy.stripe.com/28EeVdc0e8vc976fnA9IQ03" rel="noopener">Mise à niveau au-delà d'un an : 49 € TTC</a> — <a href="cgv.html">CGV</a>.</p>
           </div>
         </div>
 
@@ -147,24 +165,6 @@
           <div class="compare-val pro"><span class="chk yes txt">1 an incluse</span></div>
         </div>
 
-        <div class="compare-footer">
-          <div class="compare-col-label"></div>
-          <div class="compare-col free">
-            <a href="index.html#download" class="btn-compare-free">Télécharger</a>
-          </div>
-          <div class="compare-col pro">
-            <label class="buy-consent">
-              <input type="checkbox" data-buy-consent>
-              <span>J'accepte les <a href="cgv.html">CGV</a>. Je demande l'envoi immédiat du lien d'activation et je renonce à mon droit de rétractation.</span>
-            </label>
-            <p class="buy-consent-error" data-buy-consent-error role="alert" hidden>Cochez la case pour continuer.</p>
-            <button type="button" class="btn-compare-pro" data-stripe-buy data-buy-button-id="buy_btn_1UmwCUEy2UukModcfy70p4NQ" data-publishable-key="pk_live_51TT4FwEy2UukModc7HFcJcK0sgKnKQ2a0eto4CGQBy5U53aBXgOadpm3zIxA3e22EUVgT0rhqKHCb2VkwbL1FuIp00KO1RlqND">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-              Acheter — 89 €
-            </button>
-            <p class="stripe-note">Paiement sécurisé par Stripe, chargé au clic.<br>Lien d'activation envoyé par email.<br><a href="https://buy.stripe.com/28EeVdc0e8vc976fnA9IQ03" rel="noopener">Mise à niveau au-delà d'un an : 49 € TTC</a> — <a href="cgv.html">CGV</a>.</p>
-          </div>
-        </div>
       </div>
     </div>
   </div>

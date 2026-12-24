@@ -992,6 +992,26 @@ body > nav.open .nav-burger span:nth-child(3) { transform: translateY(-7px) rota
   align-items: center;
   gap: 12px;
 }
+/* Les boutons sont placés sous l'en-tête des plans, en haut du tableau
+   (.compare-top) : le filet passe sous eux, et la dernière ligne du tableau
+   n'a plus de filet à recouvrir. */
+.compare-header.compare-header-cta { border-bottom: 0; }
+.compare-header.compare-header-cta .compare-col { padding-bottom: 6px; }
+.compare-footer.compare-top {
+  border-top: 0;
+  margin-top: 0;
+  border-bottom: 1px solid var(--bdr2);
+  align-items: start;
+}
+.compare-footer.compare-top .compare-col { padding-top: 14px; }
+.compare-table > .compare-row:last-child { border-bottom: 0; }
+@media (max-width: 600px) {
+  /* Sur téléphone, la colonne Pro est trop étroite pour le texte de la case
+     de consentement : le bloc d'achat passe sur une ligne à lui, en pleine
+     largeur, sous le bouton de téléchargement. */
+  .compare-footer.compare-top .compare-col.pro { grid-column: 1 / -1; padding: 4px 16px 18px; }
+  .compare-footer.compare-top .compare-col.free { padding-bottom: 12px; }
+}
 .btn-compare-free {
   display: inline-block;
   padding: 10px 20px;
