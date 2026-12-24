@@ -293,7 +293,18 @@
         // titre de la section, sinon la case des CGV et le bouton d'achat
         // restent sous le bas de l'écran d'un téléphone.
         const cible = a.dataset.cible && document.getElementById(a.dataset.cible);
-        if(cible){ e.preventDefault(); cible.scrollIntoView(); }
+        if(cible){
+          e.preventDefault(); cible.scrollIntoView();
+          // Le contenu au-dessus bouge encore pendant le trajet (médias
+          // différés, apparition des blocs) : on recale une fois à
+          // l'arrivée, sauf si le visiteur est déjà reparti ailleurs.
+          const recaler = function(){
+            const ecart = cible.getBoundingClientRect().top - (parseFloat(getComputedStyle(cible).scrollMarginTop) || 0);
+            if(Math.abs(ecart) > 4 && Math.abs(ecart) < 200) window.scrollBy(0, ecart);
+          };
+          if('onscrollend' in window) window.addEventListener('scrollend', function(){ setTimeout(recaler, 700); }, {once: true});
+          else setTimeout(recaler, 1800);
+        }
         return;
       }
       const k = boxes.findIndex(function(b){ return '#' + b.id === a.getAttribute('href'); });
