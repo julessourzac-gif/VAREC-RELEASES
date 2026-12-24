@@ -402,6 +402,18 @@ body > nav.open .nav-burger span:nth-child(3) { transform: translateY(-7px) rota
   background: var(--brand);
   color: var(--bg);
 }
+/* Second bouton du héros (Acheter) : même forme, en neutre, pour laisser
+   le téléchargement en action principale. Il mène à la section Tarifs, où
+   se trouvent la case de consentement et le paiement. */
+.btn-primary-alt {
+  color: var(--txt);
+  border-color: var(--bdr2);
+}
+.btn-primary-alt:hover {
+  background: var(--txt);
+  color: var(--bg);
+  border-color: var(--txt);
+}
 .btn-secondary {
   display: inline-flex;
   align-items: center;
