@@ -2793,3 +2793,9 @@ a.btn-appstore:hover { border-color: #fff; transform: translateY(-2px); }
 .buy-consent input { margin: 2px 0 0; flex: none; width: 15px; height: 15px; accent-color: var(--brand); }
 .buy-consent a { color: inherit; text-decoration: underline; }
 .buy-consent-error { margin: 0 0 10px; font-size: 12px; color: var(--amb); text-align: left; }
+
+/* Tutoriels vidéo : affiche de la vidéo dans la vignette, lecteur à la une en 16:9 entier */
+.video-thumb-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-featured-player video { object-fit: contain; aspect-ratio: 16 / 9; height: auto; }
+.video-card[data-src]:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.video-modal { z-index: 10000; } /* au-dessus de la navigation fixe */
